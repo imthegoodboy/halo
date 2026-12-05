@@ -13,7 +13,8 @@ token) and run that code, with PYTHONPATH pointing at it.
   train  one H200: the check, the SFT run (resumable: rerun the same command after a crash), then the newest
          checkpoint, a merged servable model, is uploaded to a private model repo.
   eval   one H200 on Halo's vLLM image: eval/judge_eval.sh (the submission's eval command) on --model for each
-         --seeds, one vLLM server for all seeds; results to the bucket. --quick runs a small subset (dry run).
+         --seeds, one vLLM server for all seeds; results to the bucket. --quick runs a small subset (dry run);
+         --only-general runs only the general-skills check (GSM8K test, MMLU-Pro).
 
 The committed competition/webhands tree (git archive, LF line endings) is staged in the bucket; the working tree
 must be clean. Prints the plan and does nothing unless --go is given.
@@ -130,8 +131,8 @@ def train_script(mode: str, base: str) -> str:
     return "\n".join(s)
 
 
-def eval_script(base: str, model: str, seeds: list[str], quick: bool) -> str:
-    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model) + ("_quick" if quick else "")
+def eval_script(base: str, model: str, seeds: list[str], quick: bool, only_general: bool = False) -> str:
+    slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model) + ("_quick" if quick else "") + ("_general" if only_general else "")
     extra = QUICK if quick else "--time-budget-min 36"
     runs = "\n".join(f'bash competition/webhands/eval/judge_eval.sh --model "{model}" --seed {sd} {extra} || rc=1'
                      for sd in seeds)
@@ -142,6 +143,7 @@ def eval_script(base: str, model: str, seeds: list[str], quick: bool) -> str:
         "mkdir -p /code/competition && cp -r /outputs/code/webhands /code/competition/webhands",
         "cd /code",
         "export WEBHANDS_KEEP_VLLM=1   # one vLLM server for every seed",
+        *(["export WEBHANDS_SKIP_AGENT=1   # general-skills check only"] if only_general else []),
         "rc=0",
         runs,
         f"mkdir -p /outputs/eval/{slug}",
@@ -171,12 +173,14 @@ def main() -> None:
     ap.add_argument("--model", default="openai/gpt-oss-20b", help="eval: the model to score")
     ap.add_argument("--seeds", default="0,1,2", help="eval: comma-separated seeds")
     ap.add_argument("--quick", action="store_true", help="eval: small subset (dry run)")
+    ap.add_argument("--only-general", action="store_true", help="eval: only the general-skills check")
     ap.add_argument("--go", action="store_true", help="stage the code, create the bucket and repo, submit the job")
     args = ap.parse_args()
     base = base_commit()
     if args.mode == "eval":
         image = IMAGE["eval"]
-        script = eval_script(base, args.model, [s.strip() for s in args.seeds.split(",") if s.strip()], args.quick)
+        script = eval_script(base, args.model, [s.strip() for s in args.seeds.split(",") if s.strip()], args.quick,
+                             args.only_general)
     else:
         image = IMAGE["train"]
         script = train_script(args.mode, base)

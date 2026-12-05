@@ -7,3 +7,4 @@ browsergym-core==0.14.3
 browsergym-miniwob==0.14.3
 playwright==1.44.0
 gymnasium==1.4.0
+pyarrow==26.0.1

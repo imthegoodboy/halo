@@ -32,6 +32,7 @@ if [ ! -x "$PY" ]; then
   python3 -m venv "$WORK/venv"
 fi
 "$PY" -m pip install -q --disable-pip-version-check -r "$HERE/requirements.txt"
+if [ "${WEBHANDS_SKIP_AGENT:-0}" != "1" ]; then   # browser and benchmark data: agent eval only
 if ! "$PY" -m playwright install --with-deps chromium; then
   # playwright 1.44 (pinned by browsergym) asks for Ubuntu 22.04 package names; the vLLM image is Ubuntu 24.04,
   # where several libraries carry a t64 suffix. Install Chromium's libraries directly, then the browser alone.
@@ -71,6 +72,7 @@ with zipfile.ZipFile(z) as f:
 print("Mind2Web test splits in", dest / "test")
 PY
 fi
+fi
 
 # 3. the model server (reused when one already answers on :8000, e.g. an earlier seed with WEBHANDS_KEEP_VLLM=1)
 if [ -z "${VLLM_SERVER_URL:-}" ] && python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
@@ -96,8 +98,9 @@ if [ -z "${VLLM_SERVER_URL:-}" ]; then
   done
 fi
 
-# 4. the eval, then fail on any skipped or incomplete benchmark
+# 4. the web-agent eval, then fail on any skipped or incomplete benchmark (WEBHANDS_SKIP_AGENT=1 skips it)
 OUT="$WORK/results"
+if [ "${WEBHANDS_SKIP_AGENT:-0}" != "1" ]; then
 PYTHON="$PY" WEBHANDS_SKIP_PLAYWRIGHT_INSTALL=1 bash "$HERE/run.sh" "$@" --m2w-dir "$M2W/test" --out "$OUT"
 "$PY" - "$OUT" "$MODEL" "$SEED" <<'PY'
 import json, re, sys, pathlib
@@ -117,3 +120,9 @@ print("results:", files[-1])
 if bad:
     sys.exit("eval not complete: " + "; ".join(bad))
 PY
+fi
+
+# 5. general skills (GSM8K test, MMLU-Pro): web training must not cost them (WEBHANDS_SKIP_GENERAL=1 skips it)
+if [ "${WEBHANDS_SKIP_GENERAL:-0}" != "1" ]; then
+  "$PY" "$HERE/general.py" --model "$MODEL" --seed "$SEED" --out "$OUT"
+fi
