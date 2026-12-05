@@ -101,8 +101,10 @@ Write-up: {args.writeup}
 One JSON object per line. `messages` is a JSON string `[system, user, assistant]` in OpenAI tool-calling form;
 `tools` is a JSON string of the 15 tool schemas; `reasoning_effort` is `low` for agent rows. The assistant turn has
 `content` = the reasoning (rendered as the harmony analysis channel) and exactly one `tool_calls` entry. General-skill
-rows have `content` = answer and `thinking` = reasoning, or a tool call. Metadata: `source`, `license`, `site`,
-`domain`, `traj_id`, `step`, `rationale_mode`, `subset`.
+rows have `content` = answer and `thinking` = reasoning, or a tool call. Every row carries the same metadata
+columns as strings, empty where they do not apply: `source`, `license`, `subset`, `traj_id`, `step`, `site`,
+`domain`, `action`, `rationale_mode` (free / guided), `rationale_model`, `judge_model`, `judged`, `generator`,
+`template` and `step_kind` (practice sites), `history_thoughts`, `resampled`, `obs_tokens_est`.
 
 Use with Halo SFT: `chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja`, `force_chat_template: true`,
 `assistant_message_template: "<|start|>assistant"`, `conversation_field: messages`, `tools_field: tools`,

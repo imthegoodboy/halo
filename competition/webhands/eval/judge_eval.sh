@@ -32,7 +32,27 @@ if [ ! -x "$PY" ]; then
   python3 -m venv "$WORK/venv"
 fi
 "$PY" -m pip install -q --disable-pip-version-check -r "$HERE/requirements.txt"
-"$PY" -m playwright install --with-deps chromium
+if ! "$PY" -m playwright install --with-deps chromium; then
+  # playwright 1.44 (pinned by browsergym) asks for Ubuntu 22.04 package names; the vLLM image is Ubuntu 24.04,
+  # where several libraries carry a t64 suffix. Install Chromium's libraries directly, then the browser alone.
+  echo "playwright --with-deps failed: installing Chromium's libraries with apt" >&2
+  apt-get update -qq
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends \
+    libnss3 libnspr4 libdbus-1-3 libdrm2 libgbm1 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+    libxrandr2 libx11-6 libxcb1 libxext6 libpango-1.0-0 libcairo2 fonts-liberation \
+    libasound2t64 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libatspi2.0-0t64 libglib2.0-0t64
+  "$PY" -m playwright install chromium
+fi
+# prove Chromium starts before anything is scored
+"$PY" - <<'PY'
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    browser = p.chromium.launch(headless=True)
+    page = browser.new_page()
+    page.goto("about:blank")
+    browser.close()
+print("Chromium launches")
+PY
 
 # 2. practice-site test tasks (deterministic) and Mind2Web test splits (public zip, password from its card)
 export WEBHANDS_TEST_TASKS="$WORK/test_tasks.jsonl"

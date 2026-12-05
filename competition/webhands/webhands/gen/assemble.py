@@ -171,6 +171,24 @@ def final_cleanup(rows: list[dict], manual: list[dict], stats: dict) -> list[dic
     return out
 
 
+# Every row carries every column, as a string: the Hub's JSON loader infers the schema per file block, and a
+# column present on only some rows (resampled, template, ...) made blocks disagree ("column names don't match").
+OUTPUT_COLUMNS = ["messages", "tools", "reasoning_effort", "source", "license", "subset", "traj_id", "step", "site",
+                  "domain", "action", "rationale_mode", "rationale_model", "judge_model", "judged", "generator",
+                  "generator_version", "template", "step_kind", "history_thoughts", "resampled", "obs_tokens_est"]
+
+
+def dense_row(r: dict) -> dict:
+    extra = set(r) - set(OUTPUT_COLUMNS)
+    if extra:
+        raise ValueError(f"unexpected output columns {sorted(extra)}: add them to OUTPUT_COLUMNS")
+    out = {}
+    for k in OUTPUT_COLUMNS:
+        v = r.get(k)
+        out[k] = "" if v is None else (str(v).lower() if isinstance(v, bool) else str(v))
+    return out
+
+
 def n_tokens_est(row: dict) -> int:
     return (len(row["messages"]) + len(row.get("tools", ""))) // 3     # conservative chars/3
 
@@ -389,7 +407,7 @@ def main() -> None:
     for name, rows in (("train", train), ("val", val)):
         with (OUT / f"{name}.jsonl").open("w", encoding="utf-8") as f:
             for r in rows:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                f.write(json.dumps(dense_row(r), ensure_ascii=False) + "\n")
     # stats
     def dist(rows, key, top=15):
         c = collections.Counter(str(r.get(key, "")) for r in rows)
