@@ -1,0 +1,58 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Parasail",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "7fe283fad7d3132f",
+ "data": {
+  "typed": [
+   "Can you delete the email about {topic} sent by {sender}?",
+   "Can you delete the email from {sender} about {topic}?",
+   "Can you remove the email from {sender} about {topic} for me?",
+   "Could you delete the email from {sender} about {topic} for me?",
+   "Could you please delete the email from {sender} about {topic}?",
+   "Delete the email about {topic} from {sender}.",
+   "Delete the email from {sender} about {topic}, please.",
+   "Delete the email from {sender} regarding {topic}, please.",
+   "Go ahead and delete the email from {sender} about {topic}.",
+   "Go ahead and remove the email from {sender} about {topic}, please.",
+   "I need the email from {sender} about {topic} deleted.",
+   "I want the email from {sender} about {topic} deleted.",
+   "I'd appreciate it if you could delete the email from {sender} about {topic}.",
+   "I'd like you to delete the email from {sender} about {topic}.",
+   "Kindly delete the email from {sender} about {topic}.",
+   "Please delete that email from {sender} about {topic}.",
+   "Please delete the email from {sender} about {topic}.",
+   "Please delete the email from {sender} concerning {topic}.",
+   "Please delete the email that {sender} sent about {topic}.",
+   "Please get rid of the email from {sender} about {topic}.",
+   "Please remove the email about {topic} that came from {sender}.",
+   "Please remove the email from {sender} about {topic}.",
+   "Would you delete the email from {sender} about {topic}?",
+   "Would you mind deleting the email from {sender} about {topic}?"
+  ],
+  "spoken": [
+   "Can you, uh, get rid of the email from {sender} about {topic}?",
+   "Can you, um, delete the email from {sender} about {topic}, please?",
+   "Can you—uh—delete that email from {sender} about {topic}?",
+   "I need you to—uh—delete the email from {sender} about {topic}.",
+   "I want—uh—the email from {sender} about {topic} deleted, please.",
+   "I'd like you to, uh, delete the email from {sender} about {topic}.",
+   "So, uh, could you please delete the email from {sender} about {topic}?",
+   "So, um, please delete the email from {sender} concerning {topic}.",
+   "Uh, can you remove the email about {topic} that came from {sender}?",
+   "Uh, please delete the email from {sender} regarding {topic}, okay?",
+   "Uh, please remove the email from {sender} about {topic}.",
+   "Uh, yeah, please delete the email from {sender} about {topic}.",
+   "Um, can you delete the email from {sender} about {topic}?",
+   "Um, delete the email from {sender} about {topic}, would you?",
+   "Um, go ahead and remove the email from {sender} about {topic}, please.",
+   "Um, would you mind deleting the email from {sender} about {topic}?",
+   "Yeah, could you delete the email about {topic} from {sender}?",
+   "Yeah, go ahead and, um, delete the email from {sender} about {topic}."
+  ]
+ }
+}

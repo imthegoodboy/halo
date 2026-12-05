@@ -1,0 +1,4 @@
+# WebHands eval harness (Python >= 3.10). The model itself is served by vLLM (separate environment is fine).
+openai>=1.40
+ijson>=3.2
+browsergym-miniwob>=0.14   # pulls browsergym-core, playwright, gymnasium

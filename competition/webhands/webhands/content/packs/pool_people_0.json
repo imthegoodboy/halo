@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pareto Inference",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "35278aa24b4a87d8",
+ "data": [
+  {
+   "first": "Aino",
+   "last": "Väisänen"
+  },
+  {
+   "first": "Chidi",
+   "last": "Okonkwo"
+  },
+  {
+   "first": "Mei-Ling",
+   "last": "Tan"
+  },
+  {
+   "first": "Dmitri",
+   "last": "Sokolov"
+  },
+  {
+   "first": "Fatima Zahra",
+   "last": "El Amrani"
+  },
+  {
+   "first": "Björn",
+   "last": "Guðmundsson"
+  },
+  {
+   "first": "Priya",
+   "last": "Raghunathan"
+  },
+  {
+   "first": "Tariq",
+   "last": "Haddad"
+  },
+  {
+   "first": "Yuki",
+   "last": "Nakamura"
+  },
+  {
+   "first": "Zofia",
+   "last": "Kowalczyk"
+  },
+  {
+   "first": "Kwame",
+   "last": "Mensah"
+  },
+  {
+   "first": "Anahit",
+   "last": "Petrosyan"
+  },
+  {
+   "first": "Santiago",
+   "last": "Quispe"
+  },
+  {
+   "first": "Ngozi",
+   "last": "Adeyemi"
+  },
+  {
+   "first": "Lars",
+   "last": "Eriksen"
+  },
+  {
+   "first": "Amara",
+   "last": "Diallo"
+  },
+  {
+   "first": "Hana",
+   "last": "Novák"
+  },
+  {
+   "first": "Arjun",
+   "last": "Mehta"
+  },
+  {
+   "first": "Leila",
+   "last": "Farouk"
+  },
+  {
+   "first": "Tomás",
+   "last": "Herrera"
+  },
+  {
+   "first": "Siti Aisyah",
+   "last": "Rahman"
+  },
+  {
+   "first": "Einar",
+   "last": "Hafsteinsson"
+  },
+  {
+   "first": "Sunita",
+   "last": "Gurung"
+  },
+  {
+   "first": "Omar",
+   "last": "Benali"
+  },
+  {
+   "first": "Ingrid",
+   "last": "Lindqvist"
+  },
+  {
+   "first": "Tsehay",
+   "last": "Bekele"
+  },
+  {
+   "first": "Minh",
+   "last": "Nguyen"
+  },
+  {
+   "first": "Elif",
+   "last": "Demir"
+  },
+  {
+   "first": "Mateo",
+   "last": "Fernández"
+  },
+  {
+   "first": "Aroha",
+   "last": "Ngata"
+  },
+  {
+   "first": "Nurlan",
+   "last": "Abenov"
+  },
+  {
+   "first": "Sirpa",
+   "last": "Korhonen"
+  },
+  {
+   "first": "Adebayo",
+   "last": "Ojo"
+  },
+  {
+   "first": "Zainab",
+   "last": "Sesay"
+  },
+  {
+   "first": "Ravi",
+   "last": "Chand"
+  },
+  {
+   "first": "Mette",
+   "last": "Sørensen"
+  },
+  {
+   "first": "Kofi",
+   "last": "Asante"
+  },
+  {
+   "first": "Laila",
+   "last": "Mahmood"
+  },
+  {
+   "first": "Jónas",
+   "last": "Sigurðsson"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Moyo"
+  }
+ ]
+}

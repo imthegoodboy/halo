@@ -1,0 +1,24 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Alibaba",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "0cf754170e9b3b50",
+ "data": [
+  "Definitely {choice}.",
+  "Go with {choice}, please.",
+  "Honestly, {choice} sounds better.",
+  "I prefer {choice}, if that's okay.",
+  "I'd pick {choice}, honestly.",
+  "I'll take {choice}.",
+  "Let's choose {choice} this time.",
+  "Let's go with {choice}.",
+  "My answer is {choice}.",
+  "Stick with {choice} for now.",
+  "Yeah, {choice} works for me.",
+  "You can use {choice}."
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pareto Inference",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "9b75e61266bcf95f",
+ "data": [
+  {
+   "subject": "Quick coffee question, {customer_first}",
+   "body": "Hi {customer_first},\n\nAre we still on for coffee Saturday at 10? I can grab the corner table by the window.\n\nCheers,\n{friend_first}",
+   "answers": [
+    "Saturday at 10 works.",
+    "Can we do Sunday instead?",
+    "Yes, see you then."
+   ]
+  },
+  {
+   "subject": "Picnic check-in",
+   "body": "Hey {customer_first},\n\nI'm packing for the picnic and wanted to ask: should I bring anything besides the sandwiches?\n\nThanks,\n{friend_first}",
+   "answers": [
+    "Just bring a folding chair.",
+    "I'll bring lemonade and cups.",
+    "Nothing, I have everything covered."
+   ]
+  },
+  {
+   "subject": "Airport ride question",
+   "body": "Hi {customer_first},\n\nDo you still need a ride to the airport on Friday morning? I can swing by if the timing works.\n\nBest,\n{friend_first}",
+   "answers": [
+    "Yes, pickup at 6 please.",
+    "No, I booked a shuttle.",
+    "Can you come at 5:30?"
+   ]
+  },
+  {
+   "subject": "Movie pick",
+   "body": "Hello {customer_first},\n\nI'm buying tickets tonight, so which movie should we see: the comedy at 7 or the mystery at 8?\n\nTalk soon,\n{friend_first}",
+   "answers": [
+    "The comedy at 7.",
+    "I prefer the mystery one.",
+    "Either is fine with me."
+   ]
+  },
+  {
+   "subject": "Moving help",
+   "body": "Hi {customer_first},\n\nI'm moving a few boxes on Saturday and could use a hand. Are you free to help for an hour?\n\nThanks,\n{friend_first}",
+   "answers": [
+    "Yes, I can help Saturday.",
+    "Sorry, I'm out of town.",
+    "What time do you need me?"
+   ]
+  },
+  {
+   "subject": "Dinner plan",
+   "body": "Hey {customer_first},\n\nAre you free for dinner on Thursday? I was thinking of trying that new noodle place.\n\nWarmly,\n{friend_first}",
+   "answers": [
+    "Thursday works for me.",
+    "Can we make it Friday?",
+    "Yes, what should I bring?"
+   ]
+  },
+  {
+   "subject": "Dog sitting favor",
+   "body": "Hi {customer_first},\n\nI have a work trip next weekend. Could you watch my dog for Saturday afternoon?\n\nThanks so much,\n{friend_first}",
+   "answers": [
+    "Happy to watch your dog.",
+    "I can do Saturday only.",
+    "Sorry, I'm allergic."
+   ]
+  },
+  {
+   "subject": "Ladder loan",
+   "body": "Hey {customer_first},\n\nDo you still have that tall ladder? I need to clean my gutters this weekend.\n\nThanks,\n{friend_first}",
+   "answers": [
+    "Sure, come by after 4.",
+    "I have one you can use.",
+    "Sorry, mine is broken."
+   ]
+  },
+  {
+   "subject": "Hike start time",
+   "body": "Hi {customer_first},\n\nFor the hike on Sunday, what time should we start? I'm flexible but want to beat the heat.\n\nSee you,\n{friend_first}",
+   "answers": [
+    "Let's start at 8.",
+    "I'd prefer 9 instead.",
+    "Eight works for me."
+   ]
+  },
+  {
+   "subject": "Ride share question",
+   "body": "Hey {customer_first},\n\nDo you want to split a ride to the concert on Friday? I can book it once I know.\n\nBest,\n{friend_first}",
+   "answers": [
+    "Yes, let's share a ride.",
+    "I can drive this time.",
+    "What time should we leave?"
+   ]
+  },
+  {
+   "subject": "Party headcount",
+   "body": "Hey {customer_first},\n\nI'm finalizing chairs for the party. Are you coming on Saturday, and should I save you one seat?\n\nCheers,\n{friend_first}",
+   "answers": [
+    "Count me in for two.",
+    "I can't make it.",
+    "Yes, I'll be there."
+   ]
+  },
+  {
+   "subject": "Dessert question",
+   "body": "Hi {customer_first},\n\nFor the potluck, are you bringing a dessert or should I pick one up?\n\nThanks,\n{friend_first}",
+   "answers": [
+    "I'll bring brownies.",
+    "I can grab a pie.",
+    "You handle dessert, I'll do snacks."
+   ]
+  },
+  {
+   "subject": "Call timing",
+   "body": "Hey {customer_first},\n\nCan we do a quick call tonight? I need to confirm the plan for tomorrow.\n\nTalk soon,\n{friend_first}",
+   "answers": [
+    "Let's call at 7.",
+    "I'm free after 8.",
+    "Seven sounds good."
+   ]
+  },
+  {
+   "subject": "Color choice",
+   "body": "Hi {customer_first},\n\nI'm ordering the team shirts today. Should I pick the blue one or the green one for you?\n\nBest,\n{friend_first}",
+   "answers": [
+    "Go with the blue one.",
+    "I like the green better.",
+    "Either color works for me."
+   ]
+  },
+  {
+   "subject": "Plant watering favor",
+   "body": "Hey {customer_first},\n\nI'm away until Wednesday. Could you water my plants on Tuesday evening?\n\nThanks a lot,\n{friend_first}",
+   "answers": [
+    "Yes, I'll water them.",
+    "I can stop by Tuesday.",
+    "Sorry, I'm away too."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,265 @@
+{
+ "generated_by": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "Ambient",
+   "seed": 0,
+   "date": "2026-12-04"
+  }
+ ],
+ "data": [
+  {
+   "name": "Veltrix Power Grid",
+   "category": "electricity"
+  },
+  {
+   "name": "Kestrel Valley Electric Cooperative",
+   "category": "electricity"
+  },
+  {
+   "name": "Lumenara Energy",
+   "category": "electricity"
+  },
+  {
+   "name": "Fjordkraft Lys",
+   "category": "electricity"
+  },
+  {
+   "name": "Brightspan Utilities",
+   "category": "electricity"
+  },
+  {
+   "name": "Cinderhall Municipal Power Works",
+   "category": "electricity"
+  },
+  {
+   "name": "Helioq Energy",
+   "category": "electricity"
+  },
+  {
+   "name": "AquaVire Municipal Water",
+   "category": "water"
+  },
+  {
+   "name": "Deepwell Basin Water District",
+   "category": "water"
+  },
+  {
+   "name": "Nixora Water Services",
+   "category": "water"
+  },
+  {
+   "name": "Clearflow County Water Authority",
+   "category": "water"
+  },
+  {
+   "name": "Sable Springs Water Co.",
+   "category": "water"
+  },
+  {
+   "name": "Thalassa Regional Water Board",
+   "category": "water"
+  },
+  {
+   "name": "Mistral Waters Utility",
+   "category": "water"
+  },
+  {
+   "name": "Quellbach Wasserwerke",
+   "category": "water"
+  },
+  {
+   "name": "PacketHaven Networks",
+   "category": "internet"
+  },
+  {
+   "name": "Fibrix Broadband",
+   "category": "internet"
+  },
+  {
+   "name": "Northloop Internet Services",
+   "category": "internet"
+  },
+  {
+   "name": "Cobalt Mesh Telecom",
+   "category": "internet"
+  },
+  {
+   "name": "Zephyrline Connectivity",
+   "category": "internet"
+  },
+  {
+   "name": "Orbilink Networks",
+   "category": "internet"
+  },
+  {
+   "name": "TundraNet Rural Broadband",
+   "category": "internet"
+  },
+  {
+   "name": "Sparkwire Communications",
+   "category": "internet"
+  },
+  {
+   "name": "Cellora Mobile",
+   "category": "mobile"
+  },
+  {
+   "name": "PingTide Wireless",
+   "category": "mobile"
+  },
+  {
+   "name": "VoxMundi Cellular",
+   "category": "mobile"
+  },
+  {
+   "name": "Signal Ridge Mobile Co.",
+   "category": "mobile"
+  },
+  {
+   "name": "Kumo Mobile Networks",
+   "category": "mobile"
+  },
+  {
+   "name": "Tessera Mobile",
+   "category": "mobile"
+  },
+  {
+   "name": "Bravura Cellular",
+   "category": "mobile"
+  },
+  {
+   "name": "NomadTalk Mobile",
+   "category": "mobile"
+  },
+  {
+   "name": "Flammora Gas Utility",
+   "category": "gas"
+  },
+  {
+   "name": "BlueHearth Natural Gas",
+   "category": "gas"
+  },
+  {
+   "name": "Cinderpath Gas Services",
+   "category": "gas"
+  },
+  {
+   "name": "Vortexa Gas Networks",
+   "category": "gas"
+  },
+  {
+   "name": "Northmoor Gas & Heating",
+   "category": "gas"
+  },
+  {
+   "name": "Propello Gas Distribution",
+   "category": "gas"
+  },
+  {
+   "name": "Emberline Gas Utility",
+   "category": "gas"
+  },
+  {
+   "name": "Kaltbrunn Gaswerke",
+   "category": "gas"
+  },
+  {
+   "name": "Shieldmark Insurance Group",
+   "category": "insurance"
+  },
+  {
+   "name": "Veridion Mutual Assurance",
+   "category": "insurance"
+  },
+  {
+   "name": "Harborstone Insurance Co.",
+   "category": "insurance"
+  },
+  {
+   "name": "Aegir Provincial Insurance",
+   "category": "insurance"
+  },
+  {
+   "name": "Ashgrove & Pike Assurance",
+   "category": "insurance"
+  },
+  {
+   "name": "Crestline Mutual Insurance",
+   "category": "insurance"
+  },
+  {
+   "name": "Umbra Assurance",
+   "category": "insurance"
+  },
+  {
+   "name": "Trellis Insurance Collective",
+   "category": "insurance"
+  },
+  {
+   "name": "Havenstone Property Rentals",
+   "category": "rent"
+  },
+  {
+   "name": "UrbanNest Leasing",
+   "category": "rent"
+  },
+  {
+   "name": "Cedar & Vine Rentals",
+   "category": "rent"
+  },
+  {
+   "name": "MetroLoft Housing Co.",
+   "category": "rent"
+  },
+  {
+   "name": "BlueDoor Residential Rentals",
+   "category": "rent"
+  },
+  {
+   "name": "Quayside Property Group",
+   "category": "rent"
+  },
+  {
+   "name": "Hearthline Rentals",
+   "category": "rent"
+  },
+  {
+   "name": "Meadowgate Lettings",
+   "category": "rent"
+  },
+  {
+   "name": "Cardexa Financial",
+   "category": "credit card"
+  },
+  {
+   "name": "PulseCard Financial",
+   "category": "credit card"
+  },
+  {
+   "name": "Silverfin Card Services",
+   "category": "credit card"
+  },
+  {
+   "name": "NovaPlast Card Issuers",
+   "category": "credit card"
+  },
+  {
+   "name": "Marlowe Card Services",
+   "category": "credit card"
+  },
+  {
+   "name": "OrbitCard Financial",
+   "category": "credit card"
+  },
+  {
+   "name": "QuillCard Financial",
+   "category": "credit card"
+  },
+  {
+   "name": "Wavelength Credit Card Co.",
+   "category": "credit card"
+  }
+ ]
+}

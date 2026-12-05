@@ -1,0 +1,11 @@
+# WebHands data pipeline (Python 3.12). The eval harness has its own list: eval/requirements.txt
+openai==3.63.0
+datasets==5.2.0
+huggingface_hub==2.5.0
+transformers==5.26.0
+tokenizers==0.23.3
+ftfy==6.3.1
+pyyaml==6.0.4
+jsonschema==4.26.0
+pyarrow==26.0.1
+requests==2.34.2

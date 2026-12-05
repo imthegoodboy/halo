@@ -1,0 +1,24 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Ambient",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "d246503630c93d16",
+ "data": [
+  "Actually, skip it, thanks.",
+  "Don't bother, I'd rather not.",
+  "Don't do it, thanks anyway.",
+  "Hold off on that, okay?",
+  "I'd prefer you didn't do that.",
+  "I'd rather you didn't, thanks.",
+  "No need, please leave it.",
+  "No thanks, please don't do that.",
+  "Not now, please don't.",
+  "Please don't, I'm not comfortable with that.",
+  "Please hold off, no thanks.",
+  "Skip that one, please."
+ ]
+}

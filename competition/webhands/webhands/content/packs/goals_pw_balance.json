@@ -1,0 +1,60 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "InferenceNet",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "c76f09efe19ff600",
+ "data": {
+  "typed": [
+   "Can I get the current balance of my {account} account?",
+   "Can you check my {account} balance for me?",
+   "Can you tell me what my {account} balance is today?",
+   "Check the balance of my {account} account and let me know.",
+   "Could you look up the balance in my {account} account?",
+   "Could you please provide my {account} account balance?",
+   "Give me an update on my {account} account balance.",
+   "I need my current {account} balance.",
+   "I want to see my current {account} balance.",
+   "I'd appreciate it if you could check my {account} balance.",
+   "I'd like the current balance on my {account} account, please.",
+   "I'd like to know my current {account} balance.",
+   "I'm asking for the current balance of my {account} account.",
+   "Kindly let me know my {account} account balance.",
+   "Please fetch the current balance for my {account} account.",
+   "Please give me the latest balance for my {account} account.",
+   "Please report the balance in my {account} account as of now.",
+   "Please tell me the current balance of my {account} account.",
+   "Show me the balance on my {account} account.",
+   "Tell me how much is in my {account} account at the moment.",
+   "What amount is currently in my {account} account?",
+   "What is the balance in my {account} account right now?",
+   "What's my current {account} balance?",
+   "What's the balance sitting in my {account} account?",
+   "What's the present balance on my {account} account?",
+   "Would you mind telling me my {account} balance?"
+  ],
+  "spoken": [
+   "Can you tell me, um, how much is in my {account} account right now?",
+   "Can you, uh, look up the balance—my {account} account balance?",
+   "Hey, can you—can you check my {account} balance for me?",
+   "Hey, uh, check my {account} balance for me, would you?",
+   "Hey, what's my {account} balance at the moment, uh, currently?",
+   "I was wondering, um, what's in my {account} account right now?",
+   "I'd like to know, uh, the balance of my {account} account, please.",
+   "Okay so, like, what's the current balance of my {account} account?",
+   "So I need—I need my current {account} balance, um, thanks.",
+   "So, uh, I need to know the balance, you know, the current one, on my {account} account.",
+   "So, uh, please tell me the current balance in my {account} account.",
+   "Uh, could you please, um, give me the balance in my {account} account?",
+   "Uh, tell me my {account} balance, please?",
+   "Uh, what is the, the balance, the current balance, in my {account} account?",
+   "Um, I'd like the, the current balance on my {account} account, please.",
+   "Um, so, my {account} account—what's the current balance?",
+   "Um, what's the balance on my {account} account, like, right now?",
+   "Um, what's the, uh, current balance on my {account} account?"
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Doubleword",
+  "seed": 1,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "6c0a418c63533684",
+ "data": {
+  "typed": [
+   "Can you forward the email from {sender} about {topic} to {contact} for me?",
+   "Can you send {contact} the email from {sender} about {topic}?",
+   "Could you forward {sender}'s email about {topic} to {contact}?",
+   "Could you pass the email from {sender} about {topic} on to {contact}?",
+   "Forward the email about {topic} from {sender} to {contact}.",
+   "Forward the email from {sender} about {topic} to {contact} now.",
+   "Forward the email from {sender} about {topic} to {contact} right away, please.",
+   "Forward the email from {sender} regarding {topic} to {contact}, please.",
+   "Forward the email that {sender} sent about {topic} to {contact}.",
+   "Forward {sender}'s email about {topic} to {contact} when you get a chance.",
+   "Go ahead and forward the email from {sender} about {topic} to {contact}.",
+   "I need the email from {sender} about {topic} forwarded to {contact}.",
+   "I'd appreciate it if you could forward the email from {sender} about {topic} to {contact}.",
+   "I'd like you to forward the message from {sender} about {topic} to {contact}.",
+   "Kindly forward the email from {sender} about {topic} to {contact}.",
+   "Please forward the email from {sender} about {topic} to {contact}.",
+   "Please forward the email from {sender} regarding {topic} over to {contact}.",
+   "Please forward to {contact} the email from {sender} concerning {topic}.",
+   "Please forward {contact} the email from {sender} about {topic}.",
+   "Please make sure the email from {sender} about {topic} gets forwarded to {contact}.",
+   "Please send along the email from {sender} about {topic} to {contact}.",
+   "Send the email from {sender} about {topic} to {contact} by forwarding it, please.",
+   "Would you forward the email from {sender} about {topic} to {contact}?",
+   "Would you mind forwarding the email from {sender} on {topic} to {contact}?"
+  ],
+  "spoken": [
+   "So I need you to forward the email from {sender} about {topic} to {contact}, okay?",
+   "So, uh, can you forward {sender}'s email about {topic} to {contact} for me?",
+   "So, um, the email from {sender} about {topic}, forward that to {contact}, please.",
+   "Uh, I want the email from {sender} about {topic} forwarded to {contact}, yeah.",
+   "Uh, could you, um, send the email from {sender} about {topic} on to {contact}?",
+   "Uh, please forward, um, the email from {sender} about {topic} to {contact}.",
+   "Uh, so, the email from {sender} about {topic}, forward it to {contact}, please.",
+   "Um, I'd like you to forward the email from {sender} about {topic} to {contact}, please.",
+   "Um, can you forward the email from {sender} about {topic} over to {contact}?",
+   "Um, can you forward the email from {sender} about {topic} to {contact}?",
+   "Um, could you forward to {contact} the email from {sender} about {topic}?",
+   "Um, forward the email from {sender}, about {topic}, to {contact}, would you?",
+   "Yeah, so forward the email from {sender} about {topic} to {contact}, uh, thanks.",
+   "Yeah, so, uh, forward {sender}'s email, the one about {topic}, to {contact}, please.",
+   "Yeah, uh, can you take the email from {sender} about {topic} and forward it to {contact}?",
+   "Yeah, uh, forward the email from {sender} about {topic} to {contact}, okay?"
+  ]
+ }
+}

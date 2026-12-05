@@ -1,0 +1,59 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "InferenceNet",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "20063c4b085efca1",
+ "data": {
+  "typed": [
+   "Can you check the amount charged for my most recent card transaction at {merchant}?",
+   "Can you find the amount for my most recent card transaction at {merchant}?",
+   "Can you get the total of my most recent card transaction at {merchant} for me?",
+   "Can you tell me the amount of my latest card transaction at {merchant}?",
+   "Could you confirm how much my most recent card transaction at {merchant} was?",
+   "Could you find out the amount for my most recent card transaction at {merchant}?",
+   "Could you look up the total of my latest card transaction at {merchant}?",
+   "Could you tell me what my most recent card transaction at {merchant} came to?",
+   "How much did my most recent card transaction at {merchant} come to?",
+   "I need the amount of my latest card transaction at {merchant}.",
+   "I need to know how much my last card transaction at {merchant} came to.",
+   "I want to find out the amount of my latest card transaction at {merchant}.",
+   "I would appreciate it if you could find how much my latest card transaction at {merchant} was.",
+   "I would like to know the amount of my last card transaction at {merchant}.",
+   "Please check how much I spent on my most recent card transaction at {merchant}.",
+   "Please find out how much my most recent card transaction at {merchant} was.",
+   "Please give me the amount of my last card transaction at {merchant}.",
+   "Please look up how much my last card transaction at {merchant} was for.",
+   "Please retrieve the amount of my last card transaction at {merchant}.",
+   "Please tell me how much was charged on my last card transaction at {merchant}.",
+   "Please tell me the value of my last card transaction at {merchant}.",
+   "What did my most recent card transaction at {merchant} amount to?",
+   "What is the amount of my most recent card transaction at {merchant}?",
+   "What was the amount of my most recent card transaction at {merchant}?",
+   "What was the cost of my latest card transaction at {merchant}?"
+  ],
+  "spoken": [
+   "Can you, uh, tell me what my most recent card transaction at {merchant} came to?",
+   "Hey, uh, I need to know what my last card transaction at {merchant} came to, please.",
+   "Hmm, I need, uh, the amount of my last card transaction at {merchant}, please.",
+   "Okay so, uh, how much was my last card transaction at {merchant}, um, in total?",
+   "Okay, um, please look up how much my last card transaction at {merchant} was.",
+   "So yeah, uh, could you find the total for my latest card transaction at {merchant}?",
+   "So, uh, please retrieve the amount of my last card transaction at {merchant}.",
+   "So, um, could you check the amount of my latest card transaction at {merchant}?",
+   "Uh, I want to know, um, the amount of my latest card transaction at {merchant}.",
+   "Uh, I would like, um, the amount of my latest card transaction at {merchant}.",
+   "Uh, please check, um, how much I spent on my most recent card transaction at {merchant}.",
+   "Uh, what did my most recent card transaction at {merchant} come to, um, exactly?",
+   "Uh, what was, um, my most recent card transaction at {merchant}, how much was it?",
+   "Um, can you find out, uh, how much my most recent card transaction at {merchant} was?",
+   "Um, can you tell me the value of my latest card transaction at {merchant}?",
+   "Um, could you confirm how much my most recent card transaction at {merchant} was?",
+   "Um, my last card transaction at {merchant}, uh, how much was that?",
+   "Um, please tell me, uh, what my most recent card transaction at {merchant} cost."
+  ]
+ }
+}

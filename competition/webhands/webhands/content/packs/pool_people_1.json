@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Inceptron",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "35278aa24b4a87d8",
+ "data": [
+  {
+   "first": "Amina",
+   "last": "Diallo"
+  },
+  {
+   "first": "Rajesh",
+   "last": "Nair"
+  },
+  {
+   "first": "Mei-Ling",
+   "last": "Chen"
+  },
+  {
+   "first": "Tomás",
+   "last": "Herrera"
+  },
+  {
+   "first": "Fatima",
+   "last": "Al-Sayed"
+  },
+  {
+   "first": "Kwame",
+   "last": "Mensah"
+  },
+  {
+   "first": "Yuki",
+   "last": "Tanaka"
+  },
+  {
+   "first": "Priya",
+   "last": "Raman"
+  },
+  {
+   "first": "Dmitri",
+   "last": "Volkov"
+  },
+  {
+   "first": "Aisha",
+   "last": "Bello"
+  },
+  {
+   "first": "Santiago",
+   "last": "Quispe"
+  },
+  {
+   "first": "Leila",
+   "last": "Haddad"
+  },
+  {
+   "first": "Minh",
+   "last": "Nguyen"
+  },
+  {
+   "first": "Ingrid",
+   "last": "Solberg"
+  },
+  {
+   "first": "Tariq",
+   "last": "Rahman"
+  },
+  {
+   "first": "Nia",
+   "last": "Mwangi"
+  },
+  {
+   "first": "Sofia",
+   "last": "Petrova"
+  },
+  {
+   "first": "Arjun",
+   "last": "Mehta"
+  },
+  {
+   "first": "Zara",
+   "last": "Khan"
+  },
+  {
+   "first": "Mateo",
+   "last": "Alvarez"
+  },
+  {
+   "first": "Chidi",
+   "last": "Okonkwo"
+  },
+  {
+   "first": "Hana",
+   "last": "Kim"
+  },
+  {
+   "first": "Omar",
+   "last": "Farouk"
+  },
+  {
+   "first": "Elena",
+   "last": "Popescu"
+  },
+  {
+   "first": "Kofi",
+   "last": "Asante"
+  },
+  {
+   "first": "Ananya",
+   "last": "Iyer"
+  },
+  {
+   "first": "Pavel",
+   "last": "Novak"
+  },
+  {
+   "first": "Layla",
+   "last": "Hassan"
+  },
+  {
+   "first": "Diego",
+   "last": "Morales"
+  },
+  {
+   "first": "Siti",
+   "last": "Rahayu"
+  },
+  {
+   "first": "Mikhail",
+   "last": "Sokolov"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Ndlovu"
+  },
+  {
+   "first": "Ravi",
+   "last": "Prasad"
+  },
+  {
+   "first": "Camila",
+   "last": "Rojas"
+  },
+  {
+   "first": "Ahmed",
+   "last": "Mansour"
+  },
+  {
+   "first": "Ji-woo",
+   "last": "Park"
+  },
+  {
+   "first": "Lucia",
+   "last": "Ferreira"
+  },
+  {
+   "first": "Hassan",
+   "last": "Ali"
+  },
+  {
+   "first": "Mei",
+   "last": "Lin"
+  },
+  {
+   "first": "Olumide",
+   "last": "Adeyemi"
+  }
+ ]
+}

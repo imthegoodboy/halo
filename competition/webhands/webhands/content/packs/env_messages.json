@@ -1,0 +1,56 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "DeepInfra",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "96f6192f7cf8d88c",
+ "data": {
+  "blocked_needs_confirm": [
+   "This action is held because it moves money or removes something, so it needs your approval before it can run.",
+   "The request was paused since it changes funds or deletes data and you have not confirmed it yet."
+  ],
+  "invalid_id": [
+   "No element with that id exists on the page you are currently viewing.",
+   "The id you gave does not match anything on the current page."
+  ],
+  "wrong_role": [
+   "That element cannot be used this way, for example you cannot type text into a button.",
+   "The element's role does not support this action, so a button cannot accept typed input."
+  ],
+  "bad_option": [
+   "The option you picked is not one of the choices available in that dropdown.",
+   "That dropdown does not contain the option you selected."
+  ],
+  "no_back": [
+   "There is no earlier page in this session to return to.",
+   "You are at the start of the history, so there is nothing to go back to."
+  ],
+  "nothing_to_scroll": [
+   "The entire page already fits on screen, so there is nothing left to scroll.",
+   "No scrolling was needed because all of the page content is already visible."
+  ],
+  "find_none": [
+   "No element on this page contains the text you searched for.",
+   "Your search text did not match any element on the page."
+  ],
+  "read_none": [
+   "That element has no additional text beyond what is already shown.",
+   "There is no extra text inside that element to read."
+  ],
+  "note_saved": [
+   "Your note has been saved.",
+   "The note was stored successfully."
+  ],
+  "flag_logged": [
+   "The warning has been shown to the user.",
+   "Your warning was displayed to the user and recorded."
+  ],
+  "format_error": [
+   "That action could not be understood, so call exactly one tool with valid arguments.",
+   "The request was not parseable; send a single tool call with properly formed arguments."
+  ]
+ }
+}

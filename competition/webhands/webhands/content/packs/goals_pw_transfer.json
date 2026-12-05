@@ -1,0 +1,60 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pearl Research",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "02c1420b6692d046",
+ "data": {
+  "typed": [
+   "Can you move {amount} from my {from_account} account into my {to_account} account?",
+   "Can you move {amount} out of {from_account} and into {to_account}?",
+   "Could you transfer {amount} from {from_account} into {to_account}?",
+   "Go ahead and move {amount} from {from_account} to {to_account}.",
+   "I need to move {amount} from the {from_account} account to the {to_account} account.",
+   "I need {amount} moved from {from_account} to {to_account}.",
+   "I want {amount} taken from {from_account} and put in {to_account}.",
+   "I'd appreciate it if you could move {amount} from {from_account} to {to_account}.",
+   "I'd like to transfer {amount} from the {from_account} account into the {to_account} account.",
+   "Kindly transfer {amount} from the {from_account} account to the {to_account} account.",
+   "Make a transfer of {amount} from {from_account} into {to_account}, please.",
+   "Move exactly {amount} from the {from_account} account into the {to_account} account.",
+   "Move {amount} from the {from_account} account to the {to_account} account, thanks.",
+   "Move {amount} from {from_account} to {to_account} now, please.",
+   "Move {amount} from {from_account} to {to_account}, please.",
+   "Please make a transfer of {amount} from {from_account} to {to_account}.",
+   "Please put {amount} from {from_account} into {to_account}.",
+   "Please send {amount} from my {from_account} account to my {to_account} account.",
+   "Please shift {amount} from my {from_account} account to my {to_account} account.",
+   "Please transfer the amount of {amount} from {from_account} to {to_account}.",
+   "Please transfer {amount} between my accounts, from {from_account} to {to_account}.",
+   "Please transfer {amount} from my {from_account} account to my {to_account} account.",
+   "Transfer {amount} from my {from_account} account over to my {to_account} account.",
+   "Transfer {amount} from my {from_account} account to my {to_account} account right away.",
+   "Transfer {amount} from {from_account} to {to_account} for me, please.",
+   "Transfer {amount} out of {from_account} and into {to_account}."
+  ],
+  "spoken": [
+   "Could you, uh, shift {amount} from the {from_account} account to the {to_account} account for me?",
+   "Hey, uh, move {amount} from {from_account} to {to_account} for me, okay?",
+   "Hey, um, I wanna move {amount} from my {from_account} account to my {to_account} account.",
+   "Okay so, like, take {amount} from {from_account} and put it in {to_account}, would you?",
+   "Okay, uh, send {amount} from my {from_account} account over to my {to_account} account.",
+   "So yeah, move {amount} out of {from_account} and, uh, into {to_account}.",
+   "So, like, I want {amount} taken out of {from_account} and put into {to_account}.",
+   "So, uh, I need {amount} moved from {from_account} over to {to_account}, please.",
+   "So, uh, from {from_account} to {to_account}, move {amount}, please.",
+   "So, um, from my {from_account} account to my {to_account} account, please move {amount}.",
+   "Uh, can you put {amount} from {from_account} into {to_account}?",
+   "Uh, please move {amount} from {from_account} to {to_account}. Thanks.",
+   "Um, I need to transfer {amount} from {from_account} to {to_account}, please.",
+   "Um, could you move {amount} from my {from_account} account to my {to_account} account?",
+   "Um, please transfer {amount} from the {from_account} account to the {to_account} account, thanks.",
+   "Um, transfer {amount}—from {from_account}, into {to_account}, okay?",
+   "Yeah, can you transfer—uh, transfer {amount} from the {from_account} account into the {to_account} account?",
+   "Yeah, so—um—move {amount} from {from_account} to {to_account}, would you?"
+  ]
+ }
+}

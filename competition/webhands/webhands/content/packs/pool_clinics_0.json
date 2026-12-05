@@ -1,0 +1,156 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Cloudflare",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "e0462055ba93ace2",
+ "data": [
+  {
+   "name": "Molar & Moor",
+   "kind": "dentist"
+  },
+  {
+   "name": "Kieselstein Zahnwerk",
+   "kind": "dentist"
+  },
+  {
+   "name": "The Gilded Fang",
+   "kind": "dentist"
+  },
+  {
+   "name": "Dent du Nord",
+   "kind": "dentist"
+  },
+  {
+   "name": "Pocketful of Enamel",
+   "kind": "dentist"
+  },
+  {
+   "name": "Ivory Lantern",
+   "kind": "dentist"
+  },
+  {
+   "name": "Peripheral Visions",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "Lumen & Lash",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "Ojo Pequeño",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "The Blinking Atlas",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "Fovea Central",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "Squint & Co.",
+   "kind": "eye clinic"
+  },
+  {
+   "name": "Tendon & Tonic",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Kinesis Kiosk",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Bend & Borrow",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Muskelwerk",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Psoas & Pause",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Ligament Lullaby",
+   "kind": "physiotherapy"
+  },
+  {
+   "name": "Hearth & Pulse",
+   "kind": "family doctor"
+  },
+  {
+   "name": "The Common Room Clinic",
+   "kind": "family doctor"
+  },
+  {
+   "name": "Doktor Haus",
+   "kind": "family doctor"
+  },
+  {
+   "name": "Auntie's Ledger",
+   "kind": "family doctor"
+  },
+  {
+   "name": "Wellness Nook",
+   "kind": "family doctor"
+  },
+  {
+   "name": "Praxis Nebel",
+   "kind": "family doctor"
+  },
+  {
+   "name": "The Four-Legged Ledger",
+   "kind": "vet"
+  },
+  {
+   "name": "Fur & Feather Foundry",
+   "kind": "vet"
+  },
+  {
+   "name": "Veterinaria El Colmillo",
+   "kind": "vet"
+  },
+  {
+   "name": "Tailspin Veterinary",
+   "kind": "vet"
+  },
+  {
+   "name": "The Muzzle Mender",
+   "kind": "vet"
+  },
+  {
+   "name": "Claw & Cuddle",
+   "kind": "vet"
+  },
+  {
+   "name": "Dermis & Dross",
+   "kind": "dermatology"
+  },
+  {
+   "name": "The Skin Ledger",
+   "kind": "dermatology"
+  },
+  {
+   "name": "Pore & Pour",
+   "kind": "dermatology"
+  },
+  {
+   "name": "Hautwerk",
+   "kind": "dermatology"
+  },
+  {
+   "name": "Epidermis Emporium",
+   "kind": "dermatology"
+  },
+  {
+   "name": "Flake & Fortune",
+   "kind": "dermatology"
+  }
+ ]
+}

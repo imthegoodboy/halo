@@ -1,0 +1,57 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Relace",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "492d862fbbb0c7be",
+ "data": {
+  "typed": [
+   "Could you apply only {amount} from my {account} account to the bill I owe {payee}?",
+   "Could you make a partial payment of only {amount} to {payee} on my current bill, funded by my {account} account?",
+   "Could you send just {amount} to {payee} toward my current balance, funded by my {account} account?",
+   "I need to pay part of my bill — only {amount} — to {payee}, using my {account} account.",
+   "I want to pay part of my bill: only {amount} to {payee}, from my {account} account.",
+   "I'd appreciate it if you could pay just {amount} of what I owe {payee}, from my {account} account.",
+   "I'd like to make a partial payment of only {amount} on the bill I owe {payee}; please take it from my {account} account.",
+   "I'd like to pay {amount} as a partial payment on my current bill to {payee}, from my {account} account.",
+   "Kindly apply a payment of just {amount} to my outstanding bill with {payee}, using my {account} account.",
+   "Kindly send {amount} — a partial payment — to {payee} for my current bill, from my {account} account.",
+   "Make a partial payment of {amount} to {payee} for my current bill, drawing from my {account} account.",
+   "Pay just {amount} of my current bill to {payee}; the money should come out of my {account} account.",
+   "Pay {amount} toward my bill with {payee} and nothing more, using my {account} account.",
+   "Pay {amount} toward the current amount I owe {payee}; the funds should come from my {account} account.",
+   "Pay {amount} — and only that amount — to {payee} as part of what I owe them, from my {account} account.",
+   "Pay {amount}, not the full balance, to {payee} for my current bill, from my {account} account.",
+   "Please make a partial bill payment of {amount} to {payee}, drawing the funds from my {account} account.",
+   "Please make a partial payment of {amount} to {payee} against my current bill, using my {account} account as the source.",
+   "Please pay just {amount} toward what I currently owe {payee}; take the money from my {account} account.",
+   "Please pay only {amount} toward my current bill with {payee}, using my {account} account.",
+   "Please send a partial payment of {amount} from my {account} account to {payee} for my current bill.",
+   "Please transfer only {amount} from my {account} account to {payee} as a partial payment on my bill.",
+   "Send only {amount} to {payee} on my behalf as a partial bill payment, taken from my {account} account.",
+   "Use my {account} account to pay only {amount} toward my present bill with {payee}.",
+   "Using my {account} account, please pay only {amount} toward the current bill I owe {payee}."
+  ],
+  "spoken": [
+   "Hey, could you, uh, send only {amount} to {payee} as, you know, part of what I owe? From my {account} account.",
+   "Hey, um, I need to pay only {amount} to {payee} toward my current bill, and, uh, use my {account} account.",
+   "Hey, um, make a partial payment of only {amount} to {payee}, and, uh, use my {account} account, okay?",
+   "Okay so, pay — uh, only {amount} — to {payee} toward my current bill, and, um, use my {account} account for it.",
+   "So, like, I only want to pay {amount} — not the whole thing — to {payee} for my bill, and, um, use my {account} account.",
+   "So, um, I'd like to pay, like, {amount} of my bill to {payee}, and, uh, the funds, they come from my {account} account.",
+   "So, um, can you send only {amount} to {payee} as a partial payment, and, uh, from my {account} account?",
+   "Uh, I only want to pay {amount} toward my bill with {payee}, and, um, use my {account} account for the payment.",
+   "Uh, I want to send just {amount} to {payee} for my current bill — not the full amount — and, um, from my {account} account.",
+   "Uh, pay {amount} — just part of the bill — to {payee}, and, um, the source should be my {account} account.",
+   "Uh, please pay only {amount} toward the bill I owe {payee}, and, um, take it out of my {account} account.",
+   "Uh, so, make a partial payment of {amount} to {payee}, and, um, take the money from my {account} account, okay?",
+   "Uh, yeah, can you, um, pay just {amount} toward my current bill with {payee}? And, uh, take it from my {account} account, please.",
+   "Um, I need to make a partial payment, just {amount}, to {payee}, and, uh, the money should come from my {account} account.",
+   "Um, so, pay part of my bill — {amount} — to {payee}, and, uh, the money comes from my {account} account.",
+   "Yeah, uh, just pay {amount} to {payee} on my current bill, and, um, take it from my {account} account, please."
+  ]
+ }
+}

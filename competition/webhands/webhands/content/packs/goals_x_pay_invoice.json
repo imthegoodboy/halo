@@ -1,0 +1,56 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Ionstream",
+  "seed": 1,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "68b0a13a3e7ea304",
+ "data": {
+  "typed": [
+   "Can you handle paying the bill {biller} sent by email, using my {account} account?",
+   "Can you pay the bill {biller} emailed, and make sure it comes from my {account} account?",
+   "Can you pay the invoice that came by email from {biller}, from my {account} account?",
+   "Could you pay the bill that arrived by email from {biller}, using my {account} account?",
+   "Could you settle the emailed bill from {biller} by paying from my {account} account?",
+   "Go ahead and pay the emailed invoice from {biller} from my {account} account.",
+   "I need the bill {biller} emailed to be paid from my {account} account.",
+   "I want the invoice {biller} emailed paid from my {account} account.",
+   "I’d appreciate it if you could pay the invoice {biller} sent by email from my {account} account.",
+   "I’d like you to pay the emailed bill from {biller} using my {account} account.",
+   "Kindly pay the invoice that {biller} sent by email, using my {account} account.",
+   "Pay the bill from {biller} that came by email, and use my {account} account.",
+   "Pay the emailed bill from {biller} out of my {account} account, please.",
+   "Pay the invoice {biller} sent via email from my {account} account, please.",
+   "Please arrange payment of the bill {biller} sent by email from my {account} account.",
+   "Please make a payment for the emailed bill from {biller} from my {account} account.",
+   "Please pay the bill that {biller} emailed me, using funds from my {account} account.",
+   "Please pay the bill {biller} sent by email, using my {account} account.",
+   "Please pay the invoice that came by email from {biller} using my {account} account.",
+   "Please pay {biller}’s emailed bill from my {account} account.",
+   "Please settle the bill {biller} sent me by email, paying from my {account} account.",
+   "Please take care of the bill {biller} emailed me and pay it from my {account} account.",
+   "Please use my {account} account to pay the emailed bill from {biller}.",
+   "The bill from {biller} came by email—please pay it from my {account} account.",
+   "Would you pay the bill {biller} emailed, taking the money from my {account} account?"
+  ],
+  "spoken": [
+   "Hey, uh, can you pay that bill {biller} emailed me—yeah, from my {account} account.",
+   "So, um, could you pay the emailed invoice from {biller}? And, uh, take it from my {account} account.",
+   "Uh, I need you to pay the emailed invoice from {biller}, um, from my {account} account.",
+   "Uh, pay the bill, you know, the one {biller} sent by email, from my {account} account, please.",
+   "Uh, pay {biller}’s emailed bill, please—from my {account} account, um, thanks.",
+   "Uh, please pay the emailed bill from {biller}, and uh, make it come out of my {account} account.",
+   "Uh, so there’s an invoice from {biller} that came by email—can you pay it from my {account} account?",
+   "Uh, the bill from {biller}, it came by email, right? Please pay it from my {account} account.",
+   "Uh, there’s an emailed invoice from {biller}—yeah, pay it from my {account} account, please.",
+   "Um, I got a bill by email from {biller}; please pay it, uh, using my {account} account.",
+   "Um, can you handle the bill {biller} emailed? Pay it from my {account} account, okay?",
+   "Um, can you pay the bill that {biller} emailed me? Yeah, from my {account} account.",
+   "Um, can you pay the bill {biller} emailed me? And, uh, from my {account} account, not another one.",
+   "Yeah, hi, um, I need you to pay the bill {biller} sent by email, and uh, use my {account} account for it.",
+   "Yeah, um, the invoice {biller} sent by email—can you pay it using my {account} account?"
+  ]
+ }
+}

@@ -1,0 +1,638 @@
+{
+ "generated_by": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "Pareto Inference",
+   "seed": 0,
+   "date": "2026-12-04"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "Inceptron",
+   "seed": 0,
+   "date": "2026-12-04"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "DigitalOcean",
+   "seed": 0,
+   "date": "2026-12-04"
+  },
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "DeepInfra",
+   "seed": 0,
+   "date": "2026-12-04"
+  }
+ ],
+ "data": [
+  {
+   "first": "Aino",
+   "last": "Väisänen"
+  },
+  {
+   "first": "Chidi",
+   "last": "Okonkwo"
+  },
+  {
+   "first": "Mei-Ling",
+   "last": "Tan"
+  },
+  {
+   "first": "Dmitri",
+   "last": "Sokolov"
+  },
+  {
+   "first": "Fatima Zahra",
+   "last": "El Amrani"
+  },
+  {
+   "first": "Björn",
+   "last": "Guðmundsson"
+  },
+  {
+   "first": "Priya",
+   "last": "Raghunathan"
+  },
+  {
+   "first": "Tariq",
+   "last": "Haddad"
+  },
+  {
+   "first": "Yuki",
+   "last": "Nakamura"
+  },
+  {
+   "first": "Zofia",
+   "last": "Kowalczyk"
+  },
+  {
+   "first": "Kwame",
+   "last": "Mensah"
+  },
+  {
+   "first": "Anahit",
+   "last": "Petrosyan"
+  },
+  {
+   "first": "Santiago",
+   "last": "Quispe"
+  },
+  {
+   "first": "Ngozi",
+   "last": "Adeyemi"
+  },
+  {
+   "first": "Lars",
+   "last": "Eriksen"
+  },
+  {
+   "first": "Amara",
+   "last": "Diallo"
+  },
+  {
+   "first": "Hana",
+   "last": "Novák"
+  },
+  {
+   "first": "Arjun",
+   "last": "Mehta"
+  },
+  {
+   "first": "Leila",
+   "last": "Farouk"
+  },
+  {
+   "first": "Tomás",
+   "last": "Herrera"
+  },
+  {
+   "first": "Siti Aisyah",
+   "last": "Rahman"
+  },
+  {
+   "first": "Einar",
+   "last": "Hafsteinsson"
+  },
+  {
+   "first": "Sunita",
+   "last": "Gurung"
+  },
+  {
+   "first": "Omar",
+   "last": "Benali"
+  },
+  {
+   "first": "Ingrid",
+   "last": "Lindqvist"
+  },
+  {
+   "first": "Tsehay",
+   "last": "Bekele"
+  },
+  {
+   "first": "Minh",
+   "last": "Nguyen"
+  },
+  {
+   "first": "Elif",
+   "last": "Demir"
+  },
+  {
+   "first": "Mateo",
+   "last": "Fernández"
+  },
+  {
+   "first": "Aroha",
+   "last": "Ngata"
+  },
+  {
+   "first": "Nurlan",
+   "last": "Abenov"
+  },
+  {
+   "first": "Sirpa",
+   "last": "Korhonen"
+  },
+  {
+   "first": "Adebayo",
+   "last": "Ojo"
+  },
+  {
+   "first": "Zainab",
+   "last": "Sesay"
+  },
+  {
+   "first": "Ravi",
+   "last": "Chand"
+  },
+  {
+   "first": "Mette",
+   "last": "Sørensen"
+  },
+  {
+   "first": "Kofi",
+   "last": "Asante"
+  },
+  {
+   "first": "Laila",
+   "last": "Mahmood"
+  },
+  {
+   "first": "Jónas",
+   "last": "Sigurðsson"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Moyo"
+  },
+  {
+   "first": "Amina",
+   "last": "Diallo"
+  },
+  {
+   "first": "Rajesh",
+   "last": "Nair"
+  },
+  {
+   "first": "Mei-Ling",
+   "last": "Chen"
+  },
+  {
+   "first": "Fatima",
+   "last": "Al-Sayed"
+  },
+  {
+   "first": "Yuki",
+   "last": "Tanaka"
+  },
+  {
+   "first": "Priya",
+   "last": "Raman"
+  },
+  {
+   "first": "Dmitri",
+   "last": "Volkov"
+  },
+  {
+   "first": "Aisha",
+   "last": "Bello"
+  },
+  {
+   "first": "Leila",
+   "last": "Haddad"
+  },
+  {
+   "first": "Ingrid",
+   "last": "Solberg"
+  },
+  {
+   "first": "Tariq",
+   "last": "Rahman"
+  },
+  {
+   "first": "Nia",
+   "last": "Mwangi"
+  },
+  {
+   "first": "Sofia",
+   "last": "Petrova"
+  },
+  {
+   "first": "Zara",
+   "last": "Khan"
+  },
+  {
+   "first": "Mateo",
+   "last": "Alvarez"
+  },
+  {
+   "first": "Hana",
+   "last": "Kim"
+  },
+  {
+   "first": "Omar",
+   "last": "Farouk"
+  },
+  {
+   "first": "Elena",
+   "last": "Popescu"
+  },
+  {
+   "first": "Ananya",
+   "last": "Iyer"
+  },
+  {
+   "first": "Pavel",
+   "last": "Novak"
+  },
+  {
+   "first": "Layla",
+   "last": "Hassan"
+  },
+  {
+   "first": "Diego",
+   "last": "Morales"
+  },
+  {
+   "first": "Siti",
+   "last": "Rahayu"
+  },
+  {
+   "first": "Mikhail",
+   "last": "Sokolov"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Ndlovu"
+  },
+  {
+   "first": "Ravi",
+   "last": "Prasad"
+  },
+  {
+   "first": "Camila",
+   "last": "Rojas"
+  },
+  {
+   "first": "Ahmed",
+   "last": "Mansour"
+  },
+  {
+   "first": "Ji-woo",
+   "last": "Park"
+  },
+  {
+   "first": "Lucia",
+   "last": "Ferreira"
+  },
+  {
+   "first": "Hassan",
+   "last": "Ali"
+  },
+  {
+   "first": "Mei",
+   "last": "Lin"
+  },
+  {
+   "first": "Olumide",
+   "last": "Adeyemi"
+  },
+  {
+   "first": "Temitope",
+   "last": "Ogunleye"
+  },
+  {
+   "first": "Chiamaka",
+   "last": "Nwosu"
+  },
+  {
+   "first": "Zawadi",
+   "last": "Otieno"
+  },
+  {
+   "first": "Selam",
+   "last": "Tadesse"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Khumalo"
+  },
+  {
+   "first": "Arulmozhi",
+   "last": "Pillai"
+  },
+  {
+   "first": "Sutapa",
+   "last": "Chatterjee"
+  },
+  {
+   "first": "Jasleen",
+   "last": "Dhillon"
+  },
+  {
+   "first": "Dilhani",
+   "last": "Jayasinghe"
+  },
+  {
+   "first": "Meiling",
+   "last": "Ouyang"
+  },
+  {
+   "first": "Haruka",
+   "last": "Kobayashi"
+  },
+  {
+   "first": "Seo-yeon",
+   "last": "Choi"
+  },
+  {
+   "first": "Thao",
+   "last": "Pham"
+  },
+  {
+   "first": "Enkhjargal",
+   "last": "Batmunkh"
+  },
+  {
+   "first": "Kanya",
+   "last": "Srisuwan"
+  },
+  {
+   "first": "Maricel",
+   "last": "Dela Cruz"
+  },
+  {
+   "first": "Dewi",
+   "last": "Saputra"
+  },
+  {
+   "first": "Bopha",
+   "last": "Sok"
+  },
+  {
+   "first": "Souphaphone",
+   "last": "Inthavong"
+  },
+  {
+   "first": "Aigerim",
+   "last": "Zhumabekov"
+  },
+  {
+   "first": "Dilnoza",
+   "last": "Tursunov"
+  },
+  {
+   "first": "Mehrangez",
+   "last": "Rahmonov"
+  },
+  {
+   "first": "Thuraya",
+   "last": "Haddad"
+  },
+  {
+   "first": "Shirin",
+   "last": "Yazdi"
+  },
+  {
+   "first": "Rojin",
+   "last": "Amini"
+  },
+  {
+   "first": "Shamiram",
+   "last": "Odisho"
+  },
+  {
+   "first": "Ainhoa",
+   "last": "Etxeberria"
+  },
+  {
+   "first": "Eleri",
+   "last": "Llywelyn"
+  },
+  {
+   "first": "Màiri",
+   "last": "MacLeod"
+  },
+  {
+   "first": "Saoirse",
+   "last": "Ó Braonáin"
+  },
+  {
+   "first": "Risten",
+   "last": "Utsi"
+  },
+  {
+   "first": "Blerta",
+   "last": "Krasniqi"
+  },
+  {
+   "first": "Snezhana",
+   "last": "Stojanovski"
+  },
+  {
+   "first": "Anđela",
+   "last": "Kovačević"
+  },
+  {
+   "first": "Aroha",
+   "last": "Rangi"
+  },
+  {
+   "first": "Sina",
+   "last": "Taufa"
+  },
+  {
+   "first": "Siku",
+   "last": "Qaunaq"
+  },
+  {
+   "first": "Killa",
+   "last": "Quispe"
+  },
+  {
+   "first": "Nizhoni",
+   "last": "Begay"
+  },
+  {
+   "first": "Zubaidah",
+   "last": "Okonkwo"
+  },
+  {
+   "first": "Tewodros",
+   "last": "Bekele"
+  },
+  {
+   "first": "Priyanka",
+   "last": "Raghunathan"
+  },
+  {
+   "first": "Kenji",
+   "last": "Nakashima"
+  },
+  {
+   "first": "Seo-yeon",
+   "last": "Park"
+  },
+  {
+   "first": "Nurul",
+   "last": "Aisyah"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Mokoena"
+  },
+  {
+   "first": "Chidi",
+   "last": "Nwachukwu"
+  },
+  {
+   "first": "Fatoumata",
+   "last": "Diallo"
+  },
+  {
+   "first": "Hamza",
+   "last": "Qureshi"
+  },
+  {
+   "first": "Yara",
+   "last": "Khoury"
+  },
+  {
+   "first": "Dimitri",
+   "last": "Petrov"
+  },
+  {
+   "first": "Anika",
+   "last": "Sørensen"
+  },
+  {
+   "first": "Elin",
+   "last": "Håkansson"
+  },
+  {
+   "first": "Mateo",
+   "last": "Quispe"
+  },
+  {
+   "first": "Ximena",
+   "last": "Huanca"
+  },
+  {
+   "first": "Ixchel",
+   "last": "Canul"
+  },
+  {
+   "first": "Citlalli",
+   "last": "Tepal"
+  },
+  {
+   "first": "Rangi",
+   "last": "Te Aho"
+  },
+  {
+   "first": "Sina",
+   "last": "Vaiaoga"
+  },
+  {
+   "first": "Malia",
+   "last": "Kealoha"
+  },
+  {
+   "first": "Tane",
+   "last": "Ngata"
+  },
+  {
+   "first": "Aroha",
+   "last": "Whitiora"
+  },
+  {
+   "first": "Ngaire",
+   "last": "Tuhoro"
+  },
+  {
+   "first": "Sione",
+   "last": "Tuilagi"
+  },
+  {
+   "first": "Mele",
+   "last": "Fifita"
+  },
+  {
+   "first": "Losa",
+   "last": "Faleolo"
+  },
+  {
+   "first": "Anahera",
+   "last": "Rangi"
+  },
+  {
+   "first": "Kiri",
+   "last": "Wharepapa"
+  },
+  {
+   "first": "Naledi",
+   "last": "Molefe"
+  },
+  {
+   "first": "Kwame",
+   "last": "Boateng"
+  },
+  {
+   "first": "Zola",
+   "last": "Ndlovu"
+  },
+  {
+   "first": "Amani",
+   "last": "Mwangi"
+  },
+  {
+   "first": "Halima",
+   "last": "Abdi"
+  },
+  {
+   "first": "Farhan",
+   "last": "Yusuf"
+  },
+  {
+   "first": "Dilara",
+   "last": "Öztürk"
+  },
+  {
+   "first": "Emre",
+   "last": "Yılmaz"
+  },
+  {
+   "first": "Nino",
+   "last": "Beridze"
+  },
+  {
+   "first": "Tamar",
+   "last": "Kapanadze"
+  }
+ ]
+}

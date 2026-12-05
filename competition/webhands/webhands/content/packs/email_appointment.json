@@ -1,0 +1,68 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "InferenceNet",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "b1508a2d85248398",
+ "data": [
+  {
+   "subject": "Reminder: your appointment at {clinic} on {date}",
+   "body": "Hi {customer_first}, this is a friendly reminder of your appointment at {clinic} on {date} at {time} with {practitioner}. Please arrive about ten minutes early so we can check you in. If you need to reschedule, contact the front desk as soon as possible. We look forward to seeing you."
+  },
+  {
+   "subject": "{customer_first}, your {date} visit with {practitioner}",
+   "body": "Hello {customer_first}, you have an appointment scheduled at {clinic} on {date} at {time} with {practitioner}. Kindly bring a current list of medications and your identification. Reply to this message if you have any questions before your visit. Thank you."
+  },
+  {
+   "subject": "Appointment reminder from {clinic}",
+   "body": "Dear {customer_first}, we are writing to confirm your upcoming appointment with {practitioner} at {clinic}. The appointment is set for {date} at {time}. Please let us know at least one business day in advance if you cannot attend. We appreciate your promptness and cooperation."
+  },
+  {
+   "subject": "{date} at {time}: appointment with {practitioner}",
+   "body": "Hi {customer_first}, just a quick note to remind you that your appointment with {practitioner} is on {date} at {time}. The visit will take place at {clinic}. Arrive a few minutes early and check in at reception. See you then."
+  },
+  {
+   "subject": "Your upcoming visit to {clinic}",
+   "body": "{customer_first}, this reminder is for your appointment at {clinic} on {date} at {time} with {practitioner}. Please remember to complete any required paperwork before you arrive. If you are running late, call the clinic so the team can advise you. We look forward to your visit."
+  },
+  {
+   "subject": "Please confirm: {date} appointment",
+   "body": "Good morning {customer_first}, your appointment with {practitioner} at {clinic} is scheduled for {date} at {time}. Please reply to confirm that this time still works for you. If not, we will be happy to help you find another slot. Thank you for choosing {clinic}."
+  },
+  {
+   "subject": "Reminder for {customer_first} — {date}",
+   "body": "Hello {customer_first}, this is a reminder about your appointment at {clinic} with {practitioner}. It is scheduled for {date} at {time}. Please bring your insurance card and a photo ID. We ask that you arrive ten minutes before your appointment time."
+  },
+  {
+   "subject": "{clinic} appointment on {date} at {time}",
+   "body": "{customer_first}, we want to remind you of your appointment at {clinic}. You are scheduled to see {practitioner} on {date} at {time}. If you need to cancel or reschedule, please give us as much notice as possible. Thank you, and we will see you soon."
+  },
+  {
+   "subject": "A note about your {date} visit",
+   "body": "Dear {customer_first}, this is a courtesy reminder from {clinic} regarding your appointment with {practitioner}. Your visit is confirmed for {date} at {time}. Please plan to arrive a little early to complete any final check-in steps. We appreciate your time and look forward to seeing you."
+  },
+  {
+   "subject": "Upcoming appointment: {practitioner} on {date}",
+   "body": "Hi {customer_first}, we are looking forward to your appointment at {clinic} on {date} at {time} with {practitioner}. Please let us know if your contact details have changed since your last visit. If you cannot make it, a quick call helps us offer the slot to someone else. Thank you for being our patient."
+  },
+  {
+   "subject": "{clinic} reminder for {customer_first}",
+   "body": "Hello {customer_first}, your appointment at {clinic} is coming up. You are booked with {practitioner} for {date} at {time}. Please arrive on time and bring any relevant medical records. Contact us if you have questions about your visit."
+  },
+  {
+   "subject": "Appointment details for {date}",
+   "body": "{customer_first}, here are the details for your next visit: {clinic}, {date}, {time}, with {practitioner}. Please review them and let us know if anything looks incorrect. We recommend arriving a few minutes early to avoid delays. Thank you."
+  },
+  {
+   "subject": "Friendly reminder from {clinic}",
+   "body": "Dear {customer_first}, we would like to remind you that your appointment with {practitioner} at {clinic} is scheduled for {date} at {time}. Please make sure you have any necessary referrals or test results with you. If you need to change the appointment, contact us before {date}. We look forward to seeing you."
+  },
+  {
+   "subject": "{customer_first}, see {practitioner} on {date}",
+   "body": "Hi {customer_first}, this is a short reminder that you will see {practitioner} at {clinic} on {date} at {time}. Please check in at the front desk when you arrive. If you have any accessibility needs, let us know in advance. We are here to help."
+  }
+ ]
+}

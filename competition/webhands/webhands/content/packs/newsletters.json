@@ -1,0 +1,133 @@
+{
+ "generated_by": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "endpoint": "openrouter",
+   "provider": "River",
+   "seed": 0,
+   "date": "2026-12-04"
+  }
+ ],
+ "data": [
+  {
+   "sender": "Bjørn's Bicycle Bodega",
+   "topic": "Winter Studded Tire Preorder"
+  },
+  {
+   "sender": "La Cuchara Errante",
+   "topic": "Ceramic Tamale Steamer Restock"
+  },
+  {
+   "sender": "Kofi's Kente Corner",
+   "topic": "Handwoven Anniversary Cloth Drop"
+  },
+  {
+   "sender": "Sakura Suds Soapworks",
+   "topic": "Yuzu Charcoal Bath Bombs"
+  },
+  {
+   "sender": "The Rusty Anvil Gazette",
+   "topic": "Forge Welding Weekend Workshop"
+  },
+  {
+   "sender": "Mémé's Marmalade Mail",
+   "topic": "Fig & Walnut Preserve Batch"
+  },
+  {
+   "sender": "Dusty Trail Tack & Feed",
+   "topic": "Horse Blanket Repair Clinic"
+  },
+  {
+   "sender": "Neon Noodle Notices",
+   "topic": "Midnight Ramen Broth Kit"
+  },
+  {
+   "sender": "The Quiet Fern",
+   "topic": "Terrarium Moss Starter Set"
+  },
+  {
+   "sender": "Pão & Poesia",
+   "topic": "Sourdough Poetry Night Tickets"
+  },
+  {
+   "sender": "Wandering Yak Woolens",
+   "topic": "Yak Down Travel Scarf"
+  },
+  {
+   "sender": "Cactus Blossom Beauty",
+   "topic": "Prickly Pear Lip Balm"
+  },
+  {
+   "sender": "The Midnight Marmot",
+   "topic": "Headlamp Trail Running Kit"
+  },
+  {
+   "sender": "Saffron & Salt",
+   "topic": "Kashmiri Chili Blend Release"
+  },
+  {
+   "sender": "Cobblestone & Crumbs",
+   "topic": "Rye & Caraway Crackers"
+  },
+  {
+   "sender": "The Paper Kite",
+   "topic": "Letterpress Correspondence Cards"
+  },
+  {
+   "sender": "Tundra Treasures",
+   "topic": "Sealskin Mittens Limited Run"
+  },
+  {
+   "sender": "Mango Tango Mail",
+   "topic": "Passionfruit Hot Sauce"
+  },
+  {
+   "sender": "The Brass Compass",
+   "topic": "Brass Sextant Restoration Service"
+  },
+  {
+   "sender": "Velvet & Vine",
+   "topic": "Orange Wine Tasting Flight"
+  },
+  {
+   "sender": "The Looming Question",
+   "topic": "Indigo Dyeing Workshop Signup"
+  },
+  {
+   "sender": "Pixel & Pine",
+   "topic": "Custom Wooden Keyboard Wrist Rest"
+  },
+  {
+   "sender": "The Herbal Hare",
+   "topic": "Nettle & Mint Sleep Tea"
+  },
+  {
+   "sender": "Rooftop Honey Herald",
+   "topic": "Urban Hive Inspection Class"
+  },
+  {
+   "sender": "The Squeaky Wheel",
+   "topic": "Bike Chain Waxing Tutorial"
+  },
+  {
+   "sender": "Clove & Cedar",
+   "topic": "Cedar Storage Chest Preorder"
+  },
+  {
+   "sender": "The Wanderlust Wagon",
+   "topic": "Van Conversion Wiring Guide"
+  },
+  {
+   "sender": "Fjord & Flame",
+   "topic": "Cast Iron Fish Steamer"
+  },
+  {
+   "sender": "The Gilded Thimble",
+   "topic": "Goldwork Embroidery Starter Kit"
+  },
+  {
+   "sender": "Moss & Moon",
+   "topic": "Moon-Phase Planting Calendar"
+  }
+ ]
+}

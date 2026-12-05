@@ -1,0 +1,60 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pareto Inference",
+  "seed": 2,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "e04875017af20ae4",
+ "data": {
+  "typed": [
+   "Can I get my current {category} bill paid from my {account} account?",
+   "Can you make a payment for my current {category} bill from my {account} account?",
+   "Can you pay the current {category} bill with my {account} account, please?",
+   "Could you handle my current {category} bill payment from my {account} account?",
+   "Could you pay my current {category} bill by using my {account} account?",
+   "Could you pay the current {category} bill using my {account} account?",
+   "Go ahead and pay my current {category} bill from my {account} account.",
+   "I need my current {category} bill paid using my {account} account.",
+   "I want my current {category} bill paid from my {account} account.",
+   "I want to pay the current {category} bill from my {account} account.",
+   "I'd appreciate it if you could pay my current {category} bill from my {account} account.",
+   "I'd like the current {category} bill paid out of my {account} account.",
+   "I'd like to pay my current {category} bill from my {account} account.",
+   "Kindly pay my current {category} bill out of my {account} account.",
+   "Kindly settle the current {category} bill using my {account} account.",
+   "Pay my current {category} bill with my {account} account, please.",
+   "Please arrange payment of my current {category} bill from my {account} account.",
+   "Please make the current {category} bill payment from my {account} account.",
+   "Please pay my current {category} bill from my {account} account.",
+   "Please pay my {category} bill for the current period from my {account} account.",
+   "Please pay the current {category} bill out of my own {account} account.",
+   "Please process a payment for my current {category} bill from my {account} account.",
+   "Please settle my current {category} bill from my {account} account.",
+   "Please take care of my current {category} bill using my {account} account.",
+   "Please use my {account} account to pay my current {category} bill.",
+   "Would you please pay the current {category} bill from my {account} account?"
+  ],
+  "spoken": [
+   "Can you, uh, settle my current {category} bill from my {account} account, please?",
+   "Could you, uh, pay the current {category} bill — from my {account} account, I mean?",
+   "Hey, can you pay my, um, current {category} bill out of my {account} account?",
+   "Hey, uh, I need the current {category} bill paid — could you do that from my {account} account?",
+   "Hey, um, pay the current {category} bill for me — from my {account} account, please.",
+   "I need to, um, pay my current {category} bill, so please use my {account} account.",
+   "So, like, my current {category} bill — can you pay that from my {account} account?",
+   "So, uh, I'd like my current {category} bill paid from my {account} account.",
+   "So, um, please pay the, uh, current {category} bill using my {account} account.",
+   "Uh, I need my current {category} bill paid, so, um, use my {account} account.",
+   "Uh, could you pay my current {category} bill, and, um, take it from my {account} account?",
+   "Uh, please make the payment for my current {category} bill from my {account} account.",
+   "Um, I want to pay my current {category} bill, so, uh, use my {account} account, okay?",
+   "Um, can you handle my current {category} bill payment, uh, with my {account} account?",
+   "Um, can you pay my current {category} bill from my {account} account, please?",
+   "Um, go ahead and pay the current {category} bill, uh, using my {account} account.",
+   "Yeah, can you, uh, take care of my current {category} bill and use my {account} account for it?",
+   "Yeah, uh, please pay my current {category} bill, out of my {account} account."
+  ]
+ }
+}

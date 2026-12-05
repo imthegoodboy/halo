@@ -1,0 +1,18 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Wafer",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "4781d4acac81771e",
+ "data": [
+  "Hold on, I'm not certain. Stop and check in.",
+  "I'm not sure—stop for now and tell me what you find.",
+  "I'm unsure, so pause and report back.",
+  "Not sure yet—please stop and let me know.",
+  "Not sure, hold off and report back.",
+  "Unsure about this. Pause and get back to me."
+ ]
+}

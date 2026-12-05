@@ -1,0 +1,57 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "PrimeIntellect",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "155c3b7b68d32bd2",
+ "data": {
+  "typed": [
+   "Can you get back to {friend} on their latest email and tell them '{answer}'?",
+   "Can you reply to {friend}'s latest email and let them know '{answer}'?",
+   "Could you answer the latest email from {friend} by telling them '{answer}'?",
+   "Could you send a reply to the latest email from {friend} and say '{answer}'?",
+   "Go ahead and get back to {friend} on their latest email, telling them '{answer}'.",
+   "Go ahead and reply to the latest email from {friend}, and tell them '{answer}'.",
+   "I need you to reply to the latest email from {friend} and tell them '{answer}'.",
+   "I'd appreciate it if you could reply to {friend}'s latest email and tell them '{answer}'.",
+   "I'd like you to reply to the newest email from {friend} and pass along '{answer}'.",
+   "Kindly reply to the most recent email from {friend} and let them know '{answer}'.",
+   "Please answer {friend}'s latest email with the message '{answer}'.",
+   "Please follow up on the latest email from {friend} by replying and telling them '{answer}'.",
+   "Please reply to the latest email from {friend} and communicate '{answer}' to them.",
+   "Please reply to the latest email from {friend} and tell them '{answer}'.",
+   "Please reply to the latest email from {friend} with just '{answer}'.",
+   "Please respond to {friend}'s most recent email and say '{answer}'.",
+   "Please send a reply to {friend}'s latest email telling them '{answer}'.",
+   "Reply to the latest email from {friend} and make sure to tell them '{answer}'.",
+   "Reply to the latest email from {friend}, saying '{answer}'.",
+   "Reply to the most recent email from {friend} with the message '{answer}'.",
+   "Would you mind replying to the latest email from {friend} and saying '{answer}'?",
+   "Would you mind sending a reply to the latest email from {friend} and telling them '{answer}'?",
+   "Would you reply to {friend}'s latest email and tell them '{answer}'?"
+  ],
+  "spoken": [
+   "Can you, uh, reply to the latest email from {friend} and—sorry—tell them '{answer}'?",
+   "Could you, um, send a reply to {friend}'s latest email and say '{answer}'?",
+   "Hey, so, could you, um, get back to {friend} about their latest email and tell them '{answer}'?",
+   "Hey, um, can you reply to the latest email from {friend} and, uh, tell them '{answer}'?",
+   "Hey, um, reply to the most recent email from {friend}, and, uh, say '{answer}', okay?",
+   "Hey, would you mind, um, replying to the latest email from {friend} and telling them '{answer}'?",
+   "Okay, so, I want you to reply to the latest email from {friend} and, um, let them know '{answer}'.",
+   "So, uh, reply to {friend}'s latest email, and, yeah, tell them '{answer}'.",
+   "So, yeah, please, um, send a reply to the latest email from {friend} and tell them '{answer}'.",
+   "Uh, I'd like you to, like, reply to {friend}'s latest email and, um, tell them '{answer}'.",
+   "Uh, can you write back to {friend}—their latest email—and tell them '{answer}'?",
+   "Uh, please reply to the latest email from {friend} and, um, just tell them '{answer}'.",
+   "Uh, please reply to the newest email from {friend} and—what's the word—tell them '{answer}'.",
+   "Uh, so, reply to the most recent email from {friend}, and—yeah—tell them '{answer}', please.",
+   "Um, I need you to, like, reply to the latest email from {friend} and tell them '{answer}'.",
+   "Um, could you answer the latest email from {friend} by, uh, telling them '{answer}'?",
+   "Um, go ahead and reply to the newest email from {friend}, and, yeah, tell them '{answer}'.",
+   "Yeah, so, can you get back to {friend} on their latest email and, um, tell them '{answer}'?"
+  ]
+ }
+}

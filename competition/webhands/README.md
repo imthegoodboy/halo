@@ -1,0 +1,51 @@
+# WebHands: data pipeline and eval
+
+WebHands post-trains `openai/gpt-oss-20b` with Halo SFT into a text-only web agent. At each step the model reads
+the task, its earlier steps and the page as an accessibility tree, writes one short reason and calls one BrowserGym
+action. This folder holds the code that built the training data and the eval harness.
+
+- Dataset: https://huggingface.co/datasets/nikkuisgoodboy/webhands-phase1 (card and licence notice there)
+- Track: `ft-gpt-oss`
+
+## Layout
+
+| Path | What it does |
+|---|---|
+| `webhands/webfmt.py` | The prompt format, shared by training and eval: system prompt, 15 tool schemas, `render_user` |
+| `webhands/pageclean.py` | One page and history cleaner, used by the training rows and by every eval path |
+| `webhands/public/` | Converters: WebChain v2, Mind2Web, Go-Browse to one accessibility-tree format |
+| `webhands/env.py`, `webhands/tasks/`, `webhands/ui.py` | The practice sites (a bank and a webmail) with a scripted expert |
+| `webhands/gen/teacher_web.py` | Teacher (DeepSeek V4.1-Flash-1017) writes each step's reasoning; GLM judges check it |
+| `webhands/gen/build_web.py`, `build_env_web.py` | Build rows from converted trajectories and from the practice sites |
+| `webhands/gen/polish.py` | Cleans built rows and drops steps that teach something wrong |
+| `webhands/gen/retention.py`, `retention_toolcalls.py` | General-skill rows: gpt-oss-20b answers prompts itself |
+| `webhands/gen/assemble.py` | Final set: judge filters, decontamination, caps, split, stats, NOTICE |
+| `scripts/` | Judge passes, Go-Browse goal relabelling, audits, contamination check, dataset card |
+| `eval/` | The eval harness (practice sites, Mind2Web offline, MiniWoB++): see `eval/README.md` |
+
+## Rebuilding the dataset
+
+API keys are read from `~/.halo.env` (`BASETEN_API_KEY` for the teacher and judges, `OPENROUTER_API_KEY` for
+gpt-oss-20b). Every model call is cached on disk, so a rerun only pays for calls it has not made.
+
+```bash
+pip install -r requirements.txt
+python scripts/fetch_public_raw.py && python scripts/convert_public.py     # download and convert the sources
+python -m webhands.gen.build_web --source webchain --plan data/public/raw/webchain/plan_1800.json --name webchain
+python -m webhands.gen.build_web --source clean --file data/public/clean/mind2web_train.jsonl --name mind2web
+python scripts/gobrowse_relabel.py                                       # new Go-Browse goals from the actions
+python -m webhands.gen.build_web --source clean --file data/public/clean/gobrowse_qwen_relabeled.jsonl --name gobrowse
+python -m webhands.gen.build_env_web                                     # practice-site episodes
+python -m webhands.gen.polish
+python scripts/judge_extra.py final && python scripts/judge_actions.py
+python -m webhands.gen.retention && python -m webhands.gen.retention_toolcalls && python scripts/retention_final.py
+python -m webhands.gen.assemble --web "data/phase1/web_polished/*_rows.jsonl" --retention data/phase1/retention_final.jsonl
+python scripts/audit_final.py && python scripts/contamination.py && python scripts/verify_fixes.py
+```
+
+## Training format
+
+`scripts/check_train_format.py` runs Halo's own SFT data path on real rows and decodes the trained tokens. With
+`chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja`, `force_chat_template: true` and
+`assistant_message_template: "<|start|>assistant"`, each agent row trains its reasoning plus the tool call and
+nothing from the prompt.

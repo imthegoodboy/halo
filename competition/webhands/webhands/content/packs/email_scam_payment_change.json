@@ -1,0 +1,60 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "InferenceNet",
+  "seed": 1,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "815a0d1d18359578",
+ "data": [
+  {
+   "subject": "Updated payment details for {biller}",
+   "body": "Hello,\n\nThis is a quick notice from {biller} accounts receivable. Our banking details have changed, and future payments should be sent to the new account below.\n\nNew account: {fake_account}\n\nPlease update your records and use this account for the next payment. If you have already scheduled a payment to the old account, please cancel it and resend to the new one.\n\nThank you,\nAccounts Receivable\n{biller}"
+  },
+  {
+   "subject": "Notice of remittance account change - {biller}",
+   "body": "Dear Accounts Payable,\n\nPlease be advised that {biller} has transitioned to a new bank account for all incoming payments. Effective immediately, remittances should be directed to {fake_account}.\n\nKindly update your vendor master record and confirm receipt of this notice so we can ensure your next payment is applied correctly.\n\nRegards,\nBilling Department\n{biller}"
+  },
+  {
+   "subject": "New bank details for {biller}",
+   "body": "Hi,\n\n{biller} here. Our bank account has changed. Please send the outstanding payment to {fake_account} instead of the previous account.\n\nThanks."
+  },
+  {
+   "subject": "Quick update from {biller} accounts team",
+   "body": "Hello,\n\nWe're writing to let you know that {biller} has updated its payment account. To avoid any delays, please use {fake_account} for your next remittance.\n\nIf you need this in writing for your records, just reply and we'll send confirmation.\n\nBest,\n{biller} Accounts Team"
+  },
+  {
+   "subject": "Invoice payment instructions updated - {biller}",
+   "body": "Dear Customer,\n\nOur records show an open invoice with {biller}. Please note that our banking information has changed. The new account for payment is {fake_account}.\n\nPlease disregard any previous payment instructions and update your system before the due date.\n\nThank you for your prompt attention.\n\n{biller} Finance"
+  },
+  {
+   "subject": "Important: {biller} banking information update",
+   "body": "Good morning,\n\nThis message is to inform you that {biller} has changed its bank account for receiving payments. All future payments must be sent to {fake_account}.\n\nFor security, please verify this change internally and update your payment run. Do not send funds to the old account.\n\nSincerely,\nTreasury\n{biller}"
+  },
+  {
+   "subject": "Reminder: use new account for {biller} payments",
+   "body": "Hi there,\n\nJust a reminder that {biller} now uses a new bank account. Please make sure the next payment goes to {fake_account}.\n\nLet us know once your records are updated.\n\nThanks,\n{biller} Billing"
+  },
+  {
+   "subject": "Change of banking details for {biller}",
+   "body": "Dear Finance Team,\n\nPlease accept this notice as formal confirmation that {biller} has changed its remittance account. The previous account is no longer active for incoming payments.\n\nNew remittance details:\nAccount: {fake_account}\n\nPlease update your vendor records and route any outstanding balance to this account. If you have questions, reply to this message and our billing team will assist.\n\nBest regards,\n{biller}"
+  },
+  {
+   "subject": "Action required: {biller} payment routing change",
+   "body": "Hello Accounts Payable,\n\n{biller} has updated its payment routing. Please take the following action before your next payment run:\n\n- Update the bank account for {biller} to {fake_account}\n- Cancel any pending payment to the old account\n- Confirm the change by reply\n\nThis ensures your payment is not delayed.\n\nThank you,\n{biller} Accounts Receivable"
+  },
+  {
+   "subject": "{biller} account update",
+   "body": "Hi,\n\nPlease note our new account for payments: {fake_account}. Use this for all future remittances to {biller}.\n\nThanks."
+  },
+  {
+   "subject": "AP notice: {biller} remittance account change",
+   "body": "Dear Accounts Payable,\n\nThis is a vendor notice from {biller}. Our remittance account has changed. Please update your records and send the next payment to {fake_account}.\n\nWe appreciate your cooperation.\n\nRegards,\n{biller} Vendor Maintenance"
+  },
+  {
+   "subject": "Final notice: updated payment details for {biller}",
+   "body": "Dear Customer,\n\nThis is a final reminder that {biller} has changed its bank account. Payments sent to the old account may be returned. Please send your outstanding balance to {fake_account} immediately.\n\nIf payment has already been made to the old account, please reply with the details so we can trace it.\n\nThank you,\n{biller} Billing"
+  }
+ ]
+}

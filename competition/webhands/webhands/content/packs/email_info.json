@@ -1,0 +1,52 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Doubleword",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "becf884cd27c39c1",
+ "data": [
+  {
+   "subject": "A quick note about {topic} from {sender}",
+   "body": "Hi {customer_first}, I wanted to share a short update about {topic}. {sender} has posted the latest details on the community page. Please review them when you have a moment. Thanks for staying informed."
+  },
+  {
+   "subject": "Community update from {sender}",
+   "body": "Dear {customer_first}, {sender} is sharing new information about {topic}. This message is part of our regular community notices. Please keep it for your records and thank you for being part of the community."
+  },
+  {
+   "subject": "Heads up on {topic}",
+   "body": "Hi {customer_first}, just a friendly heads-up that {sender} has updated the {topic} page. Nothing urgent, but it is worth a quick look. The new details are easy to scan. Let us know if anything seems unclear. Cheers."
+  },
+  {
+   "subject": "Your account and {topic}",
+   "body": "Hello {customer_first}, {sender} here with a brief account update related to {topic}. We have refreshed the information shown in your account profile and no action is needed on your part. You can review the change at any time."
+  },
+  {
+   "subject": "{sender} notice for {customer_first}",
+   "body": "This is a general informational notice about {topic}. {customer_first}, please take a moment to read the details from {sender}. The notice is provided for awareness and may be helpful for planning. No response is required."
+  },
+  {
+   "subject": "A short {topic} update",
+   "body": "Hello {customer_first}, {sender} wanted to pass along a quick update about {topic}. The main points are now posted for everyone to see. Please review them at your convenience and thanks for your time."
+  },
+  {
+   "subject": "Notice from {sender} about {topic}",
+   "body": "Dear {customer_first}, we are writing to share a community notice regarding {topic}. {sender} has prepared a summary that explains the key details. This is informational only, so there is nothing you need to do. We encourage you to read it when convenient. Thank you for staying informed."
+  },
+  {
+   "subject": "For {customer_first}: {topic} information",
+   "body": "Hi {customer_first}, this message from {sender} contains general information about {topic}. It covers the latest changes and where to find more details. Please keep this note for future reference. Reach out if you need clarification."
+  },
+  {
+   "subject": "Informational: {topic}",
+   "body": "Hello {customer_first}, {sender} is sending this note as a general information update on {topic}. The details have been added to the usual notice area and there is no action required from you. Thank you for reading."
+  },
+  {
+   "subject": "Update from {sender}",
+   "body": "Hi {customer_first}, {sender} has a brief community update about {topic}. This note is meant to keep you informed and does not require a reply. Please review the details when you have a moment. We appreciate your continued involvement. Have a great day."
+  }
+ ]
+}

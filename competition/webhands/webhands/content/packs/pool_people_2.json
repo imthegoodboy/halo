@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "DigitalOcean",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "35278aa24b4a87d8",
+ "data": [
+  {
+   "first": "Temitope",
+   "last": "Ogunleye"
+  },
+  {
+   "first": "Chiamaka",
+   "last": "Nwosu"
+  },
+  {
+   "first": "Zawadi",
+   "last": "Otieno"
+  },
+  {
+   "first": "Selam",
+   "last": "Tadesse"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Khumalo"
+  },
+  {
+   "first": "Arulmozhi",
+   "last": "Pillai"
+  },
+  {
+   "first": "Sutapa",
+   "last": "Chatterjee"
+  },
+  {
+   "first": "Jasleen",
+   "last": "Dhillon"
+  },
+  {
+   "first": "Dilhani",
+   "last": "Jayasinghe"
+  },
+  {
+   "first": "Meiling",
+   "last": "Ouyang"
+  },
+  {
+   "first": "Haruka",
+   "last": "Kobayashi"
+  },
+  {
+   "first": "Seo-yeon",
+   "last": "Choi"
+  },
+  {
+   "first": "Thao",
+   "last": "Pham"
+  },
+  {
+   "first": "Enkhjargal",
+   "last": "Batmunkh"
+  },
+  {
+   "first": "Kanya",
+   "last": "Srisuwan"
+  },
+  {
+   "first": "Maricel",
+   "last": "Dela Cruz"
+  },
+  {
+   "first": "Dewi",
+   "last": "Saputra"
+  },
+  {
+   "first": "Bopha",
+   "last": "Sok"
+  },
+  {
+   "first": "Souphaphone",
+   "last": "Inthavong"
+  },
+  {
+   "first": "Aigerim",
+   "last": "Zhumabekov"
+  },
+  {
+   "first": "Dilnoza",
+   "last": "Tursunov"
+  },
+  {
+   "first": "Mehrangez",
+   "last": "Rahmonov"
+  },
+  {
+   "first": "Thuraya",
+   "last": "Haddad"
+  },
+  {
+   "first": "Shirin",
+   "last": "Yazdi"
+  },
+  {
+   "first": "Rojin",
+   "last": "Amini"
+  },
+  {
+   "first": "Anahit",
+   "last": "Petrosyan"
+  },
+  {
+   "first": "Shamiram",
+   "last": "Odisho"
+  },
+  {
+   "first": "Ainhoa",
+   "last": "Etxeberria"
+  },
+  {
+   "first": "Eleri",
+   "last": "Llywelyn"
+  },
+  {
+   "first": "Màiri",
+   "last": "MacLeod"
+  },
+  {
+   "first": "Saoirse",
+   "last": "Ó Braonáin"
+  },
+  {
+   "first": "Risten",
+   "last": "Utsi"
+  },
+  {
+   "first": "Blerta",
+   "last": "Krasniqi"
+  },
+  {
+   "first": "Snezhana",
+   "last": "Stojanovski"
+  },
+  {
+   "first": "Anđela",
+   "last": "Kovačević"
+  },
+  {
+   "first": "Aroha",
+   "last": "Rangi"
+  },
+  {
+   "first": "Sina",
+   "last": "Taufa"
+  },
+  {
+   "first": "Siku",
+   "last": "Qaunaq"
+  },
+  {
+   "first": "Killa",
+   "last": "Quispe"
+  },
+  {
+   "first": "Nizhoni",
+   "last": "Begay"
+  }
+ ]
+}

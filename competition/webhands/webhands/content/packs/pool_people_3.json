@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "DeepInfra",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "35278aa24b4a87d8",
+ "data": [
+  {
+   "first": "Zubaidah",
+   "last": "Okonkwo"
+  },
+  {
+   "first": "Tewodros",
+   "last": "Bekele"
+  },
+  {
+   "first": "Priyanka",
+   "last": "Raghunathan"
+  },
+  {
+   "first": "Kenji",
+   "last": "Nakashima"
+  },
+  {
+   "first": "Seo-yeon",
+   "last": "Park"
+  },
+  {
+   "first": "Nurul",
+   "last": "Aisyah"
+  },
+  {
+   "first": "Thandiwe",
+   "last": "Mokoena"
+  },
+  {
+   "first": "Chidi",
+   "last": "Nwachukwu"
+  },
+  {
+   "first": "Fatoumata",
+   "last": "Diallo"
+  },
+  {
+   "first": "Hamza",
+   "last": "Qureshi"
+  },
+  {
+   "first": "Leila",
+   "last": "Haddad"
+  },
+  {
+   "first": "Yara",
+   "last": "Khoury"
+  },
+  {
+   "first": "Dimitri",
+   "last": "Petrov"
+  },
+  {
+   "first": "Anika",
+   "last": "Sørensen"
+  },
+  {
+   "first": "Elin",
+   "last": "Håkansson"
+  },
+  {
+   "first": "Mateo",
+   "last": "Quispe"
+  },
+  {
+   "first": "Ximena",
+   "last": "Huanca"
+  },
+  {
+   "first": "Ixchel",
+   "last": "Canul"
+  },
+  {
+   "first": "Citlalli",
+   "last": "Tepal"
+  },
+  {
+   "first": "Rangi",
+   "last": "Te Aho"
+  },
+  {
+   "first": "Sina",
+   "last": "Vaiaoga"
+  },
+  {
+   "first": "Malia",
+   "last": "Kealoha"
+  },
+  {
+   "first": "Tane",
+   "last": "Ngata"
+  },
+  {
+   "first": "Aroha",
+   "last": "Whitiora"
+  },
+  {
+   "first": "Ngaire",
+   "last": "Tuhoro"
+  },
+  {
+   "first": "Sione",
+   "last": "Tuilagi"
+  },
+  {
+   "first": "Mele",
+   "last": "Fifita"
+  },
+  {
+   "first": "Losa",
+   "last": "Faleolo"
+  },
+  {
+   "first": "Anahera",
+   "last": "Rangi"
+  },
+  {
+   "first": "Kiri",
+   "last": "Wharepapa"
+  },
+  {
+   "first": "Naledi",
+   "last": "Molefe"
+  },
+  {
+   "first": "Kwame",
+   "last": "Boateng"
+  },
+  {
+   "first": "Zola",
+   "last": "Ndlovu"
+  },
+  {
+   "first": "Amani",
+   "last": "Mwangi"
+  },
+  {
+   "first": "Halima",
+   "last": "Abdi"
+  },
+  {
+   "first": "Farhan",
+   "last": "Yusuf"
+  },
+  {
+   "first": "Dilara",
+   "last": "Öztürk"
+  },
+  {
+   "first": "Emre",
+   "last": "Yılmaz"
+  },
+  {
+   "first": "Nino",
+   "last": "Beridze"
+  },
+  {
+   "first": "Tamar",
+   "last": "Kapanadze"
+  }
+ ]
+}

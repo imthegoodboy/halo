@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Wafer",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "37caf1a8b122ab92",
+ "data": [
+  {
+   "name": "Bramblecart Grocers",
+   "category": "groceries"
+  },
+  {
+   "name": "The Copper Kettle Diner",
+   "category": "restaurant"
+  },
+  {
+   "name": "Ninefold Coffee Works",
+   "category": "coffee"
+  },
+  {
+   "name": "Marrow & Mint Apothecary",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Tanglewood Transit Co.",
+   "category": "transport"
+  },
+  {
+   "name": "Emberline Fuel Stop",
+   "category": "fuel"
+  },
+  {
+   "name": "Quill & Compass Books",
+   "category": "books"
+  },
+  {
+   "name": "Threadbare & Tweed",
+   "category": "clothing"
+  },
+  {
+   "name": "Volt & Verge Electronics",
+   "category": "electronics"
+  },
+  {
+   "name": "Ironroot Strength Club",
+   "category": "fitness"
+  },
+  {
+   "name": "Sablefish Street Market",
+   "category": "groceries"
+  },
+  {
+   "name": "Cassia's Noodle House",
+   "category": "restaurant"
+  },
+  {
+   "name": "Drift & Drip Roastery",
+   "category": "coffee"
+  },
+  {
+   "name": "Willowgate Chemists",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Kestrel Ride Share",
+   "category": "transport"
+  },
+  {
+   "name": "Pumphouse 24 Fuel",
+   "category": "fuel"
+  },
+  {
+   "name": "Marginalia Book Nook",
+   "category": "books"
+  },
+  {
+   "name": "Loom & Latch Apparel",
+   "category": "clothing"
+  },
+  {
+   "name": "Circuit Sparrow",
+   "category": "electronics"
+  },
+  {
+   "name": "The Kettlebell Yard",
+   "category": "fitness"
+  },
+  {
+   "name": "Hearthstone Pantry",
+   "category": "groceries"
+  },
+  {
+   "name": "Mister Okon's Suya Grill",
+   "category": "restaurant"
+  },
+  {
+   "name": "Cloudberry Coffee Cart",
+   "category": "coffee"
+  },
+  {
+   "name": "Blue Cedar Pharmacy",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Ferryline Shuttles",
+   "category": "transport"
+  },
+  {
+   "name": "Northwind Diesel & Snacks",
+   "category": "fuel"
+  },
+  {
+   "name": "Dogeared Pages",
+   "category": "books"
+  },
+  {
+   "name": "Hemline Haberdashery",
+   "category": "clothing"
+  },
+  {
+   "name": "Pixel Forge Tech",
+   "category": "electronics"
+  },
+  {
+   "name": "Rise & Row Fitness Studio",
+   "category": "fitness"
+  },
+  {
+   "name": "Green Basket Cooperative",
+   "category": "groceries"
+  },
+  {
+   "name": "Trattoria della Luna Finta",
+   "category": "restaurant"
+  },
+  {
+   "name": "Mossbank Coffee House",
+   "category": "coffee"
+  },
+  {
+   "name": "Pillbox & Pestle",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Quick Hare Couriers",
+   "category": "transport"
+  },
+  {
+   "name": "Filling Station No. 9",
+   "category": "fuel"
+  },
+  {
+   "name": "The Bindery & Bean",
+   "category": "books"
+  },
+  {
+   "name": "Stitch & Stone Outfitters",
+   "category": "clothing"
+  },
+  {
+   "name": "Ampere Alley",
+   "category": "electronics"
+  },
+  {
+   "name": "Gravity Room Gym",
+   "category": "fitness"
+  }
+ ]
+}

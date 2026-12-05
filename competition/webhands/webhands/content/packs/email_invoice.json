@@ -1,0 +1,64 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pearl Research",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "6b607cd8aeb68a3f",
+ "data": [
+  {
+   "subject": "Your {biller} bill is ready — {amount} due {due_date}",
+   "body": "Hi {customer_first}, your latest {biller} statement is now available. The total amount due is {amount}, payable by {due_date}. Your reference number is {reference}. You can pay online or by phone using that reference. Thanks for being a customer."
+  },
+  {
+   "subject": "Invoice {reference} from {biller}",
+   "body": "Dear {customer_first}, please find your current {biller} invoice below. Amount due: {amount}. Due date: {due_date}. Reference: {reference}. Payment is requested by the due date to avoid late fees."
+  },
+  {
+   "subject": "{biller} notice: {amount} due by {due_date}",
+   "body": "Hello {customer_first}, this is a reminder that your {biller} balance of {amount} is due on {due_date}. Please use reference {reference} when paying. If you have already paid, thank you and please disregard this notice."
+  },
+  {
+   "subject": "Your {biller} account {reference} — payment due {due_date}",
+   "body": "Hi {customer_first}, we've issued your latest bill for {biller} services. The amount due is {amount}, and the due date is {due_date}. Your account reference is {reference}. Payments can be made through your usual method. Let us know if you have questions."
+  },
+  {
+   "subject": "{customer_first}, your {biller} bill of {amount} is due {due_date}",
+   "body": "Your current {biller} statement has been generated. Please pay {amount} by {due_date} to keep your account in good standing. Reference: {reference}. A late fee may apply after the due date."
+  },
+  {
+   "subject": "Payment reminder for {reference}",
+   "body": "Dear {customer_first}, this is a friendly reminder from {biller} that your payment of {amount} is due on {due_date}. Your reference number is {reference}. No action is needed if payment has already been sent. Thank you for your prompt attention."
+  },
+  {
+   "subject": "Upcoming due date: {amount} for {biller}",
+   "body": "Hi {customer_first}, just a quick note that your {biller} bill of {amount} is due on {due_date}. Your reference is {reference}. You can pay by the due date to avoid interruption. Thanks for your attention."
+  },
+  {
+   "subject": "{biller} statement for {customer_first}",
+   "body": "Dear {customer_first}, your latest {biller} statement shows {amount} due by {due_date}. Please reference {reference} when making your payment. If you have questions about this bill, contact our billing team. Thank you."
+  },
+  {
+   "subject": "Your {amount} {biller} invoice — due {due_date}",
+   "body": "Hello {customer_first}, this email confirms your {biller} invoice has been issued. Amount due: {amount}. Due date: {due_date}. Reference: {reference}. Please arrange payment by the due date."
+  },
+  {
+   "subject": "{biller} bill notification — {reference}",
+   "body": "Hi {customer_first}, your {biller} account has a new charge of {amount}. The payment due date is {due_date}, and your reference is {reference}. Paying on time helps avoid additional fees. Thanks for staying with {biller}."
+  },
+  {
+   "subject": "Please pay {amount} by {due_date}",
+   "body": "Dear {customer_first}, your {biller} bill is now available. The amount due is {amount}, and the due date is {due_date}. Your reference number is {reference}. We accept payments online, by phone, or by mail. Thank you for your prompt payment."
+  },
+  {
+   "subject": "{biller} account {reference}: {amount} due {due_date}",
+   "body": "Hello {customer_first}, this is your {biller} billing notification. Please pay {amount} by {due_date}. Your reference is {reference}. If payment has already been made, please disregard this message."
+  },
+  {
+   "subject": "Reminder: {biller} balance of {amount}",
+   "body": "Hi {customer_first}, we're writing to remind you that your {biller} balance of {amount} is due on {due_date}. Your reference number is {reference}. Timely payment keeps your service active. Let us know if you need help."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Ionstream",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "86a11391af19d394",
+ "data": {
+  "typed": [
+   "Add a new payee, {payee}, with account number {account_number}, and hold off on any payment.",
+   "Add {payee} as a new payee with account number {account_number} for future payments, and don't pay anything now.",
+   "Add {payee} to my payees using account number {account_number}; no payment should be made at this time.",
+   "Add {payee} to my saved payees with account number {account_number}, and leave any payment for later.",
+   "Add {payee} with account number {account_number} as a new payee, and skip any payment for now.",
+   "Can you add {payee} as a payee with account number {account_number} for future use, with no payment now?",
+   "Could you add a new payee named {payee} with account number {account_number}, but not make any payment?",
+   "Could you save {payee} as a payee with account number {account_number}? Please don't pay anything now.",
+   "Create a new payee for {payee} with account number {account_number}; no money should be sent now.",
+   "I need {payee} saved as a new payee with account number {account_number}, without any payment being sent.",
+   "I want to save {payee} as a new payee with account number {account_number} without making a payment.",
+   "I'd like to set up {payee} as a new payee with account number {account_number}, without paying anything yet.",
+   "I'd like {payee} saved as a payee with account number {account_number}, with no payment attached.",
+   "Please create a payee called {payee} with account number {account_number}; payment can wait.",
+   "Please put {payee} on my payee list with account number {account_number}; I don't want to pay anything yet.",
+   "Please register {payee} as a new payee with account number {account_number}, and do not pay anything at this point.",
+   "Please save {payee} and account number {account_number} as a new payee, but don't initiate a payment.",
+   "Please save {payee} as a new payee with account number {account_number}, and don't send any payment now.",
+   "Please set up {payee} with account number {account_number} as a new payee; no funds should be sent now.",
+   "Please store {payee} as a new payee with account number {account_number}; there's no payment to make now.",
+   "Save the payee {payee} with account number {account_number} for later, and don't pay anything today.",
+   "Save {payee} as a payee for later using account number {account_number}; no payment now.",
+   "Set up a new payee named {payee} with account number {account_number}, but do not make a payment.",
+   "Set up {payee} as a new payee using account number {account_number}; please do not pay anything at this time."
+  ],
+  "spoken": [
+   "Can you, uh, create a new payee called {payee} with account number {account_number}? But, um, don't pay anything yet.",
+   "Can you— uh— save {payee} as a new payee, account number {account_number}, and just, you know, not pay anything yet?",
+   "Hey, can you add {payee} as a new payee for me, account number {account_number}, and, um, don't send any money yet?",
+   "Hey, uh, can you save {payee} as a payee with account number {account_number}? And, um, don't pay anything, all right?",
+   "Hey, uh, save {payee} as a new payee for me, with account number {account_number}, and, you know, don't pay anything now.",
+   "I want to save {payee} as a payee, uh, with account number {account_number}; no payment, though, okay?",
+   "I'd like to, uh, add {payee} as a new payee, account number {account_number}, but, um, hold off on any payment.",
+   "Please, um, set up {payee} as a new payee using account number {account_number}; no money should go out yet.",
+   "So I need to add {payee}, yeah, as a new payee, account number {account_number}, but, um, no payment now, okay?",
+   "So, um, I need {payee} saved as a new payee with account number {account_number}, and, uh, no payment at all.",
+   "So, yeah, save {payee} as a new payee, account number {account_number}, and, um, no payment for now.",
+   "Uh, add {payee} as a new payee, with account number {account_number}, for later, and don't make a payment now, okay?",
+   "Uh, could you set up— I mean save— {payee} as a new payee with account number {account_number}, without paying anything?",
+   "Uh, please add {payee} as a new payee, account number {account_number}, but, um, no payment, okay?",
+   "Um, I need to save {payee} as a payee with account number {account_number}, and, uh, please don't make any payment.",
+   "Um, can you save {payee} as a new payee with account number {account_number}, and uh, don't pay anything yet?",
+   "Um, could you register {payee} as a new payee with account number {account_number}, and, uh, not send a payment now?",
+   "Um, please, uh, put {payee} in my payees with account number {account_number}, but don't pay anything right now."
+  ]
+ }
+}

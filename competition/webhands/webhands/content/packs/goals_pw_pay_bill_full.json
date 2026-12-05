@@ -1,0 +1,59 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "DeepInfra",
+  "seed": 2,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "87ac11b9554abee0",
+ "data": {
+  "typed": [
+   "Can you make sure {payee} gets the full amount of my current bill from my {account} account?",
+   "Can you pay the full amount owed to {payee} for my current bill from my {account} account?",
+   "Could you please pay {payee} the full amount I owe on my current bill, using my {account} account?",
+   "Could you settle my current bill with {payee} in full using my {account} account?",
+   "Go ahead and pay the full current bill owed to {payee} from my {account} account.",
+   "I authorize you to pay the full amount of my current bill to {payee} from my {account} account.",
+   "I need you to pay my current bill to {payee} in full from my {account} account.",
+   "I want the full amount of my current {payee} bill paid from my {account} account.",
+   "I'd appreciate it if you could pay my current bill to {payee} in full from my {account} account.",
+   "I'd like to pay the full current bill owed to {payee} from my {account} account.",
+   "Kindly pay the entire amount of my current bill to {payee} using my {account} account.",
+   "Make the full payment for my current bill to {payee} from my {account} account.",
+   "Pay my current {payee} bill in full using my {account} account.",
+   "Pay off my current bill with {payee} in full from my {account} account.",
+   "Pay the complete amount of the current bill I owe {payee} using my {account} account.",
+   "Pay the entire current bill owed to {payee} using my {account} account, please.",
+   "Pay the full balance of my current bill to {payee} out of my {account} account.",
+   "Please arrange a full payment of my current bill to {payee} from my {account} account.",
+   "Please clear my current bill with {payee} by paying the full amount from my {account} account.",
+   "Please make a full payment of my current bill to {payee} from my {account} account.",
+   "Please pay the full amount due to {payee} on my current bill from my {account} account.",
+   "Please pay the full amount of my current bill to {payee} from my {account} account.",
+   "Please pay {payee} in full for my current bill, taking the money from my {account} account.",
+   "Please send {payee} the full amount of my current bill, funded from my {account} account.",
+   "Please use my {account} account to pay {payee} the full amount of my current bill.",
+   "Would you mind paying {payee} the full amount of my current bill from my {account} account?"
+  ],
+  "spoken": [
+   "Can you — uh — make sure {payee} gets the full amount of my current bill, and, um, use my {account} account?",
+   "Can you, um, pay off my current bill with {payee} — the full amount — using my {account} account?",
+   "Could you please — uh — pay {payee} the full amount of my current bill from my {account} account?",
+   "I need you to, uh, make a full payment of my current bill to {payee} from my {account} account, okay?",
+   "Please, um, settle my current bill with {payee} in full using my {account} account.",
+   "So please, uh, use my {account} account to pay {payee} the full amount of my current bill.",
+   "So, like, pay the full amount of my current bill to {payee}, and, uh, take it from my {account} account, okay?",
+   "So, yeah, I need the whole current bill paid to {payee} — full amount — from my {account} account, please.",
+   "Uh, I want the full current bill paid to {payee} — all of it — from my {account} account.",
+   "Uh, go ahead and pay the full amount owed to {payee} on my current bill from my {account} account.",
+   "Uh, please pay {payee} in full for my current bill, and use my {account} account for the payment.",
+   "Um, could you pay the full amount of my current bill to {payee}, and, uh, take it from my {account} account?",
+   "Um, please pay the complete current bill to {payee}, and, uh, take the money out of my {account} account.",
+   "Um, so the money for my current bill should go to {payee}, full amount, and it should come from my {account} account — can you do that?",
+   "Yeah, I need the current bill with {payee} paid in full, uh, from my {account} account.",
+   "Yeah, can you pay {payee} the whole current bill amount, uh, from my {account} account?",
+   "Yeah, so just pay the full current bill owed to {payee}, uh, out of my {account} account."
+  ]
+ }
+}

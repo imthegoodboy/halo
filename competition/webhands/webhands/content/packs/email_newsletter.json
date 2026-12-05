@@ -1,0 +1,68 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Cloudflare",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "054fc6b161289d3a",
+ "data": [
+  {
+   "subject": "A fresh look at {topic} from {sender}",
+   "body": "Hello from {sender}. We have gathered a practical new guide to {topic} that cuts through the noise and focuses on what matters. It is short, clear, and built for busy teams. Take a look when you have a quiet moment and tell us what you think."
+  },
+  {
+   "subject": "{topic} update: small changes, big wins",
+   "body": "{sender} here with a quick {topic} update. We have simplified the setup so you can get moving in minutes instead of hours. Give it a try and reply with your favorite improvement."
+  },
+  {
+   "subject": "Your invitation to rethink {topic}",
+   "body": "You are invited to explore a calmer approach to {topic}. {sender} has put together a short briefing with three ideas you can use this week. No jargon, no pressure, and no long forms. Just useful prompts and a clear next step. We would love to hear which idea lands first."
+  },
+  {
+   "subject": "{sender} picks: {topic} essentials",
+   "body": "Not every {topic} tip needs a giant rollout. {sender} collected the essentials into one compact checklist for quick wins. Skim it during a coffee break and pick one action. Small steps still count."
+  },
+  {
+   "subject": "A quieter way to handle {topic}",
+   "body": "{sender} is sharing a new {topic} playbook for teams that prefer focus over frenzy. It includes a simple weekly rhythm and a one-page review. Open it whenever you are ready and keep what works."
+  },
+  {
+   "subject": "Ready for a better {topic} routine?",
+   "body": "Building a better {topic} routine does not require a complete overhaul. {sender} has a friendly worksheet that helps you spot one useful change. Fill it in on your own or with your team. Then reply and let us know how it goes."
+  },
+  {
+   "subject": "{topic} without the overwhelm",
+   "body": "Feeling buried in {topic} advice? {sender} made a short, opinionated guide that skips the endless options. It highlights three starting points and one common trap. Read it in five minutes and choose the path that fits. We are here if you want a second opinion."
+  },
+  {
+   "subject": "From {sender}: a {topic} shortcut",
+   "body": "We know your time is tight, so {sender} built a {topic} shortcut you can test today. It is a single-page template with prompts and a sample. Try it once and see if it saves you a step."
+  },
+  {
+   "subject": "Let us make {topic} less mysterious",
+   "body": "{topic} can feel like a maze of opinions. {sender} has mapped the basics into a plain-language primer with examples. No sign-up wall and no sales pitch. Keep it handy for the next time the question comes up."
+  },
+  {
+   "subject": "A practical {topic} checklist from {sender}",
+   "body": "Good {topic} work often starts with a boring checklist. {sender} created one that covers the basics without adding busywork. It is designed for quick reviews and shared notes. Use it as-is or adapt it to your team. Either way, you get a clearer starting point."
+  },
+  {
+   "subject": "{sender} news: {topic} made simpler",
+   "body": "We have been quietly refining our {topic} resources at {sender}. The result is a cleaner guide with fewer steps and more examples. Take a peek and tell us if it feels easier."
+  },
+  {
+   "subject": "Your next {topic} experiment",
+   "body": "Here is a small experiment for your next {topic} session. {sender} suggests trying one new prompt and noting what changes. It takes ten minutes and needs no special tools. Share your result if you want feedback."
+  },
+  {
+   "subject": "The {topic} note we wish we had sooner",
+   "body": "{sender} wrote the {topic} note we wish we had at the start. It explains the first three decisions in plain language. There are examples, a short checklist, and a few gentle warnings. Read it before your next planning session. Then keep the parts that help."
+  },
+  {
+   "subject": "A calmer {topic} season starts here",
+   "body": "The busiest {topic} seasons do not have to feel chaotic. {sender} put together a light planning guide with weekly prompts. It is meant to be used, not admired. Open it, pick one prompt, and see what shifts."
+  }
+ ]
+}

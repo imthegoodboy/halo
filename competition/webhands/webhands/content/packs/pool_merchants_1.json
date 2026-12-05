@@ -1,0 +1,172 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pareto Inference",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "37caf1a8b122ab92",
+ "data": [
+  {
+   "name": "The Bent Carrot Provisions",
+   "category": "groceries"
+  },
+  {
+   "name": "Marrow & Millet",
+   "category": "groceries"
+  },
+  {
+   "name": "Pantry of Small Hours",
+   "category": "groceries"
+  },
+  {
+   "name": "Grelling's Root Cellar",
+   "category": "groceries"
+  },
+  {
+   "name": "Saltwater Tiffin",
+   "category": "restaurant"
+  },
+  {
+   "name": "The Unruly Ladle",
+   "category": "restaurant"
+  },
+  {
+   "name": "Brassica & Bone",
+   "category": "restaurant"
+  },
+  {
+   "name": "Nine Lanterns Noodle Bar",
+   "category": "restaurant"
+  },
+  {
+   "name": "Kettle & Cinder",
+   "category": "coffee"
+  },
+  {
+   "name": "The Slow Drip Society",
+   "category": "coffee"
+  },
+  {
+   "name": "Percolator Nine",
+   "category": "coffee"
+  },
+  {
+   "name": "Mothwing Coffee House",
+   "category": "coffee"
+  },
+  {
+   "name": "Willowbrook Apothecary",
+   "category": "pharmacy"
+  },
+  {
+   "name": "The Green Cross Counter",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Pillbox & Petal",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Northgate Chemists",
+   "category": "pharmacy"
+  },
+  {
+   "name": "Tanglewood Transit Co.",
+   "category": "transport"
+  },
+  {
+   "name": "The Night Bus Collective",
+   "category": "transport"
+  },
+  {
+   "name": "Copperline Shuttles",
+   "category": "transport"
+  },
+  {
+   "name": "Ferry & Fathom",
+   "category": "transport"
+  },
+  {
+   "name": "Ember Stop Fuels",
+   "category": "fuel"
+  },
+  {
+   "name": "The Last Pump",
+   "category": "fuel"
+  },
+  {
+   "name": "Greasemonkey's Gas",
+   "category": "fuel"
+  },
+  {
+   "name": "Petroline Junction",
+   "category": "fuel"
+  },
+  {
+   "name": "The Dogeared Atlas",
+   "category": "books"
+  },
+  {
+   "name": "Quiet Volume Books",
+   "category": "books"
+  },
+  {
+   "name": "Inkwell & Argus",
+   "category": "books"
+  },
+  {
+   "name": "The Margin Notes",
+   "category": "books"
+  },
+  {
+   "name": "Threadbare & Co.",
+   "category": "clothing"
+  },
+  {
+   "name": "The Velvet Thimble",
+   "category": "clothing"
+  },
+  {
+   "name": "Hemline Habit",
+   "category": "clothing"
+  },
+  {
+   "name": "Ragged Sparrow Apparel",
+   "category": "clothing"
+  },
+  {
+   "name": "Static & Circuit",
+   "category": "electronics"
+  },
+  {
+   "name": "The Resolder Bench",
+   "category": "electronics"
+  },
+  {
+   "name": "Voltage Vault",
+   "category": "electronics"
+  },
+  {
+   "name": "Binary Bazaar",
+   "category": "electronics"
+  },
+  {
+   "name": "The Iron Garden",
+   "category": "fitness"
+  },
+  {
+   "name": "Pulse & Pivot Studio",
+   "category": "fitness"
+  },
+  {
+   "name": "Kettlebell Corners",
+   "category": "fitness"
+  },
+  {
+   "name": "The Sweat Locker",
+   "category": "fitness"
+  }
+ ]
+}

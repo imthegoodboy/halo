@@ -1,0 +1,59 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Relace",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "21a87bd12cd38bb8",
+ "data": {
+  "typed": [
+   "Can you check the email from {clinic} and tell me exactly when the upcoming appointment is?",
+   "Can you find the date and time of the upcoming appointment mentioned in the email from {clinic}?",
+   "Can you pull up the email from {clinic} and let me know the date and time of the upcoming appointment?",
+   "Check the email from {clinic}, find the upcoming appointment, and tell me its date and time.",
+   "Check the {clinic} email for the date and time of the upcoming appointment and report back.",
+   "Could you find the upcoming appointment's date and time in the email from {clinic}?",
+   "Could you look through the email from {clinic} and tell me the date and time of the upcoming appointment?",
+   "Could you tell me the date and time of the upcoming appointment that the email from {clinic} mentions?",
+   "Find out the date and time of the upcoming appointment in the email from {clinic}, please.",
+   "Find the date and time of the upcoming appointment in the email from {clinic} and let me know.",
+   "Go through the email from {clinic} and tell me the date and time of the upcoming appointment.",
+   "I need the date and time of the upcoming appointment from the {clinic} email.",
+   "I need you to find the date and time of the upcoming appointment that's mentioned in the email from {clinic}.",
+   "I want to know the date and time of the upcoming appointment mentioned in the email from {clinic}.",
+   "I'd like you to find the date and time of the upcoming appointment mentioned in the {clinic} email.",
+   "Look at the email from {clinic}, then let me know when the upcoming appointment is.",
+   "Look in the {clinic} email and report the date and time of the upcoming appointment.",
+   "Please check the email from {clinic} and tell me the date and time of the upcoming appointment.",
+   "Please confirm the date and time of the upcoming appointment mentioned in the email from {clinic}.",
+   "Please get the date and time of the upcoming appointment from the email sent by {clinic}.",
+   "Please review the email from {clinic} and give me the date and time for the upcoming appointment.",
+   "Please tell me the date and time of the upcoming appointment referenced in the email from {clinic}.",
+   "Search the email from {clinic} and tell me when the upcoming appointment is.",
+   "What date and time is the upcoming appointment mentioned in the email from {clinic}?",
+   "Would you mind checking the email from {clinic} for the upcoming appointment's date and time?"
+  ],
+  "spoken": [
+   "Can you—uh—look at the email from {clinic} and tell me the date and time of the upcoming appointment? I mean the one it mentions.",
+   "Can you—um—check the {clinic} email and tell me the date and time of the upcoming appointment? Please?",
+   "Hey, uh, I need the date and time for the upcoming appointment—the one in the email from {clinic}. Can you find that?",
+   "Hey, uh, check the {clinic} email, find the upcoming appointment, and tell me its date and time, okay?",
+   "Hey, um, I need you to check the {clinic} email and let me know the date and time of the upcoming appointment.",
+   "I'm trying to find out, uh, the date and time of the upcoming appointment mentioned in the email from {clinic}—can you check for me?",
+   "Please, um, go through the email from {clinic} and let me know the date and time of the upcoming appointment.",
+   "So, can you check the email from {clinic} and, uh, find out the date and time of the upcoming appointment for me?",
+   "So, uh, could you find the date and time of the upcoming appointment in the email from {clinic}? That'd be great.",
+   "So, um, look at the email from {clinic}, yeah, and let me know when the upcoming appointment is—date and time, I mean.",
+   "Uh, I want to know when the upcoming appointment is—date and time—from the email from {clinic}. Can you find that?",
+   "Uh, can you pull up the email from {clinic} and tell me—um—when the upcoming appointment is, date and time?",
+   "Uh, could you, like, find the upcoming appointment in the email from {clinic} and tell me its date and time?",
+   "Um, I need the date and time of the upcoming appointment mentioned in the email from {clinic}—could you check?",
+   "Um, can you check the email from {clinic} and, uh, tell me the date and time of the upcoming appointment?",
+   "Um, check the email from {clinic} for the upcoming appointment and, uh, tell me the date and time, please.",
+   "Um, please look through the email from {clinic} and, uh, give me the date and time of the upcoming appointment.",
+   "Yeah, so, uh, the email from {clinic} mentions an upcoming appointment—can you find out the date and time for me?"
+  ]
+ }
+}

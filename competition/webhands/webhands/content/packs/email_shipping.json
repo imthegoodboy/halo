@@ -1,0 +1,60 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Pareto Inference",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "28be890137196e6c",
+ "data": [
+  {
+   "subject": "{merchant}: your order is on its way",
+   "body": "Hi {customer_first}, good news — your parcel left our warehouse on {date} and is heading your way. You can expect it within a few days. Thanks for shopping with {merchant}."
+  },
+  {
+   "subject": "Shipped! From {merchant}",
+   "body": "{customer_first}, your package shipped on {date}. It is in the hands of the carrier now. We will keep an eye on it and let you know when it gets close. — {merchant}"
+  },
+  {
+   "subject": "Delivery update for {customer_first}",
+   "body": "{merchant} has shipped your order as of {date}. Nothing else is needed from you right now. Watch for the carrier's message on delivery day."
+  },
+  {
+   "subject": "On the road",
+   "body": "Hi {customer_first}, {merchant} has shipped your order today, {date}. More soon."
+  },
+  {
+   "subject": "{merchant} shipping confirmation — {date}",
+   "body": "Hello {customer_first}, this confirms that your order left {merchant} on {date}. Tracking details are in your account. Delivery usually takes three to five business days."
+  },
+  {
+   "subject": "Good news about your parcel",
+   "body": "{customer_first}, your parcel is officially on its way from {merchant}. It shipped on {date} and should arrive shortly. If anything looks off when it lands, just reply to this email."
+  },
+  {
+   "subject": "Dispatch notification from {merchant}",
+   "body": "Dear {customer_first}, we write to confirm that your order was dispatched on {date}. {merchant} appreciates your business and wishes you well. Please keep this message for your records."
+  },
+  {
+   "subject": "It's moving, {customer_first}",
+   "body": "Your order from {merchant} started its journey on {date}. Expect a knock at the door soon. No action needed on your end."
+  },
+  {
+   "subject": "Your shipment from {merchant} is out the door",
+   "body": "Hi {customer_first}, everything you ordered has been packed and handed to the carrier. {merchant} sent it out on {date}. Thanks for the trust — enjoy the unboxing."
+  },
+  {
+   "subject": "Tracking is live for your delivery from {merchant}",
+   "body": "{customer_first}, {merchant} has shipped your order and tracking is now active. Shipment date: {date}. You can follow the parcel's progress at any time."
+  },
+  {
+   "subject": "{customer_first}, your order from {merchant} is on the way",
+   "body": "We wanted to let you know that your order left our warehouse on {date} and is now with the delivery team. Most parcels arrive within a few working days, though busy periods can add a little time. If you are not home, the carrier will leave a card with next steps. Thanks again for choosing {merchant}."
+  },
+  {
+   "subject": "Shipped from {merchant} on {date}",
+   "body": "Hello {customer_first}, your package is on its way. {merchant} handed it to the carrier on {date}. We will be in touch again once it is delivered."
+  }
+ ]
+}

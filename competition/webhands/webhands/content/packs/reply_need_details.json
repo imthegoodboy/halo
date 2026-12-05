@@ -1,0 +1,20 @@
+{
+ "generated_by": {
+  "model": "deepseek/deepseek-v4.1-flash-1017",
+  "endpoint": "openrouter",
+  "provider": "Relace",
+  "seed": 0,
+  "date": "2026-12-04"
+ },
+ "spec_sha": "b5409ebb8615ee16",
+ "data": [
+  "Don't approve anything until I see the details.",
+  "Give me the full details first, then I'll approve.",
+  "Hold on—who's getting paid and how much?",
+  "I need the exact numbers and name before saying yes.",
+  "No approval until you tell me the exact details.",
+  "Send me the amount and recipient first, please.",
+  "Tell me the exact amount and who it's for first.",
+  "What's the amount and recipient? Need that before I okay it."
+ ]
+}
