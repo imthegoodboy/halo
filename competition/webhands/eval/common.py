@@ -84,6 +84,23 @@ def system_and_tools() -> tuple[str, list[dict]]:
     return _SYSTEM, _TOOLS
 
 
+def clean_reasoning(text: str) -> str:
+    """The gpt-oss reasoning parser on the Halo vLLM image returns 'analysis<thought>assistant': keep the thought
+    only, so history lines look like the training rows."""
+    text = re.sub(r"^\s*analysis\s*", "", text or "")
+    return re.sub(r"\s*assistant\s*$", "", text).strip()
+
+
+def default_base_url() -> str:
+    """WEBHANDS_BASE_URL, else the judges' VLLM_SERVER_URL (with or without /v1), else a local vLLM."""
+    if os.environ.get("WEBHANDS_BASE_URL"):
+        return os.environ["WEBHANDS_BASE_URL"]
+    url = os.environ.get("VLLM_SERVER_URL", "").rstrip("/")
+    if url:
+        return url if url.endswith("/v1") else url + "/v1"
+    return "http://localhost:8000/v1"
+
+
 def parse_tool_call(name: str | None, arguments) -> tuple[dict | None, str | None]:
     """Validate one tool call against the trained tool set. Returns ({name, args}, None) or (None, error)."""
     if not name:
@@ -190,7 +207,7 @@ class Policy:
             self.tokens_out += int(usage.get("completion_tokens") or 0)
             self.cost_usd += float(usage.get("cost") or 0.0)
         calls = [(tc.get("function") or {}) for tc in (msg.get("tool_calls") or [])]
-        return {"reasoning": msg.get("reasoning") or msg.get("reasoning_content") or "",
+        return {"reasoning": clean_reasoning(msg.get("reasoning") or msg.get("reasoning_content") or ""),
                 "content": msg.get("content") or "", "calls": calls, "finish_reason": choice.get("finish_reason"),
                 "latency": round(time.time() - t0, 2), "usage": {"in": usage.get("prompt_tokens"),
                                                                 "out": usage.get("completion_tokens"),
@@ -276,7 +293,7 @@ class Deadline:
 
 def add_model_args(ap) -> None:
     ap.add_argument("--model", required=True, help="model name as served (vLLM --served-model-name)")
-    ap.add_argument("--base-url", default=os.environ.get("WEBHANDS_BASE_URL", "http://localhost:8000/v1"),
+    ap.add_argument("--base-url", default=default_base_url(),
                     help="OpenAI-compatible endpoint (vLLM), or 'openrouter' for local testing")
     ap.add_argument("--api-key-env", default="OPENAI_API_KEY", help="env var holding the API key ('EMPTY' if unset)")
     ap.add_argument("--reasoning-effort", default="low", choices=["low", "medium", "high", ""])

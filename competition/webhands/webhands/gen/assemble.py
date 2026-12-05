@@ -412,9 +412,10 @@ def main() -> None:
                "https://www.apache.org/licenses/LICENSE-2.0 ; ODbL https://opendatacommons.org/licenses/odbl/", "",
                "## Models that generated text in this dataset", "",
                "- DeepSeek V4.1-Flash-1017 and V4.1-Flash-1017-Fast (MIT weights; DeepSeek Open Platform ToS 4.2 allows "
-               "training on outputs), served on Baseten: all step-by-step reasoning in agent rows, the new Go-Browse "
-               "goals, the system prompt and tool descriptions, and the practice-site content (people, e-mails, "
-               "bills, task goals).",
+               "training on outputs), served on Baseten: all step-by-step reasoning in agent rows and the new "
+               "Go-Browse goals.",
+               "- DeepSeek V4.1-Flash-1017 via OpenRouter: the system prompt and tool descriptions, and the "
+               "practice-site content (people, e-mails, bills, task goals).",
                "- gpt-oss-20b (Apache-2.0), via OpenRouter: all general-skill answers (self-distillation).",
                "- Judges used only as filters (none of their text is in the data): GLM-5.2, GLM-5.2-Fast, GLM-5.3, "
                "GLM-5.3-Flash, GLM-5.4 (Z.ai, served on Baseten).",

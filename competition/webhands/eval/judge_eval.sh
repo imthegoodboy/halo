@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# One-command WebHands eval (the submission's eval_command). Scores one model at one seed on the practice sites,
+# Mind2Web offline (test splits) and MiniWoB++, and exits non-zero if any benchmark is skipped or incomplete.
+#
+#   bash competition/webhands/eval/judge_eval.sh --model <hf_id> --seed <N> [run.py options]
+#
+# Image: public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 on one H200. Uses VLLM_SERVER_URL when it is set;
+# otherwise it starts vLLM on the model itself (harmony template + Halo's gpt-oss parser plugins, the same flags
+# for the base model and the fine-tuned one). Installs pinned packages and Chromium, rebuilds the practice-site
+# test tasks, downloads the Mind2Web test splits, and writes everything under $WEBHANDS_WORK (default
+# /tmp/webhands-eval), outside the repository.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"       # competition/webhands/eval
+WEB="$(dirname "$HERE")"                                      # competition/webhands
+REPO="$(cd "$WEB/../.." && pwd)"                              # Halo checkout (jinja-templates/)
+WORK="${WEBHANDS_WORK:-/tmp/webhands-eval}"
+mkdir -p "$WORK"
+
+MODEL=""; SEED=""
+args=("$@")
+for ((i = 0; i < ${#args[@]}; i++)); do
+  case "${args[$i]}" in
+    --model) MODEL="${args[$((i + 1))]}" ;;
+    --seed) SEED="${args[$((i + 1))]}" ;;
+  esac
+done
+[ -n "$MODEL" ] && [ -n "$SEED" ] || { echo "usage: judge_eval.sh --model <hf_id> --seed <N> [run.py options]" >&2; exit 2; }
+
+# 1. pinned Python packages in their own environment (the vLLM image's packages stay untouched)
+PY="$WORK/venv/bin/python"
+if [ ! -x "$PY" ]; then
+  python3 -m venv "$WORK/venv"
+fi
+"$PY" -m pip install -q --disable-pip-version-check -r "$HERE/requirements.txt"
+"$PY" -m playwright install --with-deps chromium
+
+# 2. practice-site test tasks (deterministic) and Mind2Web test splits (public zip, password from its card)
+export WEBHANDS_TEST_TASKS="$WORK/test_tasks.jsonl"
+if [ ! -s "$WEBHANDS_TEST_TASKS" ]; then
+  (cd "$WEB" && PYTHONPATH="$WEB" "$PY" -m webhands.gen.splits --out "$WORK")
+fi
+M2W="$WORK/mind2web"
+if [ ! -d "$M2W/test" ]; then
+  "$PY" - "$M2W" <<'PY'
+import sys, zipfile, pathlib
+from huggingface_hub import hf_hub_download
+dest = pathlib.Path(sys.argv[1]); dest.mkdir(parents=True, exist_ok=True)
+z = hf_hub_download("osunlp/Mind2Web", "test.zip", repo_type="dataset", local_dir=str(dest))
+with zipfile.ZipFile(z) as f:
+    f.extractall(dest / "test", pwd=b"mind2web")
+print("Mind2Web test splits in", dest / "test")
+PY
+fi
+
+# 3. the model server
+if [ -z "${VLLM_SERVER_URL:-}" ]; then
+  vllm serve "$MODEL" --served-model-name "$MODEL" --port 8000 \
+    --chat-template "$REPO/jinja-templates/gpt-oss/gpt-oss-harmony.jinja" \
+    --enable-auto-tool-choice \
+    --tool-parser-plugin /opt/gpt_oss_text_tool_parser.py --tool-call-parser gpt_oss_text \
+    --reasoning-parser-plugin /opt/gpt_oss_reasoning_parser.py --reasoning-parser openai_gptoss \
+    --max-model-len 32768 --gpu-memory-utilization 0.90 --enable-prefix-caching \
+    > "$WORK/vllm.log" 2>&1 &
+  VLLM_PID=$!
+  trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
+  export VLLM_SERVER_URL="http://localhost:8000"
+  for _ in $(seq 1 240); do
+    if python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
+      break
+    fi
+    kill -0 "$VLLM_PID" 2>/dev/null || { tail -50 "$WORK/vllm.log"; echo "vLLM exited" >&2; exit 1; }
+    sleep 5
+  done
+fi
+
+# 4. the eval, then fail on any skipped or incomplete benchmark
+OUT="$WORK/results"
+PYTHON="$PY" WEBHANDS_SKIP_PLAYWRIGHT_INSTALL=1 bash "$HERE/run.sh" "$@" --m2w-dir "$M2W/test" --out "$OUT"
+"$PY" - "$OUT" "$MODEL" "$SEED" <<'PY'
+import json, re, sys, pathlib
+out, model, seed = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model)
+files = sorted(out.glob(f"*seed{seed}.json"), key=lambda p: p.stat().st_mtime)
+if not files:
+    sys.exit(f"no result file for seed {seed} in {out}")
+res = json.loads(files[-1].read_text(encoding="utf-8"))
+bad = []
+for name, s in (res.get("benchmarks") or {}).items():
+    if s.get("error") or s.get("skipped"):
+        bad.append(f"{name}: {s.get('error') or s.get('skipped')}")
+    elif s.get("complete") is False or any(isinstance(v, dict) and v.get("complete") is False for v in s.values()):
+        bad.append(f"{name}: incomplete (time budget hit)")
+print("results:", files[-1])
+if bad:
+    sys.exit("eval not complete: " + "; ".join(bad))
+PY

@@ -17,6 +17,8 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import os
+import pathlib
 import random
 import re
 import time
@@ -30,7 +32,7 @@ from webhands.gen.splits import heldout
 from webhands.tasks import REGISTRY
 from webhands.tasks.base import CAPABILITY_SKIP, capability_ok
 
-TEST_FILE = ROOT / "data" / "phase1" / "test_tasks.jsonl"
+TEST_FILE = pathlib.Path(os.environ.get("WEBHANDS_TEST_TASKS") or ROOT / "data" / "phase1" / "test_tasks.jsonl")
 URL_RE = re.compile(r"^https?://(paywise|quickmail)\.example/(.+)$")
 
 

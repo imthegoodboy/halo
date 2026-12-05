@@ -1,6 +1,6 @@
 """Pre-registered split plan: held-out templates (committed random draw) and test task specs.
 
-Usage: python -m webhands.gen.splits            # writes data/phase1/splits.json and data/phase1/test_tasks.jsonl
+Usage: python -m webhands.gen.splits [--out DIR]   # writes DIR/splits.json and DIR/test_tasks.jsonl (default data/phase1)
 
 Rules (PLAN.md): test uses theme C wording, test-pool entities and test-only goal phrasings; one PayWise and one
 QuickMail template are never trained on (drawn with a fixed seed, so the draw is reproducible and not cherry-picked).
@@ -10,6 +10,7 @@ note-taking for forwarding) stay in training.
 
 from __future__ import annotations
 
+import argparse
 import json
 import pathlib
 import random
@@ -36,7 +37,9 @@ def train_templates() -> list[str]:
 
 
 def main() -> None:
-    out = ROOT / "data" / "phase1"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "data" / "phase1"))
+    out = pathlib.Path(ap.parse_args().out)
     out.mkdir(parents=True, exist_ok=True)
     ho = heldout()
     plan = {"draw_seed": DRAW_SEED, "eligible": ELIGIBLE, "heldout_templates": ho,
