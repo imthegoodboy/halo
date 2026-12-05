@@ -42,7 +42,8 @@ MODEL_REPO = f"{USER}/webhands-gptoss-20b"
 IMAGE = {"train": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
          "eval": "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"}
 CONFIG = "/outputs/code/webhands/configs/gptoss-20b-webhands-lora.yaml"
-OUT = {"smoke": "/outputs/smoke-gptoss-20b-lora", "train": "/outputs/webhands-gptoss-20b-lora"}
+OUT = {"smoke": "/outputs/smoke2-gptoss-20b-lora", "train": "/outputs/webhands-gptoss-20b-lora"}   # in the bucket
+LOCAL = {"smoke": "/tmp/out/smoke", "train": "/tmp/out/webhands-gptoss-20b-lora"}                  # local disk
 FLAVOR = {"check": "cpu-upgrade", "smoke": "h200", "train": "h200", "eval": "h200"}
 TIMEOUT = {"check": "45m", "smoke": "90m", "train": "12h", "eval": "3h"}
 UPLOAD_EXCLUDES = ["optimizer.pt", "rng_state*", "scheduler.pt", "training_args.bin", "resume_adapter*"]
@@ -91,15 +92,30 @@ def train_script(mode: str, base: str) -> str:
          f"--config {CONFIG}"]
     if mode == "check":
         return "\n".join(s)
-    out = OUT[mode]
-    sft = f"python scripts/training/sft.py {CONFIG} --output_dir={out} --report_to=none --resume_from_checkpoint=true"
+    # Checkpoints are written to local disk (renames on the bucket mount failed with Errno 13) and copied to the
+    # bucket by ckpt_sync.py as they finish; a restarted job pulls the newest complete one back and resumes.
+    bucket_dir, local = OUT[mode], LOCAL[mode]
+    sync = "python /outputs/code/webhands/scripts/ckpt_sync.py"
+    sft = f"python scripts/training/sft.py {CONFIG} --output_dir={local} --report_to=none --resume_from_checkpoint=true"
+    s += [f"mkdir -p {local}",
+          f"{sync} pull {bucket_dir} {local}",
+          f"rm -f /tmp/train_done; {sync} push {local} {bucket_dir} --every 300 --stop-file /tmp/train_done &",
+          "SYNC_PID=$!",
+          "trap 'touch /tmp/train_done; wait $SYNC_PID || true' EXIT   # last push even if training fails"]
     if mode == "smoke":
-        s += [f"rm -rf {out}",
-              f"date; {sft} --max_steps=6 --save_steps=3 --eval_steps=3 --logging_steps=1; date",
+        s += [f"date; {sft} --max_steps=6 --save_steps=3 --eval_steps=3 --logging_steps=1; date",
+              "touch /tmp/train_done; wait $SYNC_PID",
+              f"test -f {bucket_dir}/checkpoint-6/trainer_state.json   # pushed to the bucket",
+              f"rm -rf {local} && mkdir -p {local}   # simulate a lost machine: local disk gone",
+              f"{sync} pull {bucket_dir} {local}",
+              f"rm -f /tmp/train_done; {sync} push {local} {bucket_dir} --every 300 --stop-file /tmp/train_done &",
+              "SYNC_PID=$!",
               f"{sft} --max_steps=8 --save_steps=4 --eval_steps=4 --logging_steps=1 --eval_on_start=false; date"]
     else:
         s.append(sft)
+    s += ["touch /tmp/train_done; wait $SYNC_PID; trap - EXIT"]
     excludes = " ".join(f'--exclude "{e}"' for e in UPLOAD_EXCLUDES)
+    out = local
     s += [  # no training script makes a final save: the last checkpoint-N is the merged, servable model
         f'LAST="{out}/checkpoint-$(ls {out} | sed -n "s/^checkpoint-//p" | sort -n | tail -1)"',
         # one command per line: under set -e a failure before the last && of a list does not stop the script
