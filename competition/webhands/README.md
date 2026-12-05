@@ -49,3 +49,14 @@ python scripts/audit_final.py && python scripts/contamination.py && python scrip
 `chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja`, `force_chat_template: true` and
 `assistant_message_template: "<|start|>assistant"`, each agent row trains its reasoning plus the tool call and
 nothing from the prompt.
+
+## Training on Hugging Face Jobs
+
+`configs/gptoss-20b-webhands-lora.yaml` is the run: LoRA r64 on attention and Halo's grouped expert LoRA, one
+H200, 2 epochs over the dataset above. `scripts/hf_job.py` submits it from the competition-branch code (the
+image's Halo 1.3.0 would not train the reasoning). It prints its plan unless `--go` is given:
+
+```bash
+python competition/webhands/scripts/hf_job.py check --go   # CPU, minutes: the format check on the real config
+python competition/webhands/scripts/hf_job.py train --go   # one H200: check, train, upload the merged model
+```

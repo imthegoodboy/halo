@@ -1,0 +1,59 @@
+# WebHands: LoRA SFT of gpt-oss-20b into a text-only web agent, one H200 (HF Jobs flavor h200).
+# Launch from the repo root of the competition branch (not the image's Halo 1.3.0, whose completion-span scan
+# would train only the tool call and never the reasoning):
+#   python scripts/training/sft.py competition/webhands/configs/gptoss-20b-webhands-lora.yaml
+
+# --- Model ---
+model_name_or_path: openai/gpt-oss-20b
+model_init_kwargs:
+  router_aux_loss_coef: 0.001         # the hub config ships 0.9, which would swamp the SFT loss
+
+# --- Dataset ---
+# train + validation splits; the validation split (split by trajectory) is the eval set (test_size unset)
+dataset: nikkuisgoodboy/webhands-phase1
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+# Harmony with the bare assistant marker trains each row's analysis (reasoning) plus its tool call through
+# <|call|>, or its final answer through <|return|>, and nothing from the system or user turns
+# (verified with competition/webhands/scripts/check_train_format.py on this branch).
+chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
+force_chat_template: true
+assistant_message_template: "<|start|>assistant"
+train_on_completions_only: true
+max_length: 8192
+packing: true
+dataset_num_proc: 16
+
+# --- LoRA (attention + Halo's grouped expert LoRA) ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_dropout: 0.05
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
+lora_modules_to_save: [router]        # no new tokens, so the 201k-row embedding and head stay frozen
+merge_expert_lora_on_save: true       # each save is a merged, servable HF model
+
+# --- Schedule: ~6.4k packed rows per epoch -> ~400 optimizer steps per epoch at 16 rows per step ---
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true          # one GPU holds the full 20B model plus 8k-token packed rows
+num_train_epochs: 2.0
+learning_rate: 1.0e-4
+lr_scheduler_type: cosine
+warmup_steps: 24                      # about 3% of ~800 optimizer steps
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+
+# --- Checkpointing & evaluation ---
+output_dir: /outputs/webhands-gptoss-20b-lora
+eval_strategy: steps
+eval_steps: 100
+save_strategy: steps
+save_steps: 200
+save_total_limit: 2
+save_only_model: true
+logging_steps: 10
+report_to: none
