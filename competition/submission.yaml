@@ -31,10 +31,10 @@ track: "ft-gpt-oss"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "WebHands: gpt-oss-20b post-trained with Halo into a text-only web agent"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo LoRA SFT of gpt-oss-20b on 12k judge-checked web-agent steps (accessibility-tree text in, one BrowserGym tool call out) plus general-skill rows; code in competition/webhands."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,10 +54,10 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "bash competition/webhands/eval/judge_eval.sh --model nikkuisgoodboy/webhands-gptoss-20b --seed 0"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -102,15 +102,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/nikkuisgoodboy/webhands-gptoss-20b"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  recipe: "competition/webhands/configs/gptoss-20b-webhands-lora.yaml"            # path of the Halo config you trained with
+  command: "PYTHONPATH=. python scripts/training/sft.py competition/webhands/configs/gptoss-20b-webhands-lora.yaml --report_to=none --resume_from_checkpoint=true"           # the training command you ran. Its seed goes in result.seed.
+  dataset: "https://huggingface.co/datasets/nikkuisgoodboy/webhands-phase1"           # where your FULL training dataset is, on HuggingFace
+  dataset_code: "competition/webhands"      # path of the code that generated it
+  generated_with: ["Baseten: deepseek-ai/DeepSeek-V4.1-Flash-1017", "Baseten: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast", "OpenRouter: deepseek/deepseek-v4.1-flash-1017", "OpenRouter: openai/gpt-oss-20b"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash competition/webhands/eval/judge_eval.sh --model <hf_model_id> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "Downloaded by the eval command: practice-site test tasks (rebuilt by webhands.gen.splits), osunlp/Mind2Web test splits, MiniWoB++ via BrowserGym, openai/gsm8k test, TIGER-Lab/MMLU-Pro test"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 

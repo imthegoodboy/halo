@@ -15,7 +15,13 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+WebHands post-trains `openai/gpt-oss-20b` with Halo LoRA SFT into a text-only web agent: at every step it reads the
+page as a BrowserGym accessibility tree and acts with one tool call. Halo itself is unchanged; the work is the data and
+the recipe in `competition/webhands`. The data converts human and agent web trajectories (WebChain v2, Mind2Web
+train, Go-Browse) and our own practice sites to one page format, adds per-step reasoning written by a teacher model
+and checked by judges from another model family, and keeps a small share of general-skill rows that gpt-oss-20b
+answered itself. The recipe keeps the attention sinks live and the router frozen, so the model serves like the base
+and keeps its general skills.
 
 ## Result
 
@@ -25,10 +31,13 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash competition/webhands/eval/judge_eval.sh --model nikkuisgoodboy/webhands-gptoss-20b --seed 0
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H200 on Halo's vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`). The command installs its
+pinned packages and Chromium, downloads the benchmark data and starts vLLM itself (or uses `VLLM_SERVER_URL`).
+Training: `python scripts/training/sft.py competition/webhands/configs/gptoss-20b-webhands-lora.yaml` on one H200
+(`competition/webhands/scripts/hf_job.py train` runs it on Hugging Face Jobs).
 
 ## What it builds on
 
