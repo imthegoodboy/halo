@@ -1,16 +1,21 @@
-"""Run the WebHands format check or the LoRA SFT on Hugging Face Jobs, from Halo's competition-branch code.
+"""Run the WebHands format check, a GPU smoke test or the LoRA SFT on Hugging Face Jobs, from Halo's
+competition-branch code.
 
 The public Halo image holds Halo 1.3.0 at /workspace, whose completion-span scan would train only the tool call
 and never the reasoning. The job therefore fetches whitecircle/halo at this checkout's base_commit (public, no
 token) and runs that code, with PYTHONPATH pointing at it.
 
-  check  CPU flavor, minutes: which Halo is imported, then check_train_format.py with the run's own config on
-         the published dataset. Nothing is trained.
-  train  one H200: the same check (the job stops if it fails), the SFT run, then the merged model is uploaded
-         to a private model repo.
+  check  CPU, minutes: which Halo is imported, then check_train_format.py with the run's own config on the
+         published dataset. Nothing is trained.
+  smoke  one H200, about an hour: the check, 6 steps with a merged save at step 3, then a resume to step 8 with
+         another save, then a test upload of the checkpoint's small files. It exercises everything the full run
+         depends on (image, download, load, data prep, attention backend, eval, save, resume, upload) and logs
+         the startup time, seconds per step and save time to size the real run.
+  train  one H200: the check, the SFT run (resumable: rerun the same command after a crash), then the newest
+         checkpoint, a merged servable model, is uploaded to a private model repo.
 
 Prints the plan and does nothing unless --go is given.
-Usage (from the repo root): python competition/webhands/scripts/hf_job.py check|train [--go]
+Usage (from the repo root): python competition/webhands/scripts/hf_job.py check|smoke|train [--go]
 """
 
 from __future__ import annotations
@@ -29,9 +34,10 @@ DATASET = f"{USER}/webhands-phase1"
 MODEL_REPO = f"{USER}/webhands-gptoss-20b"
 IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 CONFIG = "/outputs/code/webhands/configs/gptoss-20b-webhands-lora.yaml"
-OUTPUT_DIR = "/outputs/webhands-gptoss-20b-lora"
-FLAVOR = {"check": "cpu-upgrade", "train": "h200"}
-TIMEOUT = {"check": "45m", "train": "16h"}
+OUT = {"smoke": "/outputs/smoke-gptoss-20b-lora", "train": "/outputs/webhands-gptoss-20b-lora"}
+FLAVOR = {"check": "cpu-upgrade", "smoke": "h200", "train": "h200"}
+TIMEOUT = {"check": "45m", "smoke": "90m", "train": "12h"}
+UPLOAD_EXCLUDES = ["optimizer.pt", "rng_state*", "scheduler.pt", "training_args.bin", "resume_adapter*"]
 
 
 def base_commit() -> str:
@@ -43,36 +49,61 @@ def base_commit() -> str:
 
 
 def job_script(mode: str, base: str) -> str:
-    steps = [
+    s = [
         "set -euo pipefail",
-        f"git init -q /code && git -C /code remote add origin https://github.com/whitecircle/halo.git",
-        f"git -C /code fetch -q --depth 1 origin {base} && git -C /code checkout -q FETCH_HEAD",
-        "cd /code && export PYTHONPATH=/code",
-        "python -c \"import halo; print('Halo imported from', halo.__file__)\"",
-        "python - <<'PY'\nimport halo, sys\nsys.exit(0 if halo.__file__.startswith('/code/') else 'Halo is not the competition checkout')\nPY",
-        "nvidia-smi || true",
-        # the format check: trained tokens of real rows under the run's own config
+        'echo "== disks"; df -h / /tmp /outputs || true; free -g || true',
+        "git init -q /code",
+        "git -C /code remote add origin https://github.com/whitecircle/halo.git",
+        f"for i in 1 2 3; do git -C /code fetch -q --depth 1 origin {base} && break; sleep 20; done",
+        "git -C /code checkout -q FETCH_HEAD",
+        f'[ "$(git -C /code rev-parse HEAD)" = "{base}" ]',
+        "export PYTHONPATH=/code",
+        # run from / so the cwd entry on sys.path cannot make the check pass
+        "cd / && python -c \"import halo,sys; print('Halo from', halo.__file__); "
+        "sys.exit(0 if halo.__file__.startswith('/code/') else 'Halo is not the competition checkout')\"",
+        "cd /code",
+        "nvidia-smi || true" if mode == "check" else
+        "nvidia-smi\npython -c \"import torch; assert torch.cuda.is_available(), 'no GPU'\"",
         f"python /outputs/code/webhands/scripts/check_train_format.py --halo /code --data /data/train.jsonl "
         f"--config {CONFIG}",
     ]
-    if mode == "train":
-        steps += [
-            f"python scripts/training/sft.py {CONFIG} --output_dir={OUTPUT_DIR} --report_to=none",
-            f"hf upload {MODEL_REPO} {OUTPUT_DIR} . --repo-type model --exclude 'checkpoint-*/*'",
-        ]
-    return "\n".join(steps)
+    if mode == "check":
+        return "\n".join(s)
+    out = OUT[mode]
+    sft = f"python scripts/training/sft.py {CONFIG} --output_dir={out} --report_to=none --resume_from_checkpoint=true"
+    if mode == "smoke":
+        s += [f"rm -rf {out}",
+              f"date; {sft} --max_steps=6 --save_steps=3 --eval_steps=3 --logging_steps=1; date",
+              f"{sft} --max_steps=8 --save_steps=4 --eval_steps=4 --logging_steps=1 --eval_on_start=false; date"]   # resume test
+    else:
+        s.append(sft)
+    excludes = " ".join(f'--exclude "{e}"' for e in UPLOAD_EXCLUDES)
+    s += [
+        # no training script makes a final save: the last checkpoint-N is the merged, servable model
+        f'LAST="{out}/checkpoint-$(ls {out} | sed -n "s/^checkpoint-//p" | sort -n | tail -1)"',
+        # one command per line: under set -e a failure before the last && of a list does not stop the script
+        'test -f "$LAST/trainer_state.json"',
+        'test -f "$LAST/model.safetensors.index.json"',
+        'python -c "import json,sys; g=json.load(open(sys.argv[1])); e=g[\'eos_token_id\']; '
+        'assert 200012 in (e if isinstance(e,list) else [e]), \'<|call|> missing from eos\'" '
+        '"$LAST/generation_config.json"',
+        'du -sh "$LAST"; ls "$LAST"',
+        f'hf upload {MODEL_REPO} "$LAST" . --repo-type model {excludes}'
+        + (' --include "*.json"' if mode == "smoke" else ""),
+    ]
+    return "\n".join(s)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["check", "train"])
+    ap.add_argument("mode", choices=["check", "smoke", "train"])
     ap.add_argument("--go", action="store_true", help="create the bucket and repo, upload the code, submit the job")
     args = ap.parse_args()
     base = base_commit()
     script = job_script(args.mode, base)
     print(f"mode {args.mode} | flavor {FLAVOR[args.mode]} | timeout {TIMEOUT[args.mode]} | image {IMAGE}")
     print(f"Halo code: whitecircle/halo @ {base}")
-    print(f"mounts: bucket {BUCKET} -> /outputs, dataset {DATASET} -> /data (read-only)")
+    print(f"mounts: bucket {BUCKET} -> /outputs, dataset {DATASET} -> /data (read-only); caches on local disk")
     print("--- job script ---\n" + script + "\n------------------")
     if not args.go:
         print("plan only: nothing created or started (add --go to submit)")
@@ -82,9 +113,11 @@ def main() -> None:
         raise SystemExit("not logged in to Hugging Face: run `hf auth login`")
     api = HfApi()
     api.create_bucket(BUCKET, private=True, exist_ok=True)
+    if not api.bucket_info(BUCKET).private:
+        raise SystemExit(f"bucket {BUCKET} is public: make it private first")
     api.sync_bucket(str(WEBHANDS), f"hf://buckets/{BUCKET}/code/webhands",
                     include=["configs/*", "scripts/check_train_format.py"], quiet=True)
-    if args.mode == "train":
+    if args.mode != "check":
         api.create_repo(MODEL_REPO, repo_type="model", private=True, exist_ok=True)
     job = api.run_job(
         image=IMAGE,
@@ -92,7 +125,7 @@ def main() -> None:
         flavor=FLAVOR[args.mode],
         timeout=TIMEOUT[args.mode],
         name=f"webhands-{args.mode}",
-        env={"PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HOME": "/outputs/hf"},
+        env={"PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True", "HF_HOME": "/tmp/hf"},
         secrets={"HF_TOKEN": token},
         volumes=[Volume(type="bucket", source=BUCKET, mount_path="/outputs"),
                  Volume(type="dataset", source=DATASET, mount_path="/data", read_only=True)],

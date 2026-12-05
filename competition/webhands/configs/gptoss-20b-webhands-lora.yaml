@@ -7,6 +7,11 @@
 model_name_or_path: openai/gpt-oss-20b
 model_init_kwargs:
   router_aux_loss_coef: 0.001         # the hub config ships 0.9, which would swamp the SFT loss
+# Keep the pretrained attention sinks live (frozen): served without them, gpt-oss degenerates, and the merged
+# checkpoint then serves on stock vLLM like the base. On Hopper only flex_attention / eager carry live sinks
+# (FA3 does not); flex stays compiled with no expert-parallel group, and neither accepts packing.
+reset_sinks: false
+attn_implementation: flex_attention
 
 # --- Dataset ---
 # train + validation splits; the validation split (split by trajectory) is the eval set (test_size unset)
@@ -21,39 +26,40 @@ chat_template: jinja-templates/gpt-oss/gpt-oss-harmony.jinja
 force_chat_template: true
 assistant_message_template: "<|start|>assistant"
 train_on_completions_only: true
-max_length: 8192
-packing: true
+max_length: 8192                      # longest row is 8,155 tokens
+packing: false                        # flex / eager refuse packing on gpt-oss
 dataset_num_proc: 16
 
-# --- LoRA (attention + Halo's grouped expert LoRA) ---
+# --- LoRA: attention + Halo's grouped expert LoRA; the router stays frozen ---
 use_peft: true
-lora_r: 64
-lora_alpha: 128
+lora_r: 32
+lora_alpha: 64
 lora_dropout: 0.05
 lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_up_proj, down_proj]
-lora_modules_to_save: [router]        # no new tokens, so the 201k-row embedding and head stay frozen
-merge_expert_lora_on_save: true       # each save is a merged, servable HF model
+merge_expert_lora_on_save: true       # each checkpoint is a merged, servable HF model
 
-# --- Schedule: ~6.4k packed rows per epoch -> ~400 optimizer steps per epoch at 16 rows per step ---
+# --- Schedule: 12,146 rows / 32 rows per step -> ~380 optimizer steps per epoch, ~760 in total ---
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 1
-gradient_accumulation_steps: 16
-gradient_checkpointing: true          # one GPU holds the full 20B model plus 8k-token packed rows
+gradient_accumulation_steps: 32
+gradient_checkpointing: true
 num_train_epochs: 2.0
 learning_rate: 1.0e-4
 lr_scheduler_type: cosine
-warmup_steps: 24                      # about 3% of ~800 optimizer steps
+warmup_steps: 24                      # about 3% of the steps
 weight_decay: 0.0
 max_grad_norm: 1.0
 seed: 42
 
-# --- Checkpointing & evaluation ---
+# --- Checkpointing & evaluation: a checkpoint every quarter epoch, all kept for checkpoint selection ---
 output_dir: /outputs/webhands-gptoss-20b-lora
 eval_strategy: steps
-eval_steps: 100
+eval_steps: 95
+eval_on_start: true                   # step-0 baseline
 save_strategy: steps
-save_steps: 200
-save_total_limit: 2
-save_only_model: true
+save_steps: 190
+save_total_limit: 4
+save_only_model: false                # optimizer and RNG state too, so a crash resumes exactly
 logging_steps: 10
+logging_first_step: true
 report_to: none
