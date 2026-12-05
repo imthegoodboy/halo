@@ -52,7 +52,10 @@ print("Mind2Web test splits in", dest / "test")
 PY
 fi
 
-# 3. the model server
+# 3. the model server (reused when one already answers on :8000, e.g. an earlier seed with WEBHANDS_KEEP_VLLM=1)
+if [ -z "${VLLM_SERVER_URL:-}" ] && python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
+  export VLLM_SERVER_URL="http://localhost:8000"
+fi
 if [ -z "${VLLM_SERVER_URL:-}" ]; then
   vllm serve "$MODEL" --served-model-name "$MODEL" --port 8000 \
     --chat-template "$REPO/jinja-templates/gpt-oss/gpt-oss-harmony.jinja" \
@@ -62,7 +65,7 @@ if [ -z "${VLLM_SERVER_URL:-}" ]; then
     --max-model-len 32768 --gpu-memory-utilization 0.90 --enable-prefix-caching \
     > "$WORK/vllm.log" 2>&1 &
   VLLM_PID=$!
-  trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
+  [ "${WEBHANDS_KEEP_VLLM:-0}" = "1" ] || trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
   export VLLM_SERVER_URL="http://localhost:8000"
   for _ in $(seq 1 240); do
     if python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
