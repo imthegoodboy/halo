@@ -120,7 +120,7 @@ finetune:
   generated_with: ["Baseten: deepseek-ai/DeepSeek-V4.1-Flash-1017", "Baseten: deepseek-ai/DeepSeek-V4.1-Flash-1017-Fast", "OpenRouter: deepseek/deepseek-v4.1-flash-1017", "OpenRouter: openai/gpt-oss-20b"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/webhands/eval/judge_eval.sh --model <hf_model_id> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "Downloaded by the eval command: practice-site test tasks (rebuilt by webhands.gen.splits), osunlp/Mind2Web test splits, MiniWoB++ via BrowserGym, openai/gsm8k test, TIGER-Lab/MMLU-Pro test"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/nikkuuaa/status/2131432106387743139"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -147,7 +147,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only

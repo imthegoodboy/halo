@@ -12,6 +12,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: Baseten, OpenRouter, White Circle and Lovable
 - Team lead: @imthegoodboy
 - [Research writeup](https://research-replay-atlas.lovable.app/) / [Lovable site source](https://github.com/imthegoodboy/research-replay-atlas) / [73 recorded task replays](https://nikkuisgoodboy-webhands-report.static.hf.space/#replay)
+- [Competition announcement on X](https://x.com/nikkuuaa/status/2131432106387743139)
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
