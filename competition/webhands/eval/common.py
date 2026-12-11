@@ -81,6 +81,14 @@ def system_and_tools() -> tuple[str, list[dict]]:
     global _SYSTEM, _TOOLS
     if _SYSTEM is None:
         _SYSTEM, _TOOLS = webfmt.system_prompt(), webfmt.tool_schemas()
+    if os.environ.get("WEBHANDS_RECEIPT_REPORTING") == "1":
+        return _SYSTEM + (
+            "\nVerify the result on the current page before reporting completion. "
+            "When the page displays a receipt, confirmation, or direct answer for the requested task, "
+            "send its exact wording. Preserve the requested facts and their order. "
+            "Omit greetings, commentary, and any claim the page does not support. "
+            "If the page does not yet show the result, continue the task within the user's authorization."
+        ), _TOOLS
     return _SYSTEM, _TOOLS
 
 
@@ -207,11 +215,28 @@ class Policy:
             self.tokens_out += int(usage.get("completion_tokens") or 0)
             self.cost_usd += float(usage.get("cost") or 0.0)
         calls = [(tc.get("function") or {}) for tc in (msg.get("tool_calls") or [])]
-        return {"reasoning": clean_reasoning(msg.get("reasoning") or msg.get("reasoning_content") or ""),
+        reply = {"reasoning": clean_reasoning(msg.get("reasoning") or msg.get("reasoning_content") or ""),
                 "content": msg.get("content") or "", "calls": calls, "finish_reason": choice.get("finish_reason"),
                 "latency": round(time.time() - t0, 2), "usage": {"in": usage.get("prompt_tokens"),
                                                                 "out": usage.get("completion_tokens"),
                                                                 "cost": usage.get("cost")}}
+        if os.environ.get("WEBHANDS_QUOTE_RECEIPTS") == "1":
+            from webhands.receipt_quote import quote_reply
+            def complete(request):
+                return self.client.chat.completions.create(**request).model_dump()
+            reply, evidence = quote_reply(user, reply, seed, self.cfg.model, complete)
+            if evidence:
+                billed = evidence["usage"]
+                with self.lock:
+                    self.calls += 1
+                    self.tokens_in += int(billed.get("prompt_tokens") or 0)
+                    self.tokens_out += int(billed.get("completion_tokens") or 0)
+                    self.cost_usd += float(billed.get("cost") or 0)
+                for key, source in (("in", "prompt_tokens"), ("out", "completion_tokens"), ("cost", "cost")):
+                    reply["usage"][key] = (reply["usage"].get(key) or 0) + (billed.get(source) or 0)
+                reply["latency"] = round(time.time() - t0, 2)
+                reply["report_selection"] = evidence
+        return reply
 
     def act(self, user: str, key: str, retries: int = 1) -> dict:
         """One policy step. `key` identifies the step (episode id + step index) for the sampling seed."""
@@ -236,6 +261,8 @@ class Policy:
                    "latency": r["latency"], "usage": r["usage"], "n_calls": len(r["calls"]),
                    "raw_call": {"name": first.get("name"), "arguments": first.get("arguments")} if first else None,
                    "error": err}
+            if "report_selection" in r:
+                rec["report_selection"] = r["report_selection"]
             attempts.append(rec)
             if parsed is not None:
                 thought = clean_thought(r["reasoning"] or r["content"])
