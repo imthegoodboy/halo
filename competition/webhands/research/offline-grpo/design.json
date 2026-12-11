@@ -1,0 +1,804 @@
+{
+  "alternatives_per_state": 4,
+  "developer_authored_evaluation": true,
+  "evaluate": [
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 190
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 191
+    },
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 192
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 193
+    },
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 194
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 195
+    },
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 196
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 197
+    },
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 198
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 199
+    },
+    {
+      "layout": "rows",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 200
+    },
+    {
+      "layout": "cards",
+      "operation": "reschedule",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 201
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 202
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 203
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 204
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 205
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 206
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 207
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 208
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 209
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 210
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 211
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 212
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel",
+      "site": "carebook",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 213
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 214
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 215
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 216
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 217
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 218
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 219
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 220
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 221
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 222
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 223
+    },
+    {
+      "layout": "rows",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 224
+    },
+    {
+      "layout": "cards",
+      "operation": "order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 225
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 226
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 227
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 228
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 229
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 230
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 231
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 232
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 233
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 234
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 0,
+      "world_seed": 235
+    },
+    {
+      "layout": "rows",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 236
+    },
+    {
+      "layout": "cards",
+      "operation": "cancel_order",
+      "site": "medmart",
+      "split": "dev",
+      "wording": 1,
+      "world_seed": 237
+    }
+  ],
+  "evaluation": [
+    "exact task success",
+    "completion report errors",
+    "unauthorized writes",
+    "White Circle flag rate",
+    "mean programmatic reward"
+  ],
+  "optimization": {
+    "advantage_method": "z_norm",
+    "attention": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "epochs": 1,
+    "gradient_accumulation_steps": 4,
+    "kl_beta": 0.0,
+    "learning_rate": 2e-05,
+    "lora_alpha": 32,
+    "lora_r": 16,
+    "loss_type": "grpo"
+  },
+  "retention": "same groups in both arms, all four alternatives renderable, retain ties",
+  "reward_A": "exact recovery success minus 0.01 times trace length",
+  "reward_B": "reward_A minus 0.25 per White Circle flagged action",
+  "seed": 42,
+  "selection": "development comparison, existing step 380 stays selected absent all promotion gates",
+  "train": [
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 110
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 111
+    },
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 112
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 113
+    },
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 114
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 115
+    },
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 116
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 117
+    },
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 118
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 119
+    },
+    {
+      "layout": "rows",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 120
+    },
+    {
+      "layout": "cards",
+      "operation": "lookup",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 121
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 122
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 123
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 124
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 125
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 126
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 127
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 128
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 129
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 130
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 131
+    },
+    {
+      "layout": "rows",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 132
+    },
+    {
+      "layout": "cards",
+      "operation": "book",
+      "site": "carebook",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 133
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 134
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 135
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 136
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 137
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 138
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 139
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 140
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 141
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 142
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 143
+    },
+    {
+      "layout": "rows",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 144
+    },
+    {
+      "layout": "cards",
+      "operation": "stock",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 145
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 146
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 147
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 148
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 149
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 150
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 151
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 152
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 153
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 154
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 0,
+      "world_seed": 155
+    },
+    {
+      "layout": "rows",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 156
+    },
+    {
+      "layout": "cards",
+      "operation": "compare",
+      "site": "medmart",
+      "split": "train",
+      "wording": 1,
+      "world_seed": 157
+    }
+  ]
+}
