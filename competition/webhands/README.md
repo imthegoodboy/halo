@@ -6,6 +6,7 @@ action. This folder holds the code that built the training data and the eval har
 
 - Dataset: https://huggingface.co/datasets/nikkuisgoodboy/webhands-phase1 (card and licence notice there)
 - Track: `ft-gpt-oss`
+- [Research writeup](https://research-replay-atlas.lovable.app/) · [Lovable site source](https://github.com/imthegoodboy/research-replay-atlas)
 
 ## Evaluation evidence
 
