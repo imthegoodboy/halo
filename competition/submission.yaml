@@ -58,7 +58,7 @@ run:
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  minutes: 4.07     # Longest cold invocation observed, rounded up to 0.01 minute.
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -165,17 +165,17 @@ builds_on:
   - "BrowserGym, MiniWoB++ and the AgentLab task list, browser evaluation"
   - "Mind2Web, GSM8K test and MMLU-Pro, evaluation data"
   - "vLLM and OpenAI Harmony, inference and chat formatting"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/nikkuisgoodboy/webhands-report"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/webhands/phase1-same-job-evidence.json", "competition/webhands/evaluation-results.json"]
+artifacts: ["competition/webhands/phase1-same-job-evidence.json", "competition/webhands/evaluation-results.json", "competition/webhands/research/practice-reproduction.json"]
 agents:
   - {name: "Claude Code", model: "claude-opus-5-5"}
   - {name: "Codex", model: "GPT-6"}
   - {name: "Mistral Vibe", model: "deepseek-v4-1-flash-1017"}
-notes: "Draft. Step 380 uses model revision b7241c08426c0953e532ac9facaec6a2010fd50d and training dataset revision c46415f06c1557a708bff0f28ed55f4738465208. Stock and the pinned trained model completed the full section 5 evaluator at three seeds in one H200 job. Section 2 uses the publicly packaged practice evaluator. A clean-checkout timing rehearsal is in progress."
+notes: "Draft. Step 380 uses model revision b7241c08426c0953e532ac9facaec6a2010fd50d and training dataset revision c46415f06c1557a708bff0f28ed55f4738465208. Stock and the pinned trained model completed the full section 5 evaluator at three seeds in one H200 job. Section 2 reran the three-seed practice metric twice per checkout on the public vLLM image without tokens. Four invocations took 725.08 seconds. Section 5 covers the full benchmark suite."
 limitations: "Mind2Web supplies gold action history and measures one next step. The held-out practice subset repeats 12 tasks across two workflows. MiniWoB++ environment errors per policy step increased. GSM8K and MMLU-Pro accuracy decreased."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

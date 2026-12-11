@@ -2,7 +2,9 @@
 
 The submitted three-seed results use the checkpoint's original reporting policy. Two optional settings support the reporting experiments. `WEBHANDS_RECEIPT_REPORTING=1` asks the policy to quote a displayed result. `WEBHANDS_QUOTE_RECEIPTS=1` gives the same model a second, text-only choice after it proposes a final message. It can select one line from the current page that fully answers the goal, or retain its original answer. The second call uses the same served model, and the trace records the proposed message and the selection. Each experiment enables one setting at a time. Leave both unset to reproduce the published three-seed benchmark.
 
-Run `python competition/webhands/research/verify_reporting.py` from the checkout root to verify the supplemental browser counts. It checks the paired successes, unintended writes and seed coverage for both models on every cohort. The accompanying JSON records the input and output archive digests and the job for each study.
+Two further options test reviews of proposed actions. Set `WEBHANDS_REVIEW_ACTIONS=1` to ask the model to select multiple lines for a report and review a consequential click before acting. Set it to `references` to use one visible result line for each uniquely identified record in page order and check explicitly requested titles before saving. With ambiguous references, that version falls back to the single-line selector. Both versions can return to an edit screen or stop a proposed write. Leave all reporting and review options unset for the main three-seed benchmark.
+
+Run `python competition/webhands/research/verify_reporting.py` from the checkout root to verify the supplemental browser counts. It checks paired successes, unintended writes and seed coverage for both models on every cohort. In the first two studies the comparison uses the original policy. In the later studies it uses the single-line selector. The accompanying JSON records the input and output archive digests and the job for each study.
 
 One command per (model, seed):
 

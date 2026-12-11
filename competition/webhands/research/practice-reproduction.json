@@ -1,0 +1,103 @@
+{
+  "job": "https://huggingface.co/jobs/nikkuisgoodboy/6b1bac201d2c2e31c0b59e16",
+  "runs": [
+    {
+      "role": "base",
+      "repeat": 1,
+      "elapsed": 243.9808493309538,
+      "checkout": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "episodes": 219,
+      "scores": [
+        56.2,
+        58.9,
+        53.4
+      ],
+      "mean_success_percent": 56.166666666666664,
+      "setup_seconds": 162.11621028295485,
+      "seconds": 242.16985914297402
+    },
+    {
+      "role": "base",
+      "repeat": 2,
+      "elapsed": 187.13553447299637,
+      "checkout": "b33183caa566f75af85d7d9d71b53f28ac91bd47",
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "episodes": 219,
+      "scores": [
+        60.3,
+        58.9,
+        57.5
+      ],
+      "mean_success_percent": 58.9,
+      "setup_seconds": 102.27655199798755,
+      "seconds": 185.68371526501141
+    },
+    {
+      "role": "entry",
+      "repeat": 1,
+      "elapsed": 174.5937161949696,
+      "checkout": "c7c1b678f77b37c8211ddc4284640bcdc3a3cad6",
+      "model": "nikkuisgoodboy/webhands-gptoss-20b",
+      "revision": "b7241c08426c0953e532ac9facaec6a2010fd50d",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "episodes": 219,
+      "scores": [
+        89.0,
+        87.7,
+        89.0
+      ],
+      "mean_success_percent": 88.56666666666666,
+      "setup_seconds": 119.66137563902885,
+      "seconds": 173.14837995602284
+    },
+    {
+      "role": "entry",
+      "repeat": 2,
+      "elapsed": 119.36679184803506,
+      "checkout": "c7c1b678f77b37c8211ddc4284640bcdc3a3cad6",
+      "model": "nikkuisgoodboy/webhands-gptoss-20b",
+      "revision": "b7241c08426c0953e532ac9facaec6a2010fd50d",
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "episodes": 219,
+      "scores": [
+        89.0,
+        90.4,
+        93.2
+      ],
+      "mean_success_percent": 90.86666666666667,
+      "setup_seconds": 68.27570724196266,
+      "seconds": 118.02534582995577
+    }
+  ],
+  "elapsed_seconds": 725.0768918469548,
+  "setup_seconds": 452.3298451619339,
+  "max_invocation_minutes": 4.06634748884923,
+  "token_free": true,
+  "evaluator": {
+    "url": "https://huggingface.co/nikkuisgoodboy/webhands-gptoss-20b/resolve/5c4fbd7b8db9d75d201dc96cb042846272a1a10e/evaluation/practice.tar.gz",
+    "revision": "5c4fbd7b8db9d75d201dc96cb042846272a1a10e",
+    "sha256": "bef60003c6fd908fe1d5649d0c7c5010f0f8a8746e4d7af333475ca2be3cabcd",
+    "command": "bash -ec 'd=$(mktemp -d); curl -fsSL --retry 3 https://huggingface.co/nikkuisgoodboy/webhands-gptoss-20b/resolve/5c4fbd7b8db9d75d201dc96cb042846272a1a10e/evaluation/practice.tar.gz -o \"$d/practice.tgz\"; echo \"bef60003c6fd908fe1d5649d0c7c5010f0f8a8746e4d7af333475ca2be3cabcd  $d/practice.tgz\" | sha256sum -c -; tar -xzf \"$d/practice.tgz\" -C \"$d\"; PYTHONDONTWRITEBYTECODE=1 python3 \"$d/eval/reproduce_practice.py\"'"
+  }
+}

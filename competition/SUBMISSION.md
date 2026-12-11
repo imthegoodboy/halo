@@ -50,7 +50,7 @@ prepares test data, and starts vLLM (or uses `VLLM_SERVER_URL`). For an exact pi
 rehearsals that repeat a model/seed, to prevent stale results.
 
 Training: `python scripts/training/sft.py competition/webhands/configs/gptoss-20b-webhands-lora.yaml` on one H200.
-The six full evaluator invocations took 77 minutes 14 seconds. The separate section 2 `run.command` awaits organizer clarification.
+The six full evaluator invocations took 77 minutes 14 seconds. Section 2 downloads a checksum-pinned evaluator and runs the original practice benchmark at all three seeds. It chooses stock on the recorded base commit and the pinned tuned model on the submission checkout. All four token-free runs completed. [Command, timings and results](webhands/research/practice-reproduction.json)
 
 ## What it builds on
 

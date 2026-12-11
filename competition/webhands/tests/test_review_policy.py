@@ -4,10 +4,22 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"eval"))
-from webhands.review_policy import decide
+from webhands.review_policy import decide, reference_lines, title_mismatch
 
 
 class VisibleReviewTests(unittest.TestCase):
+    def test_multi_record_evidence_uses_page_order_and_refuses_ambiguity(self):
+        goal="Tell me about AB-22 and AB-11."
+        lines=["Office hours are posted", "Gate details for AB-11 begin here", "Gate details for AB-22 begin there"]
+        self.assertEqual(reference_lines(goal,lines),lines[1:])
+        self.assertEqual(reference_lines(goal,lines[:2]),[])
+        self.assertEqual(reference_lines(goal,lines+[lines[-1]]),[])
+        self.assertEqual(reference_lines(goal,["AB-22 not AB-11"]+lines),[])
+
+    def test_truncated_review_title(self):
+        self.assertTrue(title_mismatch("Use Autumn 54 as the title.","StaticText 'List name: 54'"))
+        self.assertFalse(title_mismatch("Use Autumn 54 as the title.","StaticText 'List name: Autumn 54'"))
+        self.assertTrue(title_mismatch('Create a list titled "Winter" and save it.',"StaticText 'List name: Spring'"))
     def review(self,goal,page,name,args,response,content=""):
         user=f"GOAL: {goal}\n\nHISTORY:\nempty\n\nPAGE:\n{page}"
         reply=dict(content=content,calls=[dict(name=name,arguments=json.dumps(args))] if name else [])
