@@ -60,6 +60,8 @@ The manifest credits the model, training framework, data, browser benchmarks and
 
 Mind2Web measures one action given the prior gold actions. The held-out practice subset repeats across seeds. MiniWoB++ completion changed by 0.20 percentage points, while the environment rejected a larger share of policy steps. Both general benchmark scores fell.
 
+Coding-agent session logs are omitted because some original sessions contain private credentials.
+
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
