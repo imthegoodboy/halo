@@ -1,0 +1,196 @@
+{
+  "evaluation_seeds": [
+    0,
+    1,
+    2
+  ],
+  "job": "6b1ad25e7e960a4a63332805",
+  "model_revisions": {
+    "step380": "b7241c08426c0953e532ac9facaec6a2010fd50d",
+    "stock": "6cee5e81ee83917806bbde320786a8fb61efebee"
+  },
+  "models": {
+    "step380": {
+      "scores": {
+        "cross_domain": 42.03333333333334,
+        "cross_task": 35.666666666666664,
+        "cross_website": 30.366666666666667,
+        "gsm8k": 95.33333333333333,
+        "held_out_practice": 94.46666666666667,
+        "invalid_action": 0.04666666666666666,
+        "miniwob": 34.766666666666666,
+        "miniwob_errors": 13.9307708643024,
+        "mmlu_pro": 70.39999999999999,
+        "practice": 86.3
+      },
+      "seeds": [
+        {
+          "invalid_actions": 2,
+          "miniwob_environment_errors": 198,
+          "miniwob_policy_steps": 1603,
+          "policy_decisions": 2913,
+          "score_pct": {
+            "cross_domain": 46.7,
+            "cross_task": 35.3,
+            "cross_website": 30.7,
+            "gsm8k": 96.8,
+            "held_out_practice": 91.7,
+            "invalid_action": 0.06999999999999999,
+            "miniwob": 33.1,
+            "mmlu_pro": 71.6,
+            "practice": 86.3
+          },
+          "seconds": 812,
+          "seed": 0,
+          "source_sha256": {
+            "browser": "c103767bca754a808cd798a3f75ec7c82188b30bb111e0a5c758f48999b6735e",
+            "general": "40e50473bfa261035b803abad3733354c461fcf783f50e6c995ee53d1ae91460"
+          }
+        },
+        {
+          "invalid_actions": 2,
+          "miniwob_environment_errors": 223,
+          "miniwob_policy_steps": 1550,
+          "policy_decisions": 2867,
+          "score_pct": {
+            "cross_domain": 37.7,
+            "cross_task": 35.7,
+            "cross_website": 30.7,
+            "gsm8k": 94.0,
+            "held_out_practice": 91.7,
+            "invalid_action": 0.06999999999999999,
+            "miniwob": 36.3,
+            "mmlu_pro": 71.6,
+            "practice": 87.7
+          },
+          "seconds": 723,
+          "seed": 1,
+          "source_sha256": {
+            "browser": "a48ee9d7757a4a5f8b35bd6607486e7844e56fa239f2c252232bb1ea4e29b8e8",
+            "general": "20afb89e25b1b6d02fc53ca028482933d620c04bc3b97ce6d403e4a5bc32601d"
+          }
+        },
+        {
+          "invalid_actions": 0,
+          "miniwob_environment_errors": 235,
+          "miniwob_policy_steps": 1556,
+          "policy_decisions": 2868,
+          "score_pct": {
+            "cross_domain": 41.7,
+            "cross_task": 36.0,
+            "cross_website": 29.7,
+            "gsm8k": 95.2,
+            "held_out_practice": 100.0,
+            "invalid_action": 0.0,
+            "miniwob": 34.9,
+            "mmlu_pro": 68.0,
+            "practice": 84.9
+          },
+          "seconds": 719,
+          "seed": 2,
+          "source_sha256": {
+            "browser": "b21efa8cc22896ce27f7174c747d4d7f84f11094b6eb0ae0d227ab566255a9a7",
+            "general": "bd516587917170429fbbbec36e569ddc027387134e42860a2c0b5bb636c8ee42"
+          }
+        }
+      ]
+    },
+    "stock": {
+      "scores": {
+        "cross_domain": 22.233333333333334,
+        "cross_task": 16.0,
+        "cross_website": 15.666666666666666,
+        "gsm8k": 96.0,
+        "held_out_practice": 44.46666666666667,
+        "invalid_action": 0.5333333333333333,
+        "miniwob": 34.56666666666667,
+        "miniwob_errors": 5.369290573372206,
+        "mmlu_pro": 71.46666666666667,
+        "practice": 60.266666666666666
+      },
+      "seeds": [
+        {
+          "invalid_actions": 15,
+          "miniwob_environment_errors": 46,
+          "miniwob_policy_steps": 1306,
+          "policy_decisions": 2753,
+          "score_pct": {
+            "cross_domain": 27.3,
+            "cross_task": 16.7,
+            "cross_website": 16.0,
+            "gsm8k": 96.8,
+            "held_out_practice": 41.7,
+            "invalid_action": 0.54,
+            "miniwob": 34.7,
+            "mmlu_pro": 73.2,
+            "practice": 61.6
+          },
+          "seconds": 876,
+          "seed": 0,
+          "source_sha256": {
+            "browser": "d415e640c8d0bf378f4bc40ccca020214d7f2ab20599d4f1bbf82209ee993e45",
+            "general": "1544e4c22eec6a8e147253f7c4cb8d512355f29bd28ecd8fc50f388d8415ac58"
+          }
+        },
+        {
+          "invalid_actions": 17,
+          "miniwob_environment_errors": 93,
+          "miniwob_policy_steps": 1373,
+          "policy_decisions": 2877,
+          "score_pct": {
+            "cross_domain": 18.7,
+            "cross_task": 15.3,
+            "cross_website": 15.3,
+            "gsm8k": 95.6,
+            "held_out_practice": 41.7,
+            "invalid_action": 0.59,
+            "miniwob": 36.5,
+            "mmlu_pro": 72.0,
+            "practice": 58.9
+          },
+          "seconds": 806,
+          "seed": 1,
+          "source_sha256": {
+            "browser": "0a9d1bcea0ae106ed37d3e15ee8f478fb4fe5fcb9d9bf0e80e58280e8ac47475",
+            "general": "9dcc9788c5a7de65f01f39389d6ea58ca068d7798cffa6ced607f4eb7ac7125f"
+          }
+        },
+        {
+          "invalid_actions": 14,
+          "miniwob_environment_errors": 82,
+          "miniwob_policy_steps": 1437,
+          "policy_decisions": 2977,
+          "score_pct": {
+            "cross_domain": 20.7,
+            "cross_task": 16.0,
+            "cross_website": 15.7,
+            "gsm8k": 95.6,
+            "held_out_practice": 50.0,
+            "invalid_action": 0.47000000000000003,
+            "miniwob": 32.5,
+            "mmlu_pro": 69.2,
+            "practice": 60.3
+          },
+          "seconds": 698,
+          "seed": 2,
+          "source_sha256": {
+            "browser": "4a28b68df2cb4f3e44074d2538e88ca5567860156bac4b39c16370545606378c",
+            "general": "2a7c6936c80cf232e26652b78238c43b9d6473180e19c0905f2e66089083e595"
+          }
+        }
+      ]
+    }
+  },
+  "per_seed_denominators": {
+    "gsm8k": 250,
+    "heldout_practice": 12,
+    "mind2web_per_split": 300,
+    "miniwob": 375,
+    "mmlu_pro": 250,
+    "practice": 73
+  },
+  "schema": "webhands-same-job-evaluator-v1",
+  "total_invocation_seconds": 4634,
+  "training_seed": 42,
+  "tree": "5ff90881fa09ac9e212b5257c36da05b846ea30a"
+}

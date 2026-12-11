@@ -193,7 +193,10 @@ def write_summary(out: Path) -> None:
             r = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
-        by_model.setdefault(r["model"]["model"], []).append(r)
+        model = r.get("model") if isinstance(r, dict) else None
+        if not isinstance(model, dict) or not isinstance(model.get("model"), str):
+            continue  # General-skills reports store only the model ID, not a browser configuration.
+        by_model.setdefault(model["model"], []).append(r)
 
     def ms(vals):
         vals = [v for v in vals if v is not None]

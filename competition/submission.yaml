@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 07:59 UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -34,7 +34,7 @@ partner_tracks: []
 title: "WebHands: gpt-oss-20b post-trained with Halo into a text-only web agent"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Halo LoRA SFT of gpt-oss-20b on 12k judge-checked web-agent steps (accessibility-tree text in, one BrowserGym tool call out) plus general-skill rows; code in competition/webhands."
+description: "Halo LoRA SFT of gpt-oss-20b on 11,254 judge-checked web-agent steps and 892 retention rows. The model reads an accessibility tree and emits one BrowserGym-style action; code in competition/webhands."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,7 +54,7 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "bash competition/webhands/eval/judge_eval.sh --model nikkuisgoodboy/webhands-gptoss-20b --seed 0"       # ONE command that reproduces your result
+  command: ""        # Draft: the Phase 1 evaluator is in finetune.eval_command, not present at base_commit
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -68,18 +68,27 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Simulated practice-site full-task completion"
+  unit: "%"
+  baseline: 60.266666666666666
+  value: 86.3
+  repeats: 3
+  seed: 42
+  conditions: "One H200 job evaluated stock and step 380 at seeds 0, 1 and 2. Browser generation used low reasoning effort, temperature and top-p 1.0, and 2,048 output tokens. Each seed covered 73 practice tasks, 300 Mind2Web steps per split and 375 MiniWoB++ episodes. General tests used medium effort on 250 questions per benchmark per seed. Scores are means across seeds. The MiniWoB++ error rate pools environment errors across policy steps."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "Practice sites, 12 held-out tasks from two workflows", baseline: 44.46666666666667, value: 94.46666666666667}
+    - {label: "Mind2Web next-step success: cross-task", baseline: 16.0, value: 35.666666666666664}
+    - {label: "Mind2Web next-step success: cross-website", baseline: 15.666666666666666, value: 30.366666666666667}
+    - {label: "Mind2Web next-step success: cross-domain", baseline: 22.233333333333334, value: 42.03333333333334}
+    - {label: "MiniWoB++ completion", baseline: 34.56666666666667, value: 34.766666666666666}
+    - {label: "No valid action after retry (lower is better)", baseline: 0.5333333333333333, value: 0.04666666666666666}
+    - {label: "MiniWoB++ environment errors per policy step (lower is better)", baseline: 5.369290573372206, value: 13.9307708643024}
+    - {label: "GSM8K test accuracy", baseline: 96.0, value: 95.33333333333333}
+    - {label: "MMLU-Pro test accuracy", baseline: 71.46666666666667, value: 70.39999999999999}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -149,16 +158,25 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "White Circle Halo and OpenAI gpt-oss-20b, training framework and base model"
+  - "WebChain v2, Mind2Web and Go-Browse, web trajectories"
+  - "Tulu 3 Personas IF, Nemotron Instruction-Following Chat v1, When2Call, GSM8K train and Glaive Function Calling v2, retention prompts"
+  - "BrowserGym, MiniWoB++ and the AgentLab task list, browser evaluation"
+  - "Mind2Web, GSM8K test and MMLU-Pro, evaluation data"
+  - "vLLM and OpenAI Harmony, inference and chat formatting"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/webhands/phase1-same-job-evidence.json", "competition/webhands/evaluation-results.json"]
+agents:
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+  - {name: "Codex", model: "GPT-6"}
+  - {name: "Mistral Vibe", model: "deepseek-v4-1-flash-1017"}
+notes: "Draft. Step 380 uses model revision b7241c08426c0953e532ac9facaec6a2010fd50d and training dataset revision c46415f06c1557a708bff0f28ed55f4738465208. Stock and the pinned trained model completed the full section 5 evaluator at three seeds in one H200 job. Section 2 reproduction details await organizer confirmation."
+limitations: "Mind2Web supplies gold action history and measures one next step. The held-out practice subset repeats 12 tasks across two workflows. MiniWoB++ environment errors per policy step increased. GSM8K and MMLU-Pro accuracy decreased."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

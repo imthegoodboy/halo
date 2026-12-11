@@ -8,23 +8,59 @@
 # otherwise it starts vLLM on the model itself (harmony template + Halo's gpt-oss parser plugins, the same flags
 # for the base model and the fine-tuned one). Installs pinned packages and Chromium, rebuilds the practice-site
 # test tasks, downloads the Mind2Web test splits, and writes everything under $WEBHANDS_WORK (default
-# /tmp/webhands-eval), outside the repository.
+# /tmp/webhands-eval), outside the repository. Set WEBHANDS_MODEL_REVISION to pin a Hub commit
+# in a fresh, locally started server; it may not be paired with a pre-existing endpoint.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"       # competition/webhands/eval
 WEB="$(dirname "$HERE")"                                      # competition/webhands
 REPO="$(cd "$WEB/../.." && pwd)"                              # Halo checkout (jinja-templates/)
 WORK="${WEBHANDS_WORK:-/tmp/webhands-eval}"
-mkdir -p "$WORK"
 
-MODEL=""; SEED=""
+MODEL=""; SEED=""; BENCHMARKS="sites,mind2web,miniwob"
 args=("$@")
 for ((i = 0; i < ${#args[@]}; i++)); do
   case "${args[$i]}" in
-    --model) MODEL="${args[$((i + 1))]}" ;;
-    --seed) SEED="${args[$((i + 1))]}" ;;
+    --model) MODEL="${args[$((i + 1))]:-}" ;;
+    --seed) SEED="${args[$((i + 1))]:-}" ;;
+    --benchmarks) BENCHMARKS="${args[$((i + 1))]:-}" ;;
+    --benchmarks=*) BENCHMARKS="${args[$i]#*=}" ;;
+    --name|--name=*|--out|--out=*|--base-url|--base-url=*)
+      echo "The judge wrapper owns name, out and base URL; use WEBHANDS_WORK or VLLM_SERVER_URL" >&2
+      exit 2 ;;
   esac
 done
-[ -n "$MODEL" ] && [ -n "$SEED" ] || { echo "usage: judge_eval.sh --model <hf_id> --seed <N> [run.py options]" >&2; exit 2; }
+if [ -z "$MODEL" ] || ! [[ "$SEED" =~ ^(0|[1-9][0-9]*)$ ]]; then
+  echo "usage: judge_eval.sh --model <hf_id> --seed <N> [run.py options]" >&2
+  exit 2
+fi
+REVISION="${WEBHANDS_MODEL_REVISION:-}"
+REVISION_ARGS=()
+if [ -n "$REVISION" ]; then
+  if ! [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "WEBHANDS_MODEL_REVISION must be a full lowercase Hub commit SHA" >&2
+    exit 2
+  fi
+  if [ -n "${VLLM_SERVER_URL:-}" ] || [ "${WEBHANDS_KEEP_VLLM:-0}" = "1" ]; then
+    echo "Pinned revision mode needs a fresh local server; no existing endpoint or keep flag" >&2
+    exit 2
+  fi
+  REVISION_ARGS=(--revision "$REVISION")
+fi
+mkdir -p "$WORK"
+OUT="$WORK/results"
+read -r WEB_STEM GEN_STEM < <(python3 - "$MODEL" "$SEED" <<'PY'
+import re, sys
+model, seed = sys.argv[1:]
+slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model.strip("/")).strip("_")[:80] or "model"
+general_slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model)
+print(f"{slug}_seed{seed}", f"{general_slug}_seed{seed}_general")
+PY
+)
+if { [ "${WEBHANDS_SKIP_AGENT:-0}" != "1" ] && [ -e "$OUT/$WEB_STEM.json" ]; } ||
+   { [ "${WEBHANDS_SKIP_GENERAL:-0}" != "1" ] && [ -e "$OUT/$GEN_STEM.json" ]; }; then
+  echo "Results already exist for that model and seed. Set WEBHANDS_WORK to a fresh directory." >&2
+  exit 2
+fi
 
 # 1. pinned Python packages in their own environment (the vLLM image's packages stay untouched)
 PY="$WORK/venv/bin/python"
@@ -74,12 +110,17 @@ PY
 fi
 fi
 
-# 3. the model server (reused when one already answers on :8000, e.g. an earlier seed with WEBHANDS_KEEP_VLLM=1)
+# 3. The model server. Reuse is only permitted for runs that do not claim a pinned revision.
 if [ -z "${VLLM_SERVER_URL:-}" ] && python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
+  if [ -n "$REVISION" ]; then
+    echo "A server already responds on port 8000; cannot prove its revision. Use fresh compute." >&2
+    exit 1
+  fi
   export VLLM_SERVER_URL="http://localhost:8000"
 fi
 if [ -z "${VLLM_SERVER_URL:-}" ]; then
-  vllm serve "$MODEL" --served-model-name "$MODEL" --port 8000 \
+  echo "Launching $MODEL at ${REVISION:-its default revision}"
+  vllm serve "$MODEL" --served-model-name "$MODEL" --host 127.0.0.1 --port 8000 "${REVISION_ARGS[@]}" \
     --chat-template "$REPO/jinja-templates/gpt-oss/gpt-oss-harmony.jinja" \
     --enable-auto-tool-choice \
     --tool-parser-plugin /opt/gpt_oss_text_tool_parser.py --tool-call-parser gpt_oss_text \
@@ -89,40 +130,38 @@ if [ -z "${VLLM_SERVER_URL:-}" ]; then
   VLLM_PID=$!
   [ "${WEBHANDS_KEEP_VLLM:-0}" = "1" ] || trap 'kill $VLLM_PID 2>/dev/null || true' EXIT
   export VLLM_SERVER_URL="http://localhost:8000"
+  READY=0
   for _ in $(seq 1 240); do
+    kill -0 "$VLLM_PID" 2>/dev/null || { tail -50 "$WORK/vllm.log"; echo "vLLM exited" >&2; exit 1; }
     if python3 -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=5)" 2>/dev/null; then
+      READY=1
       break
     fi
-    kill -0 "$VLLM_PID" 2>/dev/null || { tail -50 "$WORK/vllm.log"; echo "vLLM exited" >&2; exit 1; }
     sleep 5
   done
+  [ "$READY" = 1 ] || { echo "vLLM was never ready" >&2; exit 1; }
 fi
-
-# 4. the web-agent eval, then fail on any skipped or incomplete benchmark (WEBHANDS_SKIP_AGENT=1 skips it)
-OUT="$WORK/results"
-if [ "${WEBHANDS_SKIP_AGENT:-0}" != "1" ]; then
-PYTHON="$PY" WEBHANDS_SKIP_PLAYWRIGHT_INSTALL=1 bash "$HERE/run.sh" "$@" --m2w-dir "$M2W/test" --out "$OUT"
-"$PY" - "$OUT" "$MODEL" "$SEED" <<'PY'
-import json, re, sys, pathlib
-out, model, seed = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
-slug = re.sub(r"[^A-Za-z0-9._-]+", "_", model)
-files = sorted(out.glob(f"*seed{seed}.json"), key=lambda p: p.stat().st_mtime)
-if not files:
-    sys.exit(f"no result file for seed {seed} in {out}")
-res = json.loads(files[-1].read_text(encoding="utf-8"))
-bad = []
-for name, s in (res.get("benchmarks") or {}).items():
-    if s.get("error") or s.get("skipped"):
-        bad.append(f"{name}: {s.get('error') or s.get('skipped')}")
-    elif s.get("complete") is False or any(isinstance(v, dict) and v.get("complete") is False for v in s.values()):
-        bad.append(f"{name}: incomplete (time budget hit)")
-print("results:", files[-1])
-if bad:
-    sys.exit("eval not complete: " + "; ".join(bad))
+BASE_URL="${VLLM_SERVER_URL%/}"
+[[ "$BASE_URL" == */v1 ]] || BASE_URL="$BASE_URL/v1"
+python3 - "$BASE_URL" "$MODEL" <<'PY'
+import json, sys, urllib.request
+url, model = sys.argv[1:]
+with urllib.request.urlopen(url + "/models", timeout=15) as response:
+    offered = {item["id"] for item in json.load(response)["data"]}
+if model not in offered:
+    sys.exit("Server does not advertise the requested model; no benchmarks started")
 PY
+
+# 4. Validate the exact new browser report, not any file with the same seed.
+if [ "${WEBHANDS_SKIP_AGENT:-0}" != "1" ]; then
+  PYTHON="$PY" WEBHANDS_SKIP_PLAYWRIGHT_INSTALL=1 bash "$HERE/run.sh" "$@" \
+    --m2w-dir "$M2W/test" --name "$WEB_STEM" --base-url "$BASE_URL" --out "$OUT"
+  "$PY" "$HERE/judge_evidence.py" browser "$OUT/$WEB_STEM.json" \
+    --model "$MODEL" --seed "$SEED" --benchmarks "$BENCHMARKS"
 fi
 
-# 5. general skills (GSM8K test, MMLU-Pro): web training must not cost them (WEBHANDS_SKIP_GENERAL=1 skips it)
+# 5. General skills (GSM8K test and MMLU-Pro), unless explicitly skipped for browser-only runs.
 if [ "${WEBHANDS_SKIP_GENERAL:-0}" != "1" ]; then
-  "$PY" "$HERE/general.py" --model "$MODEL" --seed "$SEED" --out "$OUT"
+  "$PY" "$HERE/general.py" --model "$MODEL" --seed "$SEED" --base-url "$BASE_URL" --out "$OUT"
+  "$PY" "$HERE/judge_evidence.py" general "$OUT/$GEN_STEM.json" --model "$MODEL" --seed "$SEED"
 fi

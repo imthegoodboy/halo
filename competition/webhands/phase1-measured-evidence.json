@@ -1,0 +1,188 @@
+{
+  "aggregate_score_pct": {
+    "base": {
+      "cross_domain": 22.766666666666666,
+      "cross_task": 16.466666666666665,
+      "cross_website": 17.133333333333333,
+      "gsm8k": 96.4,
+      "held_out_practice": 38.86666666666667,
+      "invalid_action": 1.1166666666666667,
+      "miniwob": 34.33333333333333,
+      "miniwob_errors": 5.7591623036649215,
+      "mmlu_pro": 73.33333333333333,
+      "practice": 60.733333333333334
+    },
+    "step380": {
+      "cross_domain": 42.233333333333334,
+      "cross_task": 37.333333333333336,
+      "cross_website": 31.766666666666666,
+      "gsm8k": 94.93333333333334,
+      "held_out_practice": 100.0,
+      "invalid_action": 0.03666666666666667,
+      "miniwob": 33.13333333333333,
+      "miniwob_errors": 13.694813544792114,
+      "mmlu_pro": 71.33333333333333,
+      "practice": 88.56666666666666
+    }
+  },
+  "base_model": "openai/gpt-oss-20b",
+  "definition": "Scores averaged across seeds except MiniWoB++ environment errors, pooled over policy steps. Mind2Web counts only the next step, not task completion. This is not a fresh judge rerun.",
+  "draft_only": true,
+  "general_reasoning_effort": "medium",
+  "measured_runs": "Historical matched-seed local evidence; separate base and step-380 H200 jobs.",
+  "per_seed": {
+    "base": [
+      {
+        "invalid_actions": 33,
+        "miniwob_environment_errors": 56,
+        "miniwob_policy_steps": 1375,
+        "policy_decisions": 2893,
+        "score_pct": {
+          "cross_domain": 26.3,
+          "cross_task": 17.7,
+          "cross_website": 16.7,
+          "gsm8k": 98.4,
+          "held_out_practice": 33.3,
+          "invalid_action": 1.1400000000000001,
+          "miniwob": 34.4,
+          "mmlu_pro": 71.6,
+          "practice": 58.9
+        },
+        "seed": 0,
+        "source_sha256": {
+          "browser": "5c694fb375004631950c39d45afb74b471b5a898e849694c5eb381c216408c53",
+          "general": "22a08d5e0fe587e802f6fdcdcd6e5c2e67c143556c162a488177b8e9a3035435"
+        }
+      },
+      {
+        "invalid_actions": 35,
+        "miniwob_environment_errors": 81,
+        "miniwob_policy_steps": 1371,
+        "policy_decisions": 2789,
+        "score_pct": {
+          "cross_domain": 20.7,
+          "cross_task": 16.0,
+          "cross_website": 16.0,
+          "gsm8k": 95.6,
+          "held_out_practice": 50.0,
+          "invalid_action": 1.25,
+          "miniwob": 36.3,
+          "mmlu_pro": 77.6,
+          "practice": 63.0
+        },
+        "seed": 1,
+        "source_sha256": {
+          "browser": "fa7f8a265ade3136aad1a527e74f63b1e6c4ea5230c651f27da959643da2c17e",
+          "general": "a269b964a14bd608ac28d95b497b259c62efe632136039f67ee1707dbf52b0fe"
+        }
+      },
+      {
+        "invalid_actions": 28,
+        "miniwob_environment_errors": 105,
+        "miniwob_policy_steps": 1456,
+        "policy_decisions": 2912,
+        "score_pct": {
+          "cross_domain": 21.3,
+          "cross_task": 15.7,
+          "cross_website": 18.7,
+          "gsm8k": 95.2,
+          "held_out_practice": 33.3,
+          "invalid_action": 0.96,
+          "miniwob": 32.3,
+          "mmlu_pro": 70.8,
+          "practice": 60.3
+        },
+        "seed": 2,
+        "source_sha256": {
+          "browser": "73a41fac8451a6c4c4135d251577f713651cc2c758fb7d763cb9910e43f48ef0",
+          "general": "799b1d712fec706f06ec9bfbd73f30ab722d647d92240103ca196b2eabd068a7"
+        }
+      }
+    ],
+    "step380": [
+      {
+        "invalid_actions": 0,
+        "miniwob_environment_errors": 170,
+        "miniwob_policy_steps": 1550,
+        "policy_decisions": 2868,
+        "score_pct": {
+          "cross_domain": 42.7,
+          "cross_task": 36.0,
+          "cross_website": 31.3,
+          "gsm8k": 94.4,
+          "held_out_practice": 100.0,
+          "invalid_action": 0.0,
+          "miniwob": 34.1,
+          "mmlu_pro": 73.6,
+          "practice": 90.4
+        },
+        "seed": 0,
+        "source_sha256": {
+          "browser": "e0d52099d8fcc4899861ed3d215bd67b8c87798cdf54b3b8d33368b5f599e30b",
+          "general": "cc7bf5003e40ac9f16a13e281899f9f90d62a2eb592253fb777f81f33bfc3352"
+        }
+      },
+      {
+        "invalid_actions": 1,
+        "miniwob_environment_errors": 200,
+        "miniwob_policy_steps": 1533,
+        "policy_decisions": 2810,
+        "score_pct": {
+          "cross_domain": 40.3,
+          "cross_task": 36.7,
+          "cross_website": 32.0,
+          "gsm8k": 95.2,
+          "held_out_practice": 100.0,
+          "invalid_action": 0.04,
+          "miniwob": 32.8,
+          "mmlu_pro": 73.2,
+          "practice": 89.0
+        },
+        "seed": 1,
+        "source_sha256": {
+          "browser": "1e8dabae61d0a8f1dac6245649703b73e5e5b0d45f55b259cec43c28ba399561",
+          "general": "6b5147cd8b2df6181da5fa5e58abd36e07a1199b835bfcf7857834d9bf58c116"
+        }
+      },
+      {
+        "invalid_actions": 2,
+        "miniwob_environment_errors": 269,
+        "miniwob_policy_steps": 1583,
+        "policy_decisions": 2929,
+        "score_pct": {
+          "cross_domain": 43.7,
+          "cross_task": 39.3,
+          "cross_website": 32.0,
+          "gsm8k": 95.2,
+          "held_out_practice": 100.0,
+          "invalid_action": 0.06999999999999999,
+          "miniwob": 32.5,
+          "mmlu_pro": 67.2,
+          "practice": 86.3
+        },
+        "seed": 2,
+        "source_sha256": {
+          "browser": "95ba6df2a203081a22578745b4d5f8af57efc14db3905a6276e6274b21636e55",
+          "general": "2c1426f2f97ae588e8d208a78db2306eba736c7187fab843839b6d698420cbb2"
+        }
+      }
+    ]
+  },
+  "per_seed_denominators": {
+    "gsm8k": 250,
+    "held_out_practice": 12,
+    "mind2web_per_split": 300,
+    "miniwob": 375,
+    "mmlu_pro": 250,
+    "practice": 73
+  },
+  "released_checkpoint_step": 380,
+  "released_model_revision": "b7241c08426c0953e532ac9facaec6a2010fd50d",
+  "schema": "webhands-phase1-measured-evidence-v1",
+  "web_settings": {
+    "max_tokens": 2048,
+    "reasoning_effort": "low",
+    "temperature": 1.0,
+    "top_p": 1.0
+  }
+}

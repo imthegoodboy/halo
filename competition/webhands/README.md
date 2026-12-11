@@ -7,6 +7,10 @@ action. This folder holds the code that built the training data and the eval har
 - Dataset: https://huggingface.co/datasets/nikkuisgoodboy/webhands-phase1 (card and licence notice there)
 - Track: `ft-gpt-oss`
 
+## Evaluation evidence
+
+The submission selects step 380. Both step 380 and step 765 solved 0/160 episodes on new CareBook and MedMart tasks. The two offline GRPO models solved fewer development tasks than their shared SFT parent. The supplemental results also cover live websites, simulated label loss and spoken-style goals, and four general-skill subsets at two reasoning efforts. [Checkpoint, RL and supplemental results](evaluation-results.json) · [Three-seed submission measurements](phase1-same-job-evidence.json)
+
 ## Layout
 
 | Path | What it does |

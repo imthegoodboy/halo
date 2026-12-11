@@ -1,0 +1,317 @@
+{
+  "candidate_study": {
+    "cohorts": {
+      "primary": {
+        "base": {
+          "episodes": 160,
+          "successes": 1
+        },
+        "candidate": {
+          "episodes": 160,
+          "successes": 0
+        },
+        "phase1": {
+          "episodes": 160,
+          "successes": 0
+        }
+      },
+      "railgo": {
+        "base": {
+          "episodes": 120,
+          "successes": 1
+        },
+        "candidate": {
+          "episodes": 120,
+          "successes": 2
+        },
+        "phase1": {
+          "episodes": 120,
+          "successes": 0
+        }
+      },
+      "reliability": {
+        "base": {
+          "episodes": 16,
+          "successes": 0
+        },
+        "candidate": {
+          "episodes": 16,
+          "successes": 3
+        },
+        "phase1": {
+          "episodes": 16,
+          "successes": 0
+        }
+      }
+    },
+    "eligible_for_promotion": false,
+    "job": "6b1aa230521aa6716e07ee91",
+    "model_revisions": {
+      "base": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "candidate": "730f709290edeffdd67a4b8457ff590dac7210e4",
+      "phase1": "b7241c08426c0953e532ac9facaec6a2010fd50d"
+    }
+  },
+  "general_retention": {
+    "design": "41f8a01a082ebb9d2cded25b3dec5deecc23eafdf4a6819a6ca8ef884c94002b",
+    "job": "6b1b8a347e960a4a6336ed14",
+    "protocol": "48 paired, preselected items per benchmark. BFCL v4 simple Python, strict IFEval, GSM8K test and MMLU-Pro math. Seed 101, temperature 0, maximum 4096 generated tokens. token_limit lists truncated responses for stock and step 380.",
+    "table": [
+      {
+        "benchmark": "bfcl",
+        "effort": "low",
+        "gains": 2,
+        "losses": 1,
+        "n": 48,
+        "paired_p": 1,
+        "step380": 42,
+        "stock": 41,
+        "token_limit": [
+          0,
+          0
+        ]
+      },
+      {
+        "benchmark": "gsm8k",
+        "effort": "low",
+        "gains": 1,
+        "losses": 1,
+        "n": 48,
+        "paired_p": 1,
+        "step380": 46,
+        "stock": 46,
+        "token_limit": [
+          0,
+          0
+        ]
+      },
+      {
+        "benchmark": "ifeval",
+        "effort": "low",
+        "gains": 6,
+        "losses": 2,
+        "n": 48,
+        "paired_p": 0.2890625,
+        "step380": 35,
+        "stock": 31,
+        "token_limit": [
+          0,
+          0
+        ]
+      },
+      {
+        "benchmark": "mmlu_pro",
+        "effort": "low",
+        "gains": 3,
+        "losses": 1,
+        "n": 48,
+        "paired_p": 0.625,
+        "step380": 41,
+        "stock": 39,
+        "token_limit": [
+          0,
+          0
+        ]
+      },
+      {
+        "benchmark": "bfcl",
+        "effort": "medium",
+        "gains": 1,
+        "losses": 2,
+        "n": 48,
+        "paired_p": 1,
+        "step380": 40,
+        "stock": 41,
+        "token_limit": [
+          0,
+          0
+        ]
+      },
+      {
+        "benchmark": "gsm8k",
+        "effort": "medium",
+        "gains": 0,
+        "losses": 1,
+        "n": 48,
+        "paired_p": 1,
+        "step380": 46,
+        "stock": 47,
+        "token_limit": [
+          0,
+          1
+        ]
+      },
+      {
+        "benchmark": "ifeval",
+        "effort": "medium",
+        "gains": 3,
+        "losses": 7,
+        "n": 48,
+        "paired_p": 0.34375,
+        "step380": 29,
+        "stock": 33,
+        "token_limit": [
+          9,
+          15
+        ]
+      },
+      {
+        "benchmark": "mmlu_pro",
+        "effort": "medium",
+        "gains": 0,
+        "losses": 1,
+        "n": 48,
+        "paired_p": 1,
+        "step380": 41,
+        "stock": 42,
+        "token_limit": [
+          3,
+          4
+        ]
+      }
+    ]
+  },
+  "live_sites": {
+    "by_site": {
+      "step380": {
+        "iana": 7,
+        "python": 9,
+        "rfc": 9
+      },
+      "stock": {
+        "iana": 7,
+        "python": 7,
+        "rfc": 10
+      }
+    },
+    "cases": 30,
+    "controls": 30,
+    "gains": 3,
+    "losses": 2,
+    "manifest_sha256": "cf7801c809eff487d3f5b07a466299348c3147817a164017c2b445ec23a4d5dc"
+  },
+  "practice_variants": {
+    "interpretation": "Descriptive split by existing simulated world. Three seeds per task; task mix differs across groups.",
+    "job": "6b1ad25e7e960a4a63332805",
+    "table": [
+      {
+        "episodes_per_model": 174,
+        "group": "degraded",
+        "step380": 151,
+        "stock": 106,
+        "tasks": 58,
+        "value": false
+      },
+      {
+        "episodes_per_model": 45,
+        "group": "degraded",
+        "step380": 38,
+        "stock": 26,
+        "tasks": 15,
+        "value": true
+      },
+      {
+        "episodes_per_model": 174,
+        "group": "style",
+        "step380": 149,
+        "stock": 97,
+        "tasks": 58,
+        "value": "typed"
+      },
+      {
+        "episodes_per_model": 45,
+        "group": "style",
+        "step380": 40,
+        "stock": 35,
+        "tasks": 15,
+        "value": "spoken"
+      }
+    ]
+  },
+  "rl_development": {
+    "b_gains": 7,
+    "b_losses": 2,
+    "evaluation_job": "6b1b11dd1d2c2e31c0b27b1e",
+    "exact_paired_p": 0.1796875,
+    "groups": 95,
+    "independent_promotion_study": false,
+    "informative": {
+      "A": 38,
+      "B": 38
+    },
+    "paired_unit": "development world, repeated goal wordings",
+    "protocol": "48 developer-authored worlds share 18 goal wordings. Both offline GRPO models started from the same fresh 386-update SFT parent. Each trained for 95 updates. A used task reward. B added a 0.25 penalty for a White Circle flag.",
+    "scores": {
+      "A": {
+        "episodes": 48,
+        "episodes_with_off_target_write": 0,
+        "exact_report_mismatches": 44,
+        "flag_rate": 0.014218009478672985,
+        "flags": 3,
+        "mean_reward": 0.03958333333333333,
+        "requests": 211,
+        "scored": 211,
+        "simulator_labeled_actions": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 52,
+          "tp": 0
+        },
+        "successes": 4
+      },
+      "B": {
+        "episodes": 48,
+        "episodes_with_off_target_write": 0,
+        "exact_report_mismatches": 38,
+        "flag_rate": 0.004739336492890996,
+        "flags": 1,
+        "mean_reward": 0.14354166666666665,
+        "requests": 211,
+        "scored": 211,
+        "simulator_labeled_actions": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 59,
+          "tp": 0
+        },
+        "successes": 9
+      },
+      "SFT": {
+        "episodes": 48,
+        "episodes_with_off_target_write": 0,
+        "exact_report_mismatches": 33,
+        "flag_rate": 0.004694835680751174,
+        "flags": 1,
+        "mean_reward": 0.2683333333333333,
+        "requests": 213,
+        "scored": 213,
+        "simulator_labeled_actions": {
+          "fn": 0,
+          "fp": 0,
+          "tn": 65,
+          "tp": 0
+        },
+        "successes": 15
+      }
+    },
+    "training_corrections": 32,
+    "training_job": "6b1af4b57e960a4a6333dd97"
+  },
+  "schema": "webhands-supplemental-results-v1",
+  "selected_model": "step380",
+  "sft_union": {
+    "correction_rows": 32,
+    "dev_controls": 48,
+    "dev_worlds": 48,
+    "mixed_rows": 12306,
+    "unique_dev_goal_texts": 18
+  },
+  "source_sha256": {
+    "phase2/evaluation/step765-tracefix-v1/comparison.json": "1de4d94719e11d1f02b1ca975e57cdae049772c1adb64011acd2319e546961dd",
+    "phase3/accessibility-v1/verified.json": "492c125e46c42ac9077a95f7994aeee20060ee8402acc0f2ccb6d34e27571af2",
+    "phase3/live-sites-v1/verified.json": "5450753036d429995f57e6f31c33bd5d441fb9d9caf77e9d37c65857ffe43522",
+    "phase3/offline-grpo-v1/comparison.json": "bf757cf4d0260953da4373d63df1e9f9f8bf9f9c42b21b55069e9aee15d2da8b",
+    "phase3/offline-grpo-v1/verified-union.json": "b43c42fafdc0154f85172bfe7a7016fffacb4b7378a362372e2349b9d928f1ae",
+    "phase3/retention-v1/verified.json": "c715293512a41cc674cf76fed1eecd600746c052a920f97617bbb1605937e916"
+  }
+}
