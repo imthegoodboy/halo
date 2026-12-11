@@ -9,6 +9,8 @@ action. This folder holds the code that built the training data and the eval har
 
 ## Evaluation evidence
 
+From the checkout root, run `python competition/webhands/research/verify_outcomes.py` to recompute the supplemental scores, paired gains and losses, and exact paired tests. The verifier reads the recorded per-task outcomes and uses only the Python standard library. [Paired task outcomes](research/paired-outcomes.json)
+
 The [offline GRPO recipe](research/offline-grpo/README.md) contains the code, design and checksums from the research comparison.
 
 The submission selects step 380. Both step 380 and step 765 solved 0/160 episodes on new CareBook and MedMart tasks. The two offline GRPO models solved fewer development tasks than their shared SFT parent. The supplemental results also cover live websites, simulated label loss and spoken-style goals, and four general-skill subsets at two reasoning efforts. [Checkpoint, RL and supplemental results](evaluation-results.json) · [Three-seed submission measurements](phase1-same-job-evidence.json)
