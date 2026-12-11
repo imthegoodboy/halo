@@ -9,8 +9,9 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: openai/gpt-oss-20b
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: Baseten, OpenRouter and White Circle
+- Best-use tracks: Baseten, OpenRouter, White Circle and Lovable
 - Team lead: @imthegoodboy
+- [Research writeup](https://research-replay-atlas.lovable.app/) / [73 recorded task replays](https://nikkuisgoodboy-webhands-report.static.hf.space/#replay)
 - Branch of the public fork that holds the final code: work
 
 ## What changed and why
