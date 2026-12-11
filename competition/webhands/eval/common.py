@@ -220,15 +220,19 @@ class Policy:
                 "latency": round(time.time() - t0, 2), "usage": {"in": usage.get("prompt_tokens"),
                                                                 "out": usage.get("completion_tokens"),
                                                                 "cost": usage.get("cost")}}
-        if os.environ.get("WEBHANDS_QUOTE_RECEIPTS") == "1":
-            from webhands.receipt_quote import quote_reply
+        review_actions = os.environ.get("WEBHANDS_REVIEW_ACTIONS") == "1"
+        if review_actions or os.environ.get("WEBHANDS_QUOTE_RECEIPTS") == "1":
+            if review_actions:
+                from webhands.review_policy import decide as review
+            else:
+                from webhands.receipt_quote import quote_reply as review
             def complete(request):
                 return self.client.chat.completions.create(**request).model_dump()
-            reply, evidence = quote_reply(user, reply, seed, self.cfg.model, complete)
+            reply, evidence = review(user, reply, seed, self.cfg.model, complete)
             if evidence:
                 billed = evidence["usage"]
                 with self.lock:
-                    self.calls += 1
+                    self.calls += int(not evidence.get("ordinal_conflict", False))
                     self.tokens_in += int(billed.get("prompt_tokens") or 0)
                     self.tokens_out += int(billed.get("completion_tokens") or 0)
                     self.cost_usd += float(billed.get("cost") or 0)
