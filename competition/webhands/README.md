@@ -8,11 +8,17 @@ action. This folder holds the code that built the training data and the eval har
 - Track: `ft-gpt-oss`
 - [Research writeup](https://research-replay-atlas.lovable.app/) · [Lovable site source](https://github.com/imthegoodboy/research-replay-atlas)
 
+## Licensing
+
+The standalone WebHands code, recipes, research inputs, coding-agent exports and original writeup materials are released under [Apache 2.0](../../APACHE-2.0.txt). Halo and its derivatives retain the [Halo license](../../LICENSE). The trained model follows the base model license. The [dataset notice](https://huggingface.co/datasets/nikkuisgoodboy/webhands-phase1/blob/main/NOTICE.md) lists third-party materials and their terms.
+
 ## Evaluation evidence
 
 From the checkout root, run `python competition/webhands/research/verify_outcomes.py` to recompute the supplemental scores, paired gains and losses, and exact paired tests. The verifier reads the recorded per-task outcomes and uses only the Python standard library. [Paired task outcomes](research/paired-outcomes.json)
 
-The [offline GRPO recipe](research/offline-grpo/README.md) contains the code, design and checksums from the research comparison.
+The [offline GRPO recipe](research/offline-grpo/README.md) rebuilds the training split from the public Phase 1 data and [supplemental inputs](https://huggingface.co/datasets/nikkuisgoodboy/webhands-offline-grpo). It includes a CPU verification command.
+
+The [coding-agent archive](https://huggingface.co/datasets/nikkuisgoodboy/webhands-agent-trajectories) contains partial session exports from Claude Code, Codex and Mistral Vibe. It covers data sampling, training reviews, workflow design, checkpoint selection and reward verification. The archive excludes sensitive turns and raw third-party web samples. Each JSONL file pairs tool calls with results by local call number. The [pinned download](https://huggingface.co/datasets/nikkuisgoodboy/webhands-agent-trajectories/resolve/51d91cd74bab12a036abbd9bee1bff6bf6cc6a5e/trajectories.tar.gz) has SHA-256 `d10d4369a769ed61e654e7f66bfa30800591f646949f15f9fb57937cc79c54be`.
 
 The submission selects step 380. Both step 380 and step 765 solved 0/160 episodes on new CareBook and MedMart tasks. The two offline GRPO models solved fewer development tasks than their shared SFT parent. The supplemental results also cover live websites, simulated label loss and spoken-style goals, and four general-skill subsets at two reasoning efforts. [Checkpoint, RL and supplemental results](evaluation-results.json) · [Three-seed submission measurements](phase1-same-job-evidence.json)
 

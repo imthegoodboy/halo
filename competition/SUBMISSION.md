@@ -62,7 +62,7 @@ The manifest credits the model, training framework, data, browser benchmarks and
 
 Mind2Web measures one action given the prior gold actions. The held-out practice subset repeats across seeds. MiniWoB++ completion changed by 0.20 percentage points, while the environment rejected a larger share of policy steps. Both general benchmark scores fell.
 
-Coding-agent session logs are omitted because some original sessions contain private credentials.
+The [coding-agent sessions](https://huggingface.co/datasets/nikkuisgoodboy/webhands-agent-trajectories) are partial exports with sensitive content removed. The separate [offline GRPO study](webhands/research/offline-grpo/README.md) includes [public training inputs](https://huggingface.co/datasets/nikkuisgoodboy/webhands-offline-grpo).
 
 ## Acknowledgment
 

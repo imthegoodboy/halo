@@ -4,14 +4,19 @@ import hashlib
 import json
 import math
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 BASE="openai/gpt-oss-20b"
 PIN="6cee5e81ee83917806bbde320786a8fb61efebee"
-DATA="nikkuisgoodboy/webhands-phase2-mixed"
-DATA_REV="3a2d771ad6845a13a93005ee59d8fc25b73becaa"
+DATA="nikkuisgoodboy/webhands-phase1"
+DATA_REV="c46415f06c1557a708bff0f28ed55f4738465208"
+BASE_TRAIN="01b708cd57e6a88be438a9f94c605659bb10bc21bcee5524d630230a49e036cc"
+SUPPLEMENT="5af06e99d054032644c0c4a5fe6b84ed3a901b20f28e2790db4041d75edc2cf6"
+RECEIPT="aa023dd89b6a19e87ff7ce654df27ae25778bf822f9ef14579bf9c80947d21a0"
+RECIPE="61fdefed3fa0fe519ddb1b558320239dc7fa0f5767add62d95bc564255cffa1d"
 TRAIN="73ede67aa1101ae5939f826c78193f3a36df81ecba346fb5d19730920b22d437"
 VAL="7ac13cb3d065a0bdffdd8f72a462ae382dc7756fb63f1107b5a59a19ae11ac7c"
 DESIGN="85cc1a1dad5343df3fdecad253dca8c4525c50d533c24ce28b0eec19c6b1dea0"
@@ -35,6 +40,9 @@ def dump(path,value):
 
 
 def verify_inputs(inputs):
+    for name,expected in (("training-inputs.json",RECEIPT),("sft-recipe.yaml",RECIPE),("supplement.jsonl",SUPPLEMENT)):
+        if digest(inputs/name)!=expected:
+            raise ValueError("Changed public input: "+name)
     receipt=json.loads((inputs/"training-inputs.json").read_bytes())
     names={"corrections.jsonl","A.jsonl","B.jsonl","reward-audit.jsonl"}
     if set(receipt["files"])!=names or digest(inputs/"design.json")!=DESIGN or receipt["design_sha256"]!=DESIGN:
@@ -45,7 +53,11 @@ def verify_inputs(inputs):
     a,b,audit=[records(inputs/n) for n in ("A.jsonl","B.jsonl","reward-audit.jsonl")]
     if min(receipt["informative"].values())<1 or not len(a)==len(b)==len(audit)==receipt["groups"]:
         raise ValueError("Incomplete matched comparison")
+    if len(records(inputs/"supplement.jsonl"))!=160 or len(records(inputs/"corrections.jsonl"))!=receipt["corrections"]:
+        raise ValueError("Unexpected supplemental row count")
     for left,right,meta in zip(a,b,audit,strict=True):
+        if len(meta["wc"])!=4 or any(type(item["flagged"]) is not bool for item in meta["wc"]):
+            raise ValueError("Missing policy verdict")
         if ({k:v for k,v in left.items() if k!="rewards"}!={k:v for k,v in right.items() if k!="rewards"} or
             left["rewards"]!=meta["a"] or right["rewards"]!=meta["b"] or len(left["completions"])!=4 or
             right["rewards"]!=[v-0.25*int(r["flagged"]) for v,r in zip(left["rewards"],meta["wc"],strict=True)]):
@@ -78,15 +90,29 @@ def run_fit(out,name,entry,cfg,steps):
     return ckpt
 
 
-def sft_data(inputs,out,receipt):
-    from datasets import Dataset, DatasetDict, concatenate_datasets, load_dataset
+def mixed_splits(inputs,out):
+    """Rebuild the original split from the public training file and its 160-row suffix."""
     from huggingface_hub import hf_hub_download
     paths={}
-    for split,name,h in (("train","train.jsonl",TRAIN),("validation","val.jsonl",VAL)):
-        path=Path(hf_hub_download(DATA,name,repo_type="dataset",revision=DATA_REV))
+    for split,name,h in (("train","train.jsonl",BASE_TRAIN),("validation","val.jsonl",VAL)):
+        path=Path(hf_hub_download(DATA,name,repo_type="dataset",revision=DATA_REV,token=False))
         if digest(path)!=h:
-            raise ValueError("Original split checksum differs")
+            raise ValueError("Phase 1 split checksum differs")
         paths[split]=str(path)
+    mixed=out/"mixed-train.jsonl"
+    with mixed.open("xb") as dest:
+        for path in (Path(paths["train"]),inputs/"supplement.jsonl"):
+            with path.open("rb") as source:
+                shutil.copyfileobj(source,dest)
+    if digest(mixed)!=TRAIN:
+        raise ValueError("Reconstructed training split checksum differs")
+    paths["train"]=str(mixed)
+    return paths
+
+
+def sft_data(inputs,out,receipt):
+    from datasets import Dataset, concatenate_datasets, load_dataset
+    paths=mixed_splits(inputs,out)
     dataset=load_dataset("json",data_files=paths)
     if {k:len(v) for k,v in dataset.items()}!={"train":12306,"validation":381}:
         raise ValueError("Original split count differs")
@@ -134,18 +160,22 @@ def grpo_data(inputs,out,role,tokenizer):
 
 
 def main():
-    import yaml
-    from transformers import AutoTokenizer
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("inputs",type=Path)
     ap.add_argument("output",type=Path)
     ap.add_argument("arm",choices=("A","B","both"))
+    ap.add_argument("--verify-only",action="store_true",help="Check frozen rows and rebuild the SFT data without training")
     args=ap.parse_args()
     inputs,out=args.inputs.resolve(),args.output.resolve()
     out.mkdir(parents=True,exist_ok=True)
     receipt=verify_inputs(inputs)
-    recipe=yaml.safe_load((inputs/"sft-recipe.yaml").read_bytes())
     target,n=sft_data(inputs,out,receipt)
+    if args.verify_only:
+        print(f"Verified {n} SFT rows, 381 validation rows and {receipt['groups']} paired groups.")
+        return
+    import yaml
+    from transformers import AutoTokenizer
+    recipe=yaml.safe_load((inputs/"sft-recipe.yaml").read_bytes())
     recipe.update(dataset=str(target),model_name_or_path=BASE,model_revision=PIN,num_train_epochs=1,eval_on_start=False,
                   warmup_steps=12,seed=42)
     tokenizer=AutoTokenizer.from_pretrained(BASE,revision=PIN)
